@@ -52,6 +52,7 @@
   - TACET Model 01 (concept site, fictional brand): https://fazed-tacet.vercel.app · Next.js, Three.js, Exploded view, Live audio, Blender · 2026-10-29
 
 ## Guides
+- [3D Websites for Brands: When Immersive Is Worth It](https://www.fazeddigital.com/blog/3d-website-design-is-it-worth-it) (Design, 02 Dec 2026)
 - [UK VAT on an Overseas Web Designer: A Plain-English Primer](https://www.fazeddigital.com/blog/uk-vat-overseas-web-designer) (Strategy, 30 Nov 2026)
 - [Car Rental Booking System in the Philippines: The Must-Haves](https://www.fazeddigital.com/blog/car-rental-booking-system-philippines) (Development, 27 Nov 2026)
 - [Time Zones and Offshore Web Projects: A US Owner's Playbook](https://www.fazeddigital.com/blog/time-difference-philippines-usa-web-projects) (Strategy, 25 Nov 2026)
