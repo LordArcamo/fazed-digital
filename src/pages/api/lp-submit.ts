@@ -185,7 +185,62 @@ function briefText(d: Lead, pkgLabel: string): string {
   return rows(d, pkgLabel).filter(([k]) => k !== 'Name' && k !== 'Email').map(([k, v]) => `${k}: ${v}`).join('\n');
 }
 
+/* ── Our reply to the lead: quote + deposit, ready to send (owner, 2026-12-02: "add the deposit section to the reply email").
+   Terms (/terms §5): 50% deposit before work starts, the balance at completion before final handover; the deposit is
+   refunded if they change their mind before work starts (lp.ts FAQ). Payment details are NOT in this public repo: they
+   come from the Vercel env PAY_DETAILS_PH / PAY_DETAILS_USD (plain text, one line per method). Until set, the draft
+   shows a placeholder the sender must replace. ── */
+const PAY: Record<'usd' | 'php', string> = {
+  php: (import.meta.env.PAY_DETAILS_PH ?? '').trim(),
+  usd: (import.meta.env.PAY_DETAILS_USD ?? '').trim(),
+};
+const money = (p: string) => { const n = Number(p.replace(/[^0-9.]/g, '')); return Number.isFinite(n) && n > 0 ? { sym: p.trim()[0], n } : null; };
+const fmt = (sym: string, n: number) => sym + Math.round(n).toLocaleString('en-US');
+
+function replyDraft(d: Lead): { subject: string; body: string } {
+  const php = d.variant === 'php';
+  const name = d.pkg === 'unsure' ? '' : PACKAGE_NAMES[d.pkg] ?? '';
+  const bf = blackFridayLive() ? bfPrice(d.variant, d.pkg) : '';
+  const { price, founding } = offerPrice(d.variant, d.pkg);
+  const total = bf || price;
+  const m = name && total ? money(total) : null;
+  const pay = PAY[d.variant] || (php ? '[ADD GCASH / MAYA / BANK DETAILS BEFORE SENDING]' : '[ADD WISE / BANK DETAILS BEFORE SENDING]');
+  const biz = d.businessName ? ` for ${d.businessName}` : '';
+  const lines = [
+    `Hi ${firstName(d.name)},`,
+    '',
+    `Thanks for your brief${biz}. Here’s your plan:`,
+    '',
+    name ? `Package: ${name}${founding && !bf ? ' (founding rate)' : bf ? ' (Black Friday price)' : ''}` : 'Package we suggest: [STARTER / GROWTH / PRO, AND WHY IN ONE LINE]',
+    `Fixed price: ${m ? fmt(m.sym, m.n) : '[PRICE]'}`,
+    'Day 1 (kickoff): [START DATE]',
+    'Day 7 (live): [LAUNCH DATE]',
+    '',
+    'TO LOCK YOUR START DATE',
+    `A 50% deposit of ${m ? fmt(m.sym, m.n / 2) : '[HALF THE PRICE]'} starts the work. The other ${m ? fmt(m.sym, m.n - Math.round(m.n / 2)) : '50%'} is due when your site is finished, before we hand everything over. Change your mind before work starts and the deposit is refunded.`,
+    '',
+    php ? 'Pay online by card, GCash or Maya: [PAYMENT LINK]' : 'Pay online by card: [PAYMENT LINK]',
+    php ? 'Or transfer by GCash, Maya or bank:' : 'Or transfer by Wise or bank:',
+    pay,
+    '',
+    'Send a screenshot or the reference number when it’s done, and we’ll confirm your start date the same business day.',
+    '',
+    'WHAT WE NEED ON DAY 1',
+    php && d.facebookPage
+      ? `Your logo, photos and text. Short on time? We can pull them from your Facebook page (${d.facebookPage}).`
+      : 'Your logo, photos and the text for each page. Missing something? Tell us and we’ll help.',
+    '',
+    `Questions? Reply here, or call or text ${php ? NAP.phone : NAP.phoneUS}.`,
+    '',
+    'Lord',
+    'Fazed Digital',
+  ];
+  return { subject: `Your 7-day website plan${biz}: start date + deposit`, body: lines.join('\n') };
+}
+
 function buildHtml(d: Lead, pkgLabel: string): string {
+  const draft = replyDraft(d);
+  const mailto = `mailto:${d.email}?subject=${encodeURIComponent(draft.subject)}&body=${encodeURIComponent(draft.body)}`;
   const tableRows = rows(d, pkgLabel).map(([k, v]) => `
     <tr>
       <td style="padding:10px 14px;border-bottom:1px solid #2a2a2a;color:#888;font-family:monospace;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;width:140px;vertical-align:top;">${escape(k)}</td>
@@ -202,6 +257,12 @@ function buildHtml(d: Lead, pkgLabel: string): string {
       <div style="font-size:13px;color:#888;margin-top:4px;">${escape(pkgLabel)} · ${escape(d.email)}${d.phone ? ' · ' + escape(d.phone) : ''}</div>
     </div>
     <table style="width:100%;border-collapse:collapse;">${tableRows}</table>
+    <div style="padding:20px 24px;border-top:1px solid #2a2a2a;">
+      <div style="font-size:11px;font-family:monospace;letter-spacing:0.12em;text-transform:uppercase;color:#C9FF57;margin-bottom:10px;">Reply with quote + deposit</div>
+      <a href="${escape(mailto)}" style="display:inline-block;background:#C9FF57;color:#090909;font-weight:700;font-size:14px;text-decoration:none;padding:12px 18px;border-radius:999px;">Open the reply draft →</a>
+      <div style="font-size:12px;color:#888;margin:10px 0 12px;">Fill in the [CAPITALS] before sending.${PAY[d.variant] ? '' : ' Payment details are not set up yet (Vercel env PAY_DETAILS_' + (d.variant === 'php' ? 'PH' : 'USD') + ').'}</div>
+      <pre style="margin:0;white-space:pre-wrap;background:#0a0a0a;border:1px solid #2a2a2a;border-radius:10px;padding:14px;color:#ddd;font:13px/1.55 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">${escape(draft.body)}</pre>
+    </div>
     <div style="padding:16px 24px;background:#0a0a0a;font-size:12px;color:#666;">
       Reply directly to this email to reach <strong style="color:#aaa;">${escape(d.name)}</strong> at ${escape(d.email)}. Also saved in HubSpot.
     </div>
@@ -220,8 +281,10 @@ function nextSteps(d: Lead): string[] {
       ? 'Within one business day, we reply with the package we’d suggest, your confirmed start date and a fixed quote.'
       : 'Within one business day, we reply with your confirmed start date and a fixed quote.',
     founding
-      ? 'No payment until you approve the quote. Your founding-rate deposit is refundable before work starts.'
-      : 'No payment until you approve the quote.',
+      ? 'No payment until you approve the quote. Then a 50% deposit by GCash, Maya or bank locks your founding-rate start date. It’s refundable before work starts.'
+      : d.variant === 'php'
+        ? 'No payment until you approve the quote. Then a 50% deposit by GCash, Maya or bank locks your start date. It’s refundable before work starts.'
+        : 'No payment until you approve the quote. Then a 50% deposit by Wise or bank transfer locks your start date. It’s refundable before work starts.',
     d.variant === 'php' && d.facebookPage
       ? 'Day 1: you send your logo, photos and text, or we pull them from your Facebook page. Missing something? We’ll help.'
       : 'Day 1: you send your logo, photos and text. Missing something? We’ll help.',

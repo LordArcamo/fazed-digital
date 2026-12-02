@@ -32,6 +32,11 @@ export const lpFaq = (php: boolean) => {
   ];
 };
 
+// The LP shows the 6 strongest objections only (conversion rebuild, owner 2026-12-02: "reading too much").
+// The page's FAQPage JSON-LD uses this same list, so visible copy and schema stay equal.
+const TOP = ['Is the 7-day delivery actually guaranteed?', 'What happens after I send the brief?', 'What do I need to provide to get started?', 'What if I’m not happy with the design?', 'Will I own the website?', 'What payment methods do you accept?', 'How do I pay?'];
+export const lpFaqTop = (php: boolean) => lpFaq(php).filter((f) => TOP.includes(f.q)).sort((a, b) => TOP.indexOf(a.q) - TOP.indexOf(b.q));
+
 // The 3 packages and the 7-day process: shown on the LPs (Lp.astro) and read by the site chat (src/lib/chat/knowledge.ts).
 export const lpPlans = (variant: 'usd' | 'php') => {
   const P = variant === 'php' ? prices.php : prices.usd;
