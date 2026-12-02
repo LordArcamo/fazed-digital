@@ -24,23 +24,26 @@ const bf = BLACK_FRIDAY.on ? bfPrice(variant, 'starter') : ''; // shown instead 
 const FOUNDING = php && FOUNDING_PH.on;
 const faq = lpFaqTop(php);
 // the cost of waiting: PH = the Facebook-page problem (approved copy, answers #25); USD = a dated or missing site
+// What the alternative costs. Copy: copy/conversion-2026-12/lp-7day-*.md (local-service-copy run, lint 0 FAIL, 2026-12-02);
+// research: reports/Fazed conversion copywriting research.md ("sell the terms, not the speed").
 const pains = php
   ? [
-      ['Customers can’t find you.', 'Search “catering in Cagayan de Oro” and Google shows websites and Business Profiles, not Facebook posts.'],
-      ['You look smaller than you are.', 'Corporate clients and overseas buyers check for a proper website and business email before they message.'],
-      ['You don’t own the page.', 'Your Facebook page runs on Facebook’s rules. Your website and domain are yours. We add a Messenger button, so nobody has to change how they reach you.'],
+      ['Show up on Google.', 'Search “catering in Cagayan de Oro” and Google shows websites and Business Profiles, not Facebook posts.'],
+      ['Look like the real business.', 'Corporate clients and overseas buyers check for a website and a business email before they message you.'],
+      ['Stay yours.', 'Your page runs on Facebook’s rules. Your website and domain are yours, and a Messenger button keeps customers messaging the way they like.'],
     ]
   : [
-      ['Customers can’t find you.', 'When someone nearby searches for what you do, Google shows websites. Missing or slow, and they pick the next result.'],
-      ['You look smaller than you are.', 'People check your website before they call or email. A dated one makes a good business look like a risk.'],
-      ['Interest leaks away.', 'No clear offer and no easy way to get in touch means a visit ends with the back button, not an enquiry.'],
+      ['You don’t own it.', 'On many monthly plans, the site stays with the vendor when you leave. Ours is yours once it’s paid for.'],
+      ['The bill never stops.', `A monthly website plan keeps charging long after the site is built. Ours is one fixed price, and care is optional from ${P.care.replace('/month', ' a month')}.`],
+      ['It looks older than you are.', 'Customers check your site before they call. A dated one makes a good business look like a risk.'],
     ];
 // real, named work (cases.ts; no metrics: CASE_METRICS_REAL = false). Dotted Studios = the one real 1-week build.
-const work = [
-  { slug: '09', tag: 'Philippines · Web design', h: 'Dotted Studios', b: 'Live one week after the build started, from their own Figma design.' },
-  { slug: '01', tag: 'USA · WordPress', h: 'A Framing Company', b: 'A contractor site built around their finished projects. Their team updates it without code.' },
-  { slug: '02', tag: 'Philippines · Brand + web', h: 'Cleen & Green', b: 'A full rebrand plus a franchise page that opened a new channel.' },
+const workAll = [
+  { slug: '09', tag: php ? 'Iligan City · Web design' : 'Philippines · Web design', h: 'Dotted Studios', b: 'Live one week after the build started, from their own Figma design.' },
+  { slug: '01', tag: 'Utah, USA · WordPress', h: 'A Framing Company', b: 'A contractor site built around their finished projects. Their team updates it without code.' },
+  { slug: '02', tag: 'Philippines · Brand + web', h: 'Cleen & Green', b: 'A full rebrand, plus a franchise page that opened a new channel.' },
 ];
+const work = php ? [workAll[0], workAll[2], workAll[1]] : [workAll[1], workAll[0], workAll[2]];
 const lord = team.find((t) => t.id === 'lord')!;
 ---
 <div class="lp" data-lp={variant}>
@@ -48,14 +51,14 @@ const lord = team.find((t) => t.id === 'lord')!;
   <section class="lp-hero" data-f="days7" data-fquiet="0.5" aria-labelledby="lp-h">
     <div class="container lp-hero-in">
       <p class="mono lp-eye">{php ? '🇵🇭 For Philippine businesses · Built in Iligan City' : 'Small business websites · Fixed price in USD'}</p>
-      <h1 id="lp-h" class="t-d1">{php ? <Fragment>Still sending customers <span class="dim">a Facebook link?</span></Fragment> : <Fragment>Is your website <span class="dim">costing you customers?</span></Fragment>}</h1>
+      <h1 id="lp-h" class="t-d1">{php ? <Fragment>Your Facebook page, <span class="dim">now a website you own.</span></Fragment> : <Fragment>Stop renting your website. <span class="dim">Own it, from {P.starter}.</span></Fragment>}</h1>
       <div class="lp-hero-copy">
         <p class="t-body-l lp-deck">{php
-          ? 'When customers ask for your website, give them one that looks established, shows up on Google and works on every phone.'
-          : 'Get a custom website that looks established, shows up on Google and works on every phone.'} <strong>Live in 7 business days.</strong></p>
-        <p class="lp-offer"><span class="mono">{st.founding ? 'Founding rate' : 'Fixed price'}</span><b>{bf ? <Fragment><span class="bf-off">{st.price}</span><span class="bf-on">{bf}</span></Fragment> : st.price}</b>{st.founding && <s class="bf-off">{P.starter}</s>}<span class="lp-offer-t">{FOUNDING ? <Fragment>For our first {FOUNDING_PH.spots} clients. Pay via GCash, Maya or bank.</Fragment> : php ? 'Pay via GCash, Maya or bank.' : 'You own everything. No lock-in.'}</span></p>
+          ? 'We take the photos and details you already post, add the pages customers look for, and put your website live in 7 business days. Built by our team in Iligan City, Philippines.'
+          : 'A custom small business website, built by our team in Iligan City, Philippines, and live in 7 business days. The domain and the site are yours, content included.'} <strong>If we’re late on our side, you get 20% off.</strong></p>
+        <p class="lp-offer"><span class="mono">{st.founding ? `Founding rate · first ${FOUNDING_PH.spots} clients` : 'Fixed price'}</span><b>{bf ? <Fragment><span class="bf-off">{st.price}</span><span class="bf-on">{bf}</span></Fragment> : st.price}</b>{st.founding && <s class="bf-off">{P.starter}</s>}<span class="lp-offer-t">{FOUNDING ? <Fragment>Standard price {FOUNDING_PH.standard}. Pay by GCash, Maya or bank, only after you approve the quote.</Fragment> : php ? 'Pay by GCash, Maya or bank, only after you approve the quote.' : 'No monthly plan to cancel. Pay by Wise or bank transfer, only after you approve the quote.'}</span></p>
         <a class="btn btn--lime lp-m-cta" href="#get-started">Get my start date <span class="arrow" aria-hidden="true">→</span></a>
-        <ul class="mono lp-promise">{['No payment now', 'Reply in one business day', '7 business days or 20% off'].map((x) => <li>{x}</li>)}</ul>
+        <ul class="mono lp-promise">{['No payment until you approve the quote', 'Refundable deposit before work starts', 'A real person replies within one business day'].map((x) => <li>{x}</li>)}</ul>
         <ol class="lp-days poster-days" aria-hidden="true" data-days-anchor>{Array.from({ length: 7 }, (_, i) => <li class:list={{ lit: i === 6 }}><span></span><em class="mono">Day {i + 1}</em></li>)}</ol>
       </div>
       <div class="lp-cta" id="get-started">
@@ -72,28 +75,38 @@ const lord = team.find((t) => t.id === 'lord')!;
 
   <!-- 2 · What waiting costs: three lines, no essay -->
   <section class="section container lp-pain" data-f="lattice" data-fquiet="0.18" aria-labelledby="pain-h">
-    <h2 id="pain-h" class="t-d2">{php ? <Fragment>Your Facebook page is rented. <span class="dim">Your website is yours.</span></Fragment> : <Fragment>A dated website <span class="dim">quietly sends customers away.</span></Fragment>}</h2>
+    <h2 id="pain-h" class="t-d2">{php ? <Fragment>What a page <span class="dim">can’t do.</span></Fragment> : <Fragment>What renting <span class="dim">costs you.</span></Fragment>}</h2>
     <ol class="lp-3 lp-costs">{pains.map(([h, b], i) => <li><span class="mono lp-n">{String(i + 1).padStart(2, '0')}</span><h3 class="t-h3">{h}</h3><p>{b}</p></li>)}</ol>
-    <a class="btn btn--lime" href="#get-started">Fix it in 7 days <span class="arrow" aria-hidden="true">→</span></a>
+    {php && <p class="lp-sub">Keep your Facebook page. The website gives it a home on Google.</p>}
+    <a class="btn btn--lime" href="#get-started">{php ? 'Turn my page into a website' : 'Get a site I own'} <span class="arrow" aria-hidden="true">→</span></a>
   </section>
 
   <!-- 3 · Proof: pictures first, one line each -->
   <section class="section container lp-proof" data-f="lattice" data-fquiet="0.18" aria-labelledby="rv-h">
-    <h2 id="rv-h" class="t-d2">Real clients. <span class="dim">Real sites.</span></h2>
-    <p class="lp-sub">Our founder has delivered 120+ websites, brands and systems since 2022. You work with the same team.</p>
+    <h2 id="rv-h" class="t-d2">Real clients, <span class="dim">live sites.</span></h2>
+    <p class="lp-sub">Our founder has delivered 120+ websites, brands and systems since 2022.{php ? ' Open these on your phone.' : ''}</p>
     <ul class="lp-3 lp-res">{work.map((w) => <li><Picture src={workImages[w.slug]} formats={['avif', 'webp']} widths={[480, 800]} sizes="(max-width: 1023px) 92vw, 30vw" alt={`${w.h} website, designed and built by Fazed Digital`} loading="lazy" decoding="async" /><p class="mono">{w.tag}</p><h3 class="t-h3">{w.h}</h3><p>{w.b}</p></li>)}</ul>
   </section>
 
+  {!php && (
+    <section class="section container lp-who" data-f="lattice" data-fquiet="0.18" aria-labelledby="who-h">
+      <h2 id="who-h" class="t-d2">A real team <span class="dim">in the Philippines.</span></h2>
+      <p class="lp-sub">We’re a small studio in Iligan City, led by our founder, Lord Arcamo. We work Monday to Friday, 8:30am to 5pm Philippine time. Send your brief during your day and a real person replies within one business day.</p>
+    </section>
+  )}
+
   <!-- 4 · 7 days: the timeline carries it; the field is allowed to speak here -->
   <section class="section container lp-proc" data-f="days7" data-fquiet="0.6" aria-labelledby="pc-h">
-    <h2 id="pc-h" class="t-d2">Brief to live <span class="dim">in 7 business days.</span></h2>
+    <h2 id="pc-h" class="t-d2">Seven <span class="dim">business days.</span></h2>
+    <p class="lp-sub">Day 1 starts when we have your logo, photos and text. {php ? 'We can pull them from your Facebook page.' : 'Not ready yet? Book when you are.'}</p>
     <ol class="lp-steps" data-days-anchor>{lpProcess.map(([d, t, b]) => <li class="rv"><span class="lp-node" aria-hidden="true"></span><span class="mono">{d}</span><h3 class="t-h3">{t}</h3><p>{b}</p></li>)}</ol>
-    <p class="lp-promise-band"><b>Live in 7 business days, or 20% off.</b> Send your content on Day 1 and feedback within 24 hours at each review. If we miss the date on our side, 20% comes off.</p>
+    <p class="lp-promise-band"><b>Live in 7 business days, or 20% off.</b> Send your content on Day 1 and your feedback within 24 hours at each review. If we miss the date on our side, 20% comes off the project fee.</p>
   </section>
 
   <!-- 5 · One price per package, everything listed -->
   <section class="section container lp-price" id="pricing" data-f="lattice" data-fquiet="0.15" aria-labelledby="pr-h">
     <h2 id="pr-h" class="t-d2">One fixed price. <span class="dim">Everything listed.</span></h2>
+    <p class="lp-sub">{php ? `${P.starter} buys a custom design by a named team, 5 pages, 2 revision rounds and on-page SEO setup, live in 7 business days. It isn’t an online store or a monthly SEO service. Those are quoted separately.` : `${P.starter} buys a custom design, 5 pages, 2 revision rounds and on-page SEO setup, live in 7 business days. Booking systems or a custom store are quoted separately.`}</p>
     {php && <ul class="lp-chips" aria-label="Payment methods">{['GCash', 'Maya', 'BPI', 'Metrobank', 'Wise'].map((x) => <li class="chip">{x}</li>)}</ul>}
     <ul class="lp-plans">
       {plans.map((p) => (
@@ -108,24 +121,25 @@ const lord = team.find((t) => t.id === 'lord')!;
         </li>
       ))}
     </ul>
-    <p class="lp-note mono">{capsCopy.sevenDay} · Extra pages {P.page} each · Care from {P.care} · Bookings, portals and custom stores are quoted separately.</p>
+    {/* TBC owner: is the domain registered in the client's name, and the yearly domain + hosting cost? Then add them here (copy/conversion-2026-12/lp-7day-*.md priceAfter). */}
+    <p class="lp-note mono">After launch: hosting runs in your own account · Care is optional, from {P.care} · Extra pages {P.page} each · {capsCopy.sevenDay}</p>
   </section>
 
   <!-- 6 · The six questions that stop people -->
   <section class="section container lp-faq" data-f="lattice" data-fquiet="0.15" aria-labelledby="fq-h">
-    <h2 id="fq-h" class="t-d2">Before you send <span class="dim">your brief.</span></h2>
+    <h2 id="fq-h" class="t-d2">Before you <span class="dim">send it.</span></h2>
     <Faq items={faq} id={`lpfaq-${variant}`} />
   </section>
 
   <!-- 7 · Close: one action, a real person -->
   <section class="lp-mid on-lime" aria-labelledby="g-h">
     <div class="container lp-mid-in">
-      <h2 id="g-h" class="t-d2">Get your start date in one business day.</h2>
-      <p>About 60 seconds, mostly one tap each. No payment now, and no commitment until you approve the quote.</p>
+      <h2 id="g-h" class="t-d2">Get your start date.</h2>
+      <p>Six quick questions, mostly one tap each. A real person replies within one business day with your start date and a fixed quote.</p>
       <a class="btn btn--black" href="#get-started">Get my start date <span class="arrow" aria-hidden="true">→</span></a>
       <div class="lp-person">
         {lord.photo && <img src={lord.photo} alt="Lord Arcamo, founder of Fazed Digital" width="56" height="56" loading="lazy" decoding="async" />}
-        <p><b>{lord.name}, Founder.</b> You work with me and our team in Iligan City. Rather talk first? Call or text <a href={`tel:${NAP.tel}`}>{NAP.phone}</a>.</p>
+        <p><b>{lord.name}, Founder.</b> You work with me, Lord, and our team in Iligan City. Rather talk first? Call or text {php ? <a href={`tel:${NAP.tel}`}>{NAP.phone}</a> : <a href={`tel:${NAP.telUS}`}>{NAP.phoneUS}</a>}.</p>
       </div>
     </div>
   </section>
@@ -163,7 +177,7 @@ const lord = team.find((t) => t.id === 'lord')!;
   .lp-trust > div { display: flex; flex-direction: column; justify-content: space-between; gap: .5rem; }
   .lp-trust dd { font-family: var(--font-mono); font-weight: 700; font-size: 1.35rem; letter-spacing: .02em; font-variant-numeric: tabular-nums; color: var(--white); line-height: 1.1; }
   .lp-trust dd.lp-trust-names { font-size: .8rem; font-weight: 400; color: var(--gray-200); line-height: 1.5; }
-  .lp-pain, .lp-proof, .lp-proc, .lp-price, .lp-faq { display: grid; gap: 1.5rem; justify-items: start; }
+  .lp-pain, .lp-proof, .lp-who, .lp-proc, .lp-price, .lp-faq { display: grid; gap: 1.5rem; justify-items: start; }
   .lp-pain h2, .lp-proof h2, .lp-proc h2 { max-width: 20ch; }
   .lp-sub { color: var(--gray-300); max-width: 60ch; }
   .lp-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gutter); width: 100%; }
