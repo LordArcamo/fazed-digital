@@ -38,7 +38,7 @@ async function gh(path: string, init: RequestInit = {}) {
 async function readPost(slug: string, ref: string): Promise<{ sha: string; post: BlogPost } | null> {
   const r = await gh(`/contents/${DIR}/${slug}.json?ref=${encodeURIComponent(ref)}`);
   if (r.status === 404) return null;
-  if (!r.ok) throw new Error(`GitHub read ${r.status}`);
+  if (!r.ok) throw new Error(`GitHub read ${r.status}: ${r.body?.message ?? ""}`);
   return { sha: r.body.sha, post: JSON.parse(Buffer.from(r.body.content, 'base64').toString('utf8')) };
 }
 
@@ -53,9 +53,9 @@ async function writePost(post: BlogPost, branch: string, sha: string | undefined
 async function openReview(post: BlogPost, sha: string | undefined, reasons: string[]): Promise<string> {
   const branch = `rankpilot/${post.slug}`;
   const head = await gh(`/git/ref/heads/${BASE}`);
-  if (!head.ok) throw new Error(`GitHub ref ${head.status}`);
+  if (!head.ok) throw new Error(`GitHub ref ${head.status}: ${head.body?.message ?? ""}`);
   const made = await gh('/git/refs', { method: 'POST', body: JSON.stringify({ ref: `refs/heads/${branch}`, sha: head.body.object.sha }) });
-  if (!made.ok && made.status !== 422) throw new Error(`GitHub branch ${made.status}`);
+  if (!made.ok && made.status !== 422) throw new Error(`GitHub branch ${made.status}: ${made.body?.message ?? ""}`);
   const onBranch = await readPost(post.slug, branch);
   await writePost(post, branch, onBranch?.sha ?? sha, `blog: Rankpilot draft "${post.title}"`);
   const why = reasons.length ? reasons.map((r) => `- ${r}`).join('\n') : '- Rankpilot sent it as a draft';
@@ -72,7 +72,7 @@ async function openReview(post: BlogPost, sha: string | undefined, reasons: stri
     const open = await gh(`/pulls?state=open&head=${REPO.split('/')[0]}:${encodeURIComponent(branch)}`);
     if (open.ok && open.body?.[0]) return open.body[0].html_url;
   }
-  throw new Error(`GitHub PR ${pr.status}`);
+  throw new Error(`GitHub PR ${pr.status}: ${pr.body?.message ?? ""}`);
 }
 
 export const POST: APIRoute = async ({ request }) => {
@@ -116,8 +116,10 @@ export const POST: APIRoute = async ({ request }) => {
     const prUrl = await openReview(post, existing?.sha, problems);
     return json({ id: slug, url: prUrl });
   } catch (e) {
-    console.error('[rankpilot]', e);
-    return json({ error: 'Could not save the article' }, 502);
+    // the GitHub status and message (never the token) go back to Rankpilot, so its error toast says what failed
+    const why = e instanceof Error ? e.message : String(e);
+    console.error('[rankpilot]', why);
+    return json({ error: `Could not save the article: ${why}` }, 502);
   }
 };
 
