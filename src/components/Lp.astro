@@ -1,134 +1,100 @@
 ---
-// 7-day website landing page (USD + PHP variants). Copy: copy/lp-7-day-usd.md, copy/lp-7-day-ph.md,
-// copy/answers-2026-10-16.md (#3 "7 business days" + "20% off", #4 placeholder reviews, #7 caps,
-// #21 payment methods, #23 in-person, #25 Facebook content).
+// 7-day website landing page (USD + PHP variants). Conversion rebuild (owner, 2026-12-02: "reading too much, not
+// enough pain point", "the focus is more on the background"): pain-first hero with the brief's first question in it,
+// ~500 words instead of ~1,500, 7 sections instead of 11, and the dot field held quiet (data-fquiet) behind content.
+// Facts only from proof.ts / offers.ts / lp.ts / cases.ts. Copy: copy/lp-7-day-*.md (answers #3 #21 #23 #25).
 import { Picture } from 'astro:assets';
 import Faq from './Faq.astro';
 import LpForm from './LpForm.astro';
 import BlackFriday from './BlackFriday.astro';
 import { BLACK_FRIDAY } from '../data/season';
 import { FOUNDING_PH, offerPrice, bfPrice } from '../data/offers';
-import { countries, caseIndex } from '../data/cases';
-import { labImages, workImages } from '../data/images';
+import { caseIndex } from '../data/cases';
+import { workImages } from '../data/images';
 import { team } from '../data/team';
 import { NAP } from '../data/site';
-import { labShipped, LABEL } from '../data/lab';
-import { lpFaq, lpPlans, lpProcess } from '../data/lp';
-import { lpTrust, LP_REVIEWS_REAL, lpTestimonials, results, prices, capsCopy } from '../data/proof';
+import { lpFaqTop, lpPlans, lpProcess } from '../data/lp';
+import { lpTrust, prices, capsCopy } from '../data/proof';
 const { variant = 'usd' } = Astro.props as { variant?: 'usd' | 'php' };
-// Example sites = Fazed Lab concept sites (fictional brands, always labelled as such).
-// #04 Halde is left out: its base mesh is CC BY-NC (non-commercial) and this is a paid-ads sales page.
-// newest 4 shippable concept sites (2×2); #04 stays off the LP (CC BY-NC base model)
-const lpLab = labShipped.filter((i) => i.n !== '04' && labImages[i.n] && i.url).reverse().slice(0, 4);
 const php = variant === 'php';
 const P = php ? prices.php : prices.usd;
 const st = offerPrice(variant, 'starter'); // { price, founding }: the founding rate while FOUNDING_PH.on, else the standard price
 const plans = lpPlans(variant);
 const bf = BLACK_FRIDAY.on ? bfPrice(variant, 'starter') : ''; // shown instead of the standard/founding price while html.bf
-// no competitor numbers: nothing in src/data backs them (docs/conversion/lp-7day-conversion.md #9)
-const pain = [
-  ['Launch dates measured in weeks or months', 'Live in 7 business days'],
-  ['Price on request, after a sales call', `Fixed price from ${st.price}, listed below`],
-  ['Hourly rates and surprise invoices', 'One flat fee. No surprises.'],
-  ['Vague revision process', '2, 3 or unlimited revision rounds, agreed upfront'],
-  ['Multiple hand-offs and delays', 'One small team, a direct line'],
-  ['Lock-in contracts', 'You own it all. No lock-in.'],
-];
-const faq = lpFaq(php);
-// Founding client rate: src/data/offers.ts (one switch for the banner, the form and the lead email)
-const FOUNDING = FOUNDING_PH.on;
+const FOUNDING = php && FOUNDING_PH.on;
+const faq = lpFaqTop(php);
+// the cost of waiting: PH = the Facebook-page problem (approved copy, answers #25); USD = a dated or missing site
+const pains = php
+  ? [
+      ['Customers can’t find you.', 'Search “catering in Cagayan de Oro” and Google shows websites and Business Profiles, not Facebook posts.'],
+      ['You look smaller than you are.', 'Corporate clients and overseas buyers check for a proper website and business email before they message.'],
+      ['You don’t own the page.', 'Your Facebook page runs on Facebook’s rules. Your website and domain are yours. We add a Messenger button, so nobody has to change how they reach you.'],
+    ]
+  : [
+      ['Customers can’t find you.', 'When someone nearby searches for what you do, Google shows websites. Missing or slow, and they pick the next result.'],
+      ['You look smaller than you are.', 'People check your website before they call or email. A dated one makes a good business look like a risk.'],
+      ['Interest leaks away.', 'No clear offer and no easy way to get in touch means a visit ends with the back button, not an enquiry.'],
+    ];
 // real, named work (cases.ts; no metrics: CASE_METRICS_REAL = false). Dotted Studios = the one real 1-week build.
 const work = [
-  { slug: '09', tag: 'Philippines · Web design + CMS', h: 'Dotted Studios. Live one week after the build started.', b: 'A branding studio in Iligan City. We built the site from their own Figma design and launched it at dottedstudios.com in October 2026.', site: 'dottedstudios.com' },
-  { slug: '01', tag: 'USA · Web design + WordPress', h: 'A Framing Company. A contractor site built around their projects.', b: 'A Utah framing contractor whose old site had no portfolio. We built a WordPress site around their completed builds, and their team updates it without touching code.', site: 'aframingcompany.com' },
-  { slug: '02', tag: 'Philippines · Brand + WordPress', h: 'Cleen & Green. A premium brand and a site built to convert.', b: 'A full rebrand for a Philippine cleaning company, plus a franchise page that opened a channel they couldn’t use before.', site: 'cleenandgreen.com' },
+  { slug: '09', tag: 'Philippines · Web design', h: 'Dotted Studios', b: 'Live one week after the build started, from their own Figma design.' },
+  { slug: '01', tag: 'USA · WordPress', h: 'A Framing Company', b: 'A contractor site built around their finished projects. Their team updates it without code.' },
+  { slug: '02', tag: 'Philippines · Brand + web', h: 'Cleen & Green', b: 'A full rebrand plus a franchise page that opened a new channel.' },
 ];
 const lord = team.find((t) => t.id === 'lord')!;
 ---
 <div class="lp" data-lp={variant}>
-  <section class="lp-hero" data-f="days7" aria-labelledby="lp-h">
+  <!-- 1 · Pain + offer + the brief's first question, all on the first screen -->
+  <section class="lp-hero" data-f="days7" data-fquiet="0.5" aria-labelledby="lp-h">
     <div class="container lp-hero-in">
-      <p class="mono">{php ? '🇵🇭 Philippine pricing · Built in Iligan City' : 'Small business websites · Fixed price in USD'}</p>
-      <h1 id="lp-h" class="t-d1">Your website, <span class="dim">live in 7 days.</span></h1>
-      <p class="t-body-l lp-deck">{php ? 'A custom website for your Philippine business that looks established, works on every phone and is set up for Google. Designed, built and launched in 7 business days.' : 'A custom website that makes your business look established, works on every phone and is set up for Google. Designed, built and launched in 7 business days.'} <strong>Fixed price from <span class="bf-off">{st.price}</span>{bf && <span class="bf-on">{bf}, 50% off until {BLACK_FRIDAY.ends}</span>}. {php ? 'Pay via GCash, Maya or bank.' : 'You own everything.'}</strong></p>
-      <div class="lp-cta"><a class="btn btn--lime" href="#get-started" data-magnetic>Get my start date <span class="arrow" aria-hidden="true">→</span></a><a class="btn btn--ghost" href="#pricing">See pricing</a></div>
-      <p class="mono lp-cta-note">No payment now · Reply within one business day · 7 business days or 20% off</p>
-      {php && FOUNDING && <p class="lp-founding bf-off" role="note"><strong class="mono">Founding client rate · {FOUNDING_PH.spots} spots</strong><br /><b>Starter {FOUNDING_PH.price}</b> <span class="dim">instead of {FOUNDING_PH.standard}</span>. For our first {FOUNDING_PH.spots} clients, secured with a refundable deposit. Extra pages and care plans are at the standard rate.</p>}
-      <ol class="lp-days poster-days" aria-hidden="true" data-days-anchor>{Array.from({ length: 7 }, (_, i) => <li class:list={{ lit: i === 6 }}><span></span><em class="mono">Day {i + 1}<i class="ld-t"> · {['Kickoff', 'Design', 'Design', 'Build', 'Build', 'Review', 'Live'][i]}</i></em></li>)}</ol>
+      <p class="mono lp-eye">{php ? '🇵🇭 For Philippine businesses · Built in Iligan City' : 'Small business websites · Fixed price in USD'}</p>
+      <h1 id="lp-h" class="t-d1">{php ? <Fragment>Still sending customers <span class="dim">a Facebook link?</span></Fragment> : <Fragment>Is your website <span class="dim">costing you customers?</span></Fragment>}</h1>
+      <div class="lp-hero-copy">
+        <p class="t-body-l lp-deck">{php
+          ? 'When customers ask for your website, give them one that looks established, shows up on Google and works on every phone.'
+          : 'Get a custom website that looks established, shows up on Google and works on every phone.'} <strong>Live in 7 business days.</strong></p>
+        <p class="lp-offer"><span class="mono">{st.founding ? 'Founding rate' : 'Fixed price'}</span><b>{bf ? <Fragment><span class="bf-off">{st.price}</span><span class="bf-on">{bf}</span></Fragment> : st.price}</b>{st.founding && <s class="bf-off">{P.starter}</s>}<span class="lp-offer-t">{FOUNDING ? <Fragment>For our first {FOUNDING_PH.spots} clients. Pay via GCash, Maya or bank.</Fragment> : php ? 'Pay via GCash, Maya or bank.' : 'You own everything. No lock-in.'}</span></p>
+        <a class="btn btn--lime lp-m-cta" href="#get-started">Get my start date <span class="arrow" aria-hidden="true">→</span></a>
+        <ul class="mono lp-promise">{['No payment now', 'Reply in one business day', '7 business days or 20% off'].map((x) => <li>{x}</li>)}</ul>
+        <ol class="lp-days poster-days" aria-hidden="true" data-days-anchor>{Array.from({ length: 7 }, (_, i) => <li class:list={{ lit: i === 6 }}><span></span><em class="mono">Day {i + 1}</em></li>)}</ol>
+      </div>
+      <div class="lp-cta" id="get-started">
+        <LpForm variant={variant} />
+      </div>
       <dl class="lp-trust">
         {lpTrust.map((t) => <div><dt class="mono">{t.label}</dt><dd>{t.value}</dd></div>)}
-        <div class="bf-off"><dt class="mono">{st.founding ? 'Founding rate' : 'Starting price'}</dt><dd>{st.price}</dd></div>
-        {bf && <div class="bf-on"><dt class="mono">Black Friday</dt><dd>{bf}</dd></div>}
+        <div><dt class="mono">Clients include</dt><dd class="lp-trust-names">{caseIndex.slice(0, 4).map((c) => c.title).join(' · ')}</dd></div>
       </dl>
-      <p class="mono lp-names"><span>Clients include</span> {caseIndex.map((c) => c.title).join(' · ')}</p>
     </div>
   </section>
 
   {bf && <BlackFriday variant={variant} />}
 
-  <section class="section container lp-reviews" aria-labelledby="rv-h">
-    {LP_REVIEWS_REAL && lpTestimonials.length ? <>
-      <p class="mono">Client reviews</p>
-      <h2 id="rv-h" class="t-d2">Don’t take our word for it.</h2>
-      <ul class="lp-3">{lpTestimonials.map((t) => <li><blockquote><p>“{t.quote}”</p></blockquote><p class="mono">{t.name} · {t.role}</p></li>)}</ul>
-    </> : <>
-      <!-- Real client results (proof.ts) until approved review quotes exist. Funnel rule: no links off the LP here. -->
-      <p class="mono">Client work · {countries.join(' · ')}</p>
-      <h2 id="rv-h" class="t-d2">Real clients. <span class="dim">Real projects.</span></h2>
-      <p>Our founder has delivered 120+ websites, brands and systems since 2022. Dotted Studios went live one week after the build started. The other two were longer custom builds, made by the same team you’ll work with.</p>
-      <ul class="lp-3 lp-res">{work.map((w) => <li><Picture src={workImages[w.slug]} formats={['avif', 'webp']} widths={[480, 800]} sizes="(max-width: 767px) 92vw, 30vw" alt={`${w.h.split('.')[0]} website, designed and built by Fazed Digital`} loading="lazy" decoding="async" /><p class="mono">{w.tag}</p><h3 class="t-h3">{w.h}</h3><p>{w.b}</p><p class="mono lp-res-site">{w.site}</p></li>)}</ul>
-      <p class="mono lp-note">Also: The Telecom Shop (Australia, store migration) · CrateOnScene (USA, platform in 5 weeks)</p>
-    </>}
+  <!-- 2 · What waiting costs: three lines, no essay -->
+  <section class="section container lp-pain" data-f="lattice" data-fquiet="0.18" aria-labelledby="pain-h">
+    <h2 id="pain-h" class="t-d2">{php ? <Fragment>Your Facebook page is rented. <span class="dim">Your website is yours.</span></Fragment> : <Fragment>A dated website <span class="dim">quietly sends customers away.</span></Fragment>}</h2>
+    <ol class="lp-3 lp-costs">{pains.map(([h, b], i) => <li><span class="mono lp-n">{String(i + 1).padStart(2, '0')}</span><h3 class="t-h3">{h}</h3><p>{b}</p></li>)}</ol>
+    <a class="btn btn--lime" href="#get-started">Fix it in 7 days <span class="arrow" aria-hidden="true">→</span></a>
   </section>
 
-  {php && (
-    <section class="section container lp-local" aria-labelledby="loc-h">
-      <p class="mono">Facebook + website</p>
-      <h2 id="loc-h" class="t-d2">Your Facebook page is rented. <span class="dim">Your website is yours.</span></h2>
-      <ul class="lp-3">
-        <li><h3 class="t-h3">Get found on Google.</h3><p>When someone searches “catering in Cagayan de Oro”, Google shows websites and Business Profiles, not Facebook posts.</p></li>
-        <li><h3 class="t-h3">Look established.</h3><p>Corporate clients and overseas buyers check for a proper website (and a real business email) before they message.</p></li>
-        <li><h3 class="t-h3">Keep Messenger.</h3><p>We add a chat button so customers can still message you the way they like.</p></li>
-      </ul>
-      <a class="link" href="/blog/facebook-page-vs-website" target="_blank" rel="noopener">Read: Facebook page vs website ↗<span class="sr-only"> (opens in a new tab)</span></a>
-    </section>
-  )}
+  <!-- 3 · Proof: pictures first, one line each -->
+  <section class="section container lp-proof" data-f="lattice" data-fquiet="0.18" aria-labelledby="rv-h">
+    <h2 id="rv-h" class="t-d2">Real clients. <span class="dim">Real sites.</span></h2>
+    <p class="lp-sub">Our founder has delivered 120+ websites, brands and systems since 2022. You work with the same team.</p>
+    <ul class="lp-3 lp-res">{work.map((w) => <li><Picture src={workImages[w.slug]} formats={['avif', 'webp']} widths={[480, 800]} sizes="(max-width: 1023px) 92vw, 30vw" alt={`${w.h} website, designed and built by Fazed Digital`} loading="lazy" decoding="async" /><p class="mono">{w.tag}</p><h3 class="t-h3">{w.h}</h3><p>{w.b}</p></li>)}</ul>
+  </section>
 
-
-
-  <section class="section container lp-proc" data-f="days7" aria-labelledby="pc-h">
-    <p class="mono">How it works · 7 business days · 5 steps</p>
-    <h2 id="pc-h" class="t-d2">From brief to live in 7 business days.</h2>
+  <!-- 4 · 7 days: the timeline carries it; the field is allowed to speak here -->
+  <section class="section container lp-proc" data-f="days7" data-fquiet="0.6" aria-labelledby="pc-h">
+    <h2 id="pc-h" class="t-d2">Brief to live <span class="dim">in 7 business days.</span></h2>
     <ol class="lp-steps" data-days-anchor>{lpProcess.map(([d, t, b]) => <li class="rv"><span class="lp-node" aria-hidden="true"></span><span class="mono">{d}</span><h3 class="t-h3">{t}</h3><p>{b}</p></li>)}</ol>
-    <p class="lp-note">Day 1 is your kickoff day, once we have your brief, logo, photos and text. Every day here is a business day, Monday to Friday.</p>
+    <p class="lp-promise-band"><b>Live in 7 business days, or 20% off.</b> Send your content on Day 1 and feedback within 24 hours at each review. If we miss the date on our side, 20% comes off.</p>
   </section>
 
-  <section class="section container lp-labsec" aria-labelledby="lw-h">
-    <div class="lp-work">
-      <p class="mono">Fazed Lab · {String(lpLab.length).padStart(2, '0')} concept sites</p>
-      <h2 id="lw-h" class="t-d2">And what we build for fun.</h2>
-      <p>Concept sites for fictional brands, designed and built in-house to push our craft. Your 7-day site is simpler, but it’s made by the same team with the same care.</p>
-      <ul class="lp-tiles">
-        {lpLab.map((i) => <li><a href={i.url} target="_blank" rel="noopener" data-cursor="OPEN ↗"><Picture src={labImages[i.n]} formats={['avif', 'webp']} widths={[480, 800]} sizes="(max-width: 767px) 92vw, 33vw" alt={i.alt ?? `${i.brand} concept site`} loading="lazy" decoding="async" /><span class="mono">{i.category} · {LABEL}</span><span class="tile-t">{i.brand} <span aria-hidden="true">↗</span><span class="sr-only"> (opens the live concept site in a new tab)</span></span>{i.line && <span class="tile-l">{i.line}</span>}</a></li>)}
-      </ul>
-      <p class="lp-work-more">Like what you see? <a class="btn btn--lime" href="#get-started">Get my start date <span class="arrow" aria-hidden="true">→</span></a></p>
-    </div>
-  </section>
-
-  <section class="section container lp-pain" aria-labelledby="pain-h">
-    <h2 id="pain-h" class="t-d2">Why not just hire a regular agency?</h2>
-    <p>Here’s what you’re usually signing up for.</p>
-    <table class="lp-table">
-      <thead><tr><th scope="col" class="mono">Typical agency</th><th scope="col" class="mono">Fazed Digital · that’s us</th></tr></thead>
-      <tbody>{pain.map(([a, b]) => <tr><td><span aria-hidden="true">✕</span> {a}</td><td><span aria-hidden="true">✓</span> {bf && b.includes(st.price) ? <Fragment><span class="bf-off">{b}</span><span class="bf-on">{b.replace(st.price, bf)}</span></Fragment> : b}</td></tr>)}</tbody>
-    </table>
-  </section>
-
-  <section class="section container lp-price" id="pricing" aria-labelledby="pr-h">
-    <p class="mono">Simple, fixed pricing · {php ? 'PHP' : 'USD'}</p>
+  <!-- 5 · One price per package, everything listed -->
+  <section class="section container lp-price" id="pricing" data-f="lattice" data-fquiet="0.15" aria-labelledby="pr-h">
     <h2 id="pr-h" class="t-d2">One fixed price. <span class="dim">Everything listed.</span></h2>
-    <p>Every package launches in 7 business days. Not sure which fits? Pick “Not sure yet” in the brief and we’ll suggest one. You can change your package later.</p>
-    {php && <><p>All prices in Philippine peso. Pay the way you already do:</p><ul class="lp-chips">{['GCash', 'Maya', 'BPI', 'Metrobank', 'Wise'].map((x) => <li class="chip">{x}</li>)}</ul></>}
+    {php && <ul class="lp-chips" aria-label="Payment methods">{['GCash', 'Maya', 'BPI', 'Metrobank', 'Wise'].map((x) => <li class="chip">{x}</li>)}</ul>}
     <ul class="lp-plans">
       {plans.map((p) => (
         <li class:list={['plan', { 'plan--pop': php && st.founding ? !!p.tag : p.popular }]} aria-label={`${p.name} package`}>
@@ -136,164 +102,124 @@ const lord = team.find((t) => t.id === 'lord')!;
           <h3 class="t-h3">{p.name}</h3>
           <p class="plan-price bf-off">{p.price}{p.was && <s class="plan-was"> {p.was}</s>}</p>
           {bf && <p class="plan-price bf-on"><span class="sr-only">Black Friday price </span>{bfPrice(variant, p.id)}<s class="plan-was"><span class="sr-only"> standard price</span> {P[p.id as 'starter']}</s></p>}
-          {bf && p.tag ? <Fragment><p class="plan-for bf-off">{p.for}</p><p class="plan-for bf-on">New businesses getting online</p></Fragment> : <p class="plan-for">{p.for}</p>}
+          <p class="plan-for">{p.id === 'starter' && st.founding ? 'New businesses getting online' : p.for}</p>
           <ul class="plan-rows">{p.rows.map((r) => <li>{r}</li>)}</ul>
           <a class:list={['btn', (php && st.founding ? !!p.tag : p.popular) ? 'btn--lime' : 'btn--ghost']} href="#get-started" data-choose={p.id}>Choose {p.name} <span class="arrow" aria-hidden="true">→</span></a>
         </li>
       ))}
     </ul>
-    <ul class="lp-guarantee">{['Live in 7 business days, or 20% off', 'No payment until you approve the quote', 'Refundable deposit before work starts', 'You own the domain, site and content'].map((x) => <li><span aria-hidden="true">✓</span> {x}</li>)}</ul>
-    <div class="lp-fit">
-      <div><h3 class="t-h3">It’s for you if…</h3><ul><li>You need a clean, custom 5 to 10+ page site, fast.</li><li>You can send your logo, photos and text on Day 1.</li><li>You want a fixed price and a site you own outright.</li></ul></div>
-      <div><h3 class="t-h3">It’s not for you if…</h3><ul><li>You need bookings, a member portal or a custom store. We quote those separately.</li><li>Your content won’t be ready for a few weeks. Book when it is.</li><li>You want a big agency with account managers.</li></ul></div>
-    </div>
-    <p class="lp-note mono">{capsCopy.sevenDay}</p>
-    <p class="lp-note">Need something custom? <a class="link" href="mailto:info@fazeddigital.com">Email us</a> and we’ll scope it together. No commitment.</p>
-    {bf && <p class="lp-note mono bf-on">Black Friday: 50% off Starter, Growth and Pro when you send your brief by {BLACK_FRIDAY.ends}. {php && FOUNDING ? 'It replaces the founding rate. ' : ''}Extra pages, care plans and custom projects stay at the standard price.</p>}
-    <p class="lp-note mono">Extra pages {P.page} each · Maintenance from {P.care} · Booking systems, portals and custom e-commerce are scoped separately.</p>
+    <p class="lp-note mono">{capsCopy.sevenDay} · Extra pages {P.page} each · Care from {P.care} · Bookings, portals and custom stores are quoted separately.</p>
   </section>
 
-  <section class="lp-mid on-lime" aria-labelledby="g-h">
-    <div class="container lp-mid-in">
-      <p class="mono">The 7-day promise</p>
-      <h2 id="g-h" class="t-d2">Live in 7 business days, or 20% off.</h2>
-      <p>Send your content and assets on Day 1 and your feedback within 24 hours at each review. If we miss the deadline on our side, you get 20% off the project fee.</p>
-      <a class="btn btn--black" href="#get-started">Get my start date <span class="arrow" aria-hidden="true">→</span></a>
-      <p>No payment now. No commitment until you approve the quote.</p>
-    </div>
-  </section>
-
-  <section class="section container lp-faq" aria-labelledby="fq-h">
-    <h2 id="fq-h" class="t-d2">Before you send your brief.</h2>
+  <!-- 6 · The six questions that stop people -->
+  <section class="section container lp-faq" data-f="lattice" data-fquiet="0.15" aria-labelledby="fq-h">
+    <h2 id="fq-h" class="t-d2">Before you send <span class="dim">your brief.</span></h2>
     <Faq items={faq} id={`lpfaq-${variant}`} />
   </section>
 
-  <section class="section container lp-form" id="get-started" aria-labelledby="gs-h">
-    <div class="lp-form-side">
-      <p class="mono lp-cap">{capsCopy.sevenDay}</p>
-      {php && FOUNDING && <p class="mono lp-cap bf-off">Founding rate: Starter {FOUNDING_PH.price} for our first {FOUNDING_PH.spots} clients.</p>}
-      <h2 id="gs-h" class="t-d2">Get your start date <span class="dim">in one business day.</span></h2>
-      <p>A few quick questions, mostly one tap each. A real person replies within one business day, Monday to Friday, with your confirmed start date. No payment now, and no commitment until you approve the quote.</p>
-      {php && <p>Have a Facebook page? Add it near the end and we’ll pull your photos and details from it to save you time.</p>}
+  <!-- 7 · Close: one action, a real person -->
+  <section class="lp-mid on-lime" aria-labelledby="g-h">
+    <div class="container lp-mid-in">
+      <h2 id="g-h" class="t-d2">Get your start date in one business day.</h2>
+      <p>About 60 seconds, mostly one tap each. No payment now, and no commitment until you approve the quote.</p>
+      <a class="btn btn--black" href="#get-started">Get my start date <span class="arrow" aria-hidden="true">→</span></a>
       <div class="lp-person">
-        {lord.photo && <img src={lord.photo} alt="Lord Arcamo, founder of Fazed Digital" width="64" height="64" loading="lazy" decoding="async" />}
-        <p><b>{lord.name}, Founder.</b> You’ll work with me and our small team in Iligan City, Philippines. We’re online {NAP.hours}{php ? '' : ' (UTC+8)'}. Rather talk first? Call or text <a class="link" href={`tel:${NAP.tel}`}>{NAP.phone}</a>.</p>
+        {lord.photo && <img src={lord.photo} alt="Lord Arcamo, founder of Fazed Digital" width="56" height="56" loading="lazy" decoding="async" />}
+        <p><b>{lord.name}, Founder.</b> You work with me and our team in Iligan City. Rather talk first? Call or text <a href={`tel:${NAP.tel}`}>{NAP.phone}</a>.</p>
       </div>
-      <ul class="lp-pills">{['No payment now', 'Fixed price, no surprises', '7 business days or 20% off', 'You own your site. No lock-in.'].map((x) => <li><span aria-hidden="true">✓</span> {x}</li>)}</ul>
     </div>
-    <LpForm variant={variant} />
   </section>
 </div>
 <style>
-  /* dead zones: two stacked 192px section paddings left 40–60% empty viewports (1440); the rhythm scales with the viewport instead */
-  .lp { --section: clamp(96px, 12vh, 160px); }
-  .lp-hero { position: relative; min-height: 100svh; display: flex; align-items: center; padding: calc(var(--header-h) + 72px) 0 72px; }
-  .lp-hero-in { display: grid; gap: 1.5rem; }
-  .lp-hero h1 { max-width: 12ch; }
-  .lp-deck { max-width: 52ch; }
+  .lp { --section: clamp(88px, 11vh, 140px); }
+  /* content sits on solid ground: the field shows around blocks, never through the words */
+  .lp-pain, .lp-proof, .lp-price, .lp-faq { position: relative; }
+  .lp-hero { position: relative; min-height: 100svh; display: flex; align-items: center; padding: calc(var(--header-h) + 48px) 0 56px; }
+  .lp-hero-in { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gutter); row-gap: 1.75rem; align-items: start; }
+  .lp-eye { grid-column: 1 / -1; color: var(--gray-300); }
+  .lp-hero h1 { grid-column: 1 / -1; max-width: 17ch; }
+  .lp-hero-copy { grid-column: 1 / span 6; display: grid; gap: 1.25rem; align-content: start; }
+  .lp-cta { grid-column: 7 / -1; }
+  .lp-cta :global(.qf-card) { background: var(--gray-900); border: 1px solid var(--gray-700); }
+  .lp-deck { max-width: 46ch; }
   .lp-deck strong { color: var(--white); }
-  .lp-cta { display: flex; gap: .75rem; flex-wrap: wrap; }
-  .lp-cta-note { color: var(--gray-300); font-size: .75rem; letter-spacing: .06em; margin-top: -.5rem; }
-  .lp-work { display: grid; gap: 1.25rem; }
-  .plan-price.bf-on .plan-was { display: block; margin: .5em 0 0; }
-  .plan-was { font-size: .4em; color: var(--gray-400); margin-left: .4em; }
-  .lp-days { display: grid; grid-template-columns: repeat(7, 1fr); max-width: 760px; margin-top: 2rem; position: relative; }
+  .lp-offer { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .75rem; padding: 1rem 1.25rem; border: 1px solid var(--lime); border-radius: 12px; background: var(--black); max-width: 34rem; }
+  .lp-offer .mono { flex-basis: 100%; color: var(--lime); }
+  .lp-offer b { font-family: var(--font-display); font-weight: 600; font-size: clamp(2.25rem, 3.6vw, 3rem); line-height: 1; color: var(--white); }
+  .lp-offer s { color: var(--gray-400); font-size: 1.1rem; }
+  .lp-offer-t { flex-basis: 100%; color: var(--gray-200); }
+  .lp-promise { display: flex; flex-wrap: wrap; gap: .35rem 1.25rem; color: var(--gray-300); font-size: .75rem; letter-spacing: .06em; }
+  .lp-promise li::before { content: '✓ '; color: var(--lime); }
+  .lp-days { display: grid; grid-template-columns: repeat(7, 1fr); max-width: 520px; margin-top: .5rem; position: relative; }
   .lp-days::before { content: ''; position: absolute; left: 5px; right: 5px; top: 5px; height: 1px; background: var(--gray-700); }
   .lp-days li { display: grid; gap: .5rem; position: relative; }
   .lp-days span { width: 11px; height: 11px; border-radius: 50%; background: var(--gray-700); border: 1px solid var(--gray-500); }
   .lp-days li.lit span { background: var(--lime); border-color: var(--lime); box-shadow: 0 0 0 6px var(--lime-12); }
-  .lp-days em { font-style: normal; font-size: .65rem; }
-  .ld-t { display: none; font-style: normal; }
-  /* ≥1024: the 7-day line stands up in the hero's right half at display size (the GL days7 formation follows the anchor) */
-  @media (min-width: 1024px) {
-    .lp-hero-in { position: relative; }
-    .lp-hero-in > :not(.lp-days, h1) { max-width: min(100%, calc(100% - 360px)); }
-    .lp-days { position: absolute; right: calc(var(--side) + 2vw); top: 50%; translate: 0 -50%; margin: 0; width: 220px; height: min(66vh, 600px); grid-template-columns: none; grid-template-rows: repeat(7, 1fr); }
-    .lp-days::before { left: 5px; right: auto; top: 5px; bottom: calc(100% / 7 - 5px); width: 1px; height: auto; }
-    .lp-days li { grid-template-columns: 11px auto; align-items: start; align-content: start; column-gap: 2.25rem; }
-    .lp-days li.lit { column-gap: 3.5rem; }
-    .lp-days em { font-size: .75rem; line-height: 11px; color: var(--gray-400); }
-    .lp-days li.lit em { color: var(--lime); font-size: .9rem; }
-    .ld-t { display: inline; }
-  }
+  .lp-days em { font-style: normal; font-size: .65rem; color: var(--gray-400); }
+  .lp-days li.lit em { color: var(--lime); }
   :global(html.gl-live) .poster-days span { visibility: hidden; }
   :global(html.gl-live) .lp-days::before { opacity: 0; }
-  .lp-trust { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gutter); max-width: 900px; margin-top: 1.5rem; border-top: 1px solid var(--gray-700); padding-top: 1.25rem; }
-  /* data, not hero claims: the trust figures are set in mono, on one baseline */
-  .lp-trust > div { display: flex; flex-direction: column; justify-content: space-between; }
-  .lp-trust dd { font-family: var(--font-mono); font-weight: 700; font-size: 1.5rem; letter-spacing: .02em; font-variant-numeric: tabular-nums; color: var(--white); line-height: 1; margin-top: .5rem; }
-  .lp-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gutter); margin: 2rem 0; }
-  .lp-3 li { display: grid; gap: .6rem; align-content: start; padding-top: 1.25rem; border-top: 1px solid var(--gray-700); }
-  .lp-local, .lp-pain, .lp-price, .lp-pay, .lp-reviews, .lp-proc, .lp-guar, .lp-why, .lp-work, .lp-faq { display: grid; gap: 1.25rem; }
-  .lp-table { width: 100%; max-width: 1000px; border-collapse: collapse; margin-top: 1.5rem; }
-  .lp-table th { text-align: left; font-weight: 400; padding: .75rem 1rem .75rem 0; border-bottom: 1px solid var(--gray-700); }
-  .lp-table th:last-child { color: var(--lime); }
-  .lp-table td { padding: 1rem 1rem 1rem 0; border-bottom: 1px solid var(--gray-700); vertical-align: top; width: 50%; }
-  .lp-table td:first-child { color: var(--gray-400); }
-  .lp-table td:last-child { color: var(--white); }
-  .lp-table td:last-child span { color: var(--lime); }
-  .lp-plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gutter); margin-top: 1.5rem; align-items: stretch; }
-  .plan { display: grid; gap: .75rem; align-content: start; padding: 2rem; border: 1px solid var(--gray-700); background: rgba(17, 17, 17, .85); }
+  .lp-trust { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr 1fr 2fr; gap: var(--gutter); border-top: 1px solid var(--gray-700); padding-top: 1.25rem; margin-top: .5rem; }
+  .lp-trust > div { display: flex; flex-direction: column; justify-content: space-between; gap: .5rem; }
+  .lp-trust dd { font-family: var(--font-mono); font-weight: 700; font-size: 1.35rem; letter-spacing: .02em; font-variant-numeric: tabular-nums; color: var(--white); line-height: 1.1; }
+  .lp-trust dd.lp-trust-names { font-size: .8rem; font-weight: 400; color: var(--gray-200); line-height: 1.5; }
+  .lp-pain, .lp-proof, .lp-proc, .lp-price, .lp-faq { display: grid; gap: 1.5rem; justify-items: start; }
+  .lp-pain h2, .lp-proof h2, .lp-proc h2 { max-width: 20ch; }
+  .lp-sub { color: var(--gray-300); max-width: 60ch; }
+  .lp-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gutter); width: 100%; }
+  .lp-costs li { display: grid; gap: .6rem; align-content: start; padding: 1.5rem; background: var(--gray-900); border: 1px solid var(--gray-700); border-radius: 12px; }
+  .lp-costs p { color: var(--gray-200); }
+  .lp-n { color: var(--lime); }
+  .lp-res li { display: grid; gap: .5rem; align-content: start; }
+  .lp-res .mono { color: var(--lime); margin-top: .5rem; }
+  .lp-res p:last-child { color: var(--gray-200); }
+  .lp-res :global(img) { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border: 1px solid var(--gray-700); border-radius: 8px; }
+  .lp-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--gutter); width: 100%; margin-top: 1rem; }
+  .lp-steps li { display: grid; gap: .5rem; align-content: start; padding-top: 1.5rem; border-top: 1px solid var(--gray-700); position: relative; }
+  .lp-steps p { color: var(--gray-200); font-size: .95rem; }
+  .lp-node { position: absolute; top: -6px; left: 0; width: 11px; height: 11px; border-radius: 50%; background: var(--lime); }
+  .lp-steps .mono { color: var(--lime); }
+  .lp-promise-band { padding: 14px 18px; border: 1px solid var(--lime); border-radius: 12px; background: var(--black); color: var(--gray-200); max-width: 62rem; }
+  .lp-promise-band b { color: var(--white); }
+  .lp-plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gutter); width: 100%; align-items: stretch; }
+  .plan { display: grid; gap: .75rem; align-content: start; padding: 2rem; border: 1px solid var(--gray-700); background: var(--gray-900); border-radius: 12px; }
   .plan--pop { border-color: var(--lime); }
   .plan-pop { color: var(--lime); }
   .plan-price { font-family: var(--font-display); font-weight: 600; font-size: clamp(2.5rem, 4vw, 3.5rem); color: var(--white); line-height: 1; }
+  .plan-price.bf-on .plan-was { display: block; margin: .5em 0 0; }
+  .plan-was { font-size: .4em; color: var(--gray-400); margin-left: .4em; }
   .plan-for { color: var(--gray-400); }
   .plan-rows { display: grid; gap: .5rem; margin: .5rem 0 1rem; }
   .plan-rows li { padding-left: 1.3rem; position: relative; color: var(--gray-200); }
   .plan-rows li::before { content: ''; position: absolute; left: 0; top: .6em; width: 6px; height: 6px; border-radius: 50%; background: var(--lime); }
   .plan .btn { justify-self: start; margin-top: auto; }
-  .lp-note { color: var(--gray-300); }
-  .lp-chips, .lp-pills { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .lp-note { color: var(--gray-300); font-size: .75rem; letter-spacing: .04em; line-height: 1.7; }
+  .lp-chips { display: flex; flex-wrap: wrap; gap: .5rem; }
   .lp-chips .chip { color: var(--gray-200); min-height: 40px; }
-  .lp-res li { border-top: 1px solid var(--gray-700); padding-top: 1.25rem; display: grid; gap: .5rem; align-content: start; }
-  .lp-res .mono { color: var(--lime); }
-  .lp-names { color: var(--gray-400); font-size: 12px; letter-spacing: .06em; line-height: 1.7; max-width: 900px; }
-  .lp-names span { color: var(--gray-300); margin-right: .4rem; }
-  .lp-guarantee { display: flex; flex-wrap: wrap; gap: 8px 22px; padding: 14px 18px; border: 1px solid var(--lime); border-radius: 12px; background: var(--lime-06); }
-  .lp-guarantee li { color: var(--white); font-weight: 500; }
-  .lp-guarantee span { color: var(--lime); }
-  .lp-fit { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); }
-  .lp-fit > div { display: grid; gap: .75rem; align-content: start; padding: 20px; border: 1px solid var(--gray-700); border-radius: 12px; }
-  .lp-fit ul { display: grid; gap: .45rem; color: var(--gray-300); padding-left: 1.1rem; list-style: disc; }
-  .lp-labsec { display: grid; gap: 1.25rem; }
-  @media (max-width: 767px) { .lp-fit { grid-template-columns: 1fr; } }
-  .lp-res :global(img) { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border: 1px solid var(--gray-700); border-radius: 8px; }
-  .lp-res .lp-res-site { color: var(--gray-400); }
-  .lp-person { display: flex; gap: 14px; align-items: flex-start; padding: 16px; border: 1px solid var(--gray-700); border-radius: 12px; background: var(--gray-900); }
-  .lp-person img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; flex: none; }
-  .lp-person p { color: var(--gray-200); font-size: .95rem; }
-  .lp-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--gutter); margin-top: 2rem; }
-  .lp-steps li, .lp-4 li { display: grid; gap: .6rem; align-content: start; padding-top: 1.5rem; border-top: 1px solid var(--gray-700); position: relative; }
-  .lp-node { position: absolute; top: -6px; left: 0; width: 11px; height: 11px; border-radius: 50%; background: var(--lime); }
-  .lp-steps .mono { color: var(--lime); }
-  .lp-guar p { max-width: 62ch; }
-  .lp-mid { background: var(--lime); padding: 72px 0; }
+  .lp-faq > :global(.faq) { width: 100%; max-width: 1000px; }
+  .lp-mid { background: var(--lime); padding: clamp(72px, 10vh, 112px) 0; }
   .lp-mid, .lp-mid :global(*) { color: var(--black); }
-  .lp-mid-in { display: grid; gap: .75rem; justify-items: start; }
+  .lp-mid-in { display: grid; gap: 1rem; justify-items: start; }
+  .lp-mid h2 { max-width: 16ch; }
   .lp-mid .btn--black, .lp-mid .btn--black :global(*) { color: var(--lime); }
-  .lp-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gutter); margin-top: 1.5rem; }
-  .lp-tiles { display: grid; grid-template-columns: repeat(2, 1fr); /* 4 concept sites → 2×2 */ gap: var(--gutter); margin: 1.5rem 0; }
-  .lp-tiles a { display: grid; gap: .4rem; }
-  .lp-tiles :global(img) { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border: 1px solid var(--gray-700); transition: border-color .2s; }
-  .lp-tiles a:hover :global(img), .lp-tiles a:focus-visible :global(img) { border-color: var(--lime); }
-  .tile-t { color: var(--white); font-weight: 600; }
-  .tile-l { color: var(--gray-400); font-style: italic; }
-  .lp-work-more { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 1rem; }
-  .lp-faq > :global(.faq) { max-width: 1000px; }
-  .lp-form { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gutter); row-gap: 2rem; }
-  .lp-form-side { grid-column: 1 / span 4; display: grid; gap: 1.25rem; align-content: start; }
-  .lp-form > :global(.qf) { grid-column: 6 / span 7; }
-  .lp-cap { color: var(--lime); }
-  .lp-pills { display: grid; gap: .6rem; }
-  .lp-pills span { color: var(--lime); }
+  .lp-person { display: flex; gap: 14px; align-items: center; margin-top: 1rem; max-width: 40rem; }
+  .lp-person img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; flex: none; border: 2px solid var(--black); }
+  .lp-person a { text-decoration: underline; text-underline-offset: .2em; }
+  .lp-m-cta { display: none; justify-self: start; }
   @media (max-width: 1023px) {
-    .lp-trust { grid-template-columns: 1fr 1fr; }
+    .lp-hero { min-height: 0; }
+    .lp-m-cta { display: inline-flex; } /* phones/tablets: the brief card sits below the first screen, so the first screen gets the button */
+    .lp-hero-copy, .lp-cta { grid-column: 1 / -1; }
+    .lp-trust { grid-template-columns: 1fr 1fr 1fr; }
+    .lp-trust > div:last-child { grid-column: 1 / -1; }
     .lp-3, .lp-plans { grid-template-columns: 1fr; }
     .lp-steps { grid-template-columns: 1fr 1fr; }
-    .lp-4, .lp-tiles { grid-template-columns: 1fr 1fr; }
-    .lp-form > :global(*) { grid-column: 1 / -1 !important; }
   }
-  @media (max-width: 599px) { .lp-steps, .lp-4 { grid-template-columns: 1fr; } .lp-tiles { gap: 12px; } .lp-tiles .tile-l { display: none; } .lp-days em { display: none; } }
-  .lp-founding { display: inline-block; max-width: 34rem; margin: 1rem 0 0; padding: .75rem 1rem; border: 1px solid var(--lime); border-radius: 10px; font-size: 1rem; line-height: 1.5; }
-  .lp-founding strong { color: var(--lime); }
+  @media (max-width: 599px) {
+    .lp-steps { grid-template-columns: 1fr; }
+    .lp-hero .lp-days { display: none; } /* decorative on a phone: the price and the button lead */
+    .lp-steps p { display: none; } /* phones: day + title is the timeline; the detail lives in the FAQ */
+    .lp-trust { grid-template-columns: 1fr 1fr; }
+    .lp-trust > div:nth-child(3) { display: none; }
+  }
 </style>

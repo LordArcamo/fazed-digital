@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Lp from '../../components/Lp.astro';
-import { lpFaq } from '../../data/lp';
+import { lpFaqTop } from '../../data/lp';
 import { SITE_URL } from '../../data/site';
 import { crumbs, faqPage, ORG_REF } from '../../lib/schema';
 const prices = ["499", "899", "1499"];
@@ -12,7 +12,7 @@ const schema = [
     provider: ORG_REF, areaServed: 'Worldwide', url: `${SITE_URL}/lp/7-day-website`,
     offers: prices.map((p, i) => ({ '@type': 'Offer', name: `${names[i]} Website Package`, price: p, priceCurrency: 'USD', availability: 'https://schema.org/InStock' })),
   },
-  faqPage(lpFaq(false)),
+  faqPage(lpFaqTop(false)),
   crumbs([['7-day website', '/lp/7-day-website']]),
 ];
 ---
