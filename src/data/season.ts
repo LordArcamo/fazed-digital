@@ -8,7 +8,7 @@ export const HALLOWEEN_LIVE = false;
 // Black Friday (owner, 2026-11-24): 50% off the fixed-price 7-day websites, Fri 27 to Mon 30 Nov. Static pages print both
 // prices; html.bf (boot script in Base.astro, visitor's own clock) picks one, so the sale starts and ends by itself.
 // The form emails and the chat use blackFridayLive(). Preview off the live domain with ?season=blackfriday; `on: false` removes it all.
-export const BLACK_FRIDAY = { on: true, from: [2026, 11, 27], to: [2026, 11, 30], dates: '27–30 November', ends: 'Monday 30 November' } as const;
+export const BLACK_FRIDAY = { on: false, /* ended 30 Nov 2026; flip on for the next sale */ from: [2026, 11, 27], to: [2026, 11, 30], dates: '27–30 November', ends: 'Monday 30 November' } as const;
 
 /** Server side: live while it is 27–30 Nov anywhere in the world (UTC+14 to UTC-12), so a price someone saw is always honoured. */
 export const blackFridayLive = (now = Date.now()) => {

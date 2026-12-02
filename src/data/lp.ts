@@ -8,7 +8,7 @@ import { NAP } from './site';
 export const lpFaq = (php: boolean) => {
   const P = php ? prices.php : prices.usd;
   return [
-    { q: 'Is the 7-day delivery actually guaranteed?', a: 'Yes, with two conditions on your side: send everything we need on Day 1, and send your feedback within 24 hours at each review. Do that and we launch in 7 business days. If we miss it on our side, you get 20% off the project fee.' },
+    { q: 'What if you miss the 7 days?', a: 'You get 20% off the project fee. The 7 business days count from when we have everything we need on Day 1, with your feedback within 24 hours at each review. Do your part and the date is on us.' },
     php
       ? { q: 'Why does it cost less than a typical agency?', a: 'Because the scope is fixed. Each package has a set number of pages and revision rounds, and every build follows the same 5-step process. No hourly rates, no open-ended scope. You see the full price before you commit.' }
       : { q: 'Why does it cost less than a typical agency?', a: 'Because the scope is fixed. Each package has a set number of pages and revision rounds, and every build follows the same 5-step process. No hourly rates, no open-ended scope. We’re also a small studio based in Iligan City, Philippines, working with clients in the USA and Australia.' },
@@ -26,6 +26,7 @@ export const lpFaq = (php: boolean) => {
     { q: 'Do you offer ongoing maintenance?', a: `Yes. Monthly plans start at ${P.care} and cover updates, backups, security monitoring, uptime checks and small content changes.` },
     { q: 'What platform will my website be built on?', a: 'Usually WordPress (easy to manage yourself) or Astro (maximum speed and SEO). We recommend the best fit at the Day 1 kickoff.' },
     ...(php ? [
+      { q: 'Why pay ₱19,999 when cheaper websites exist?', a: `Because of what’s included and what we promise. A custom design, 5 pages we plan with you, 2 revision rounds, and the domain, site and content are yours. If we’re late on our side, 20% comes off. You see the full price before you pay anything.` },
       { q: 'Can you meet in person?', a: 'If you’re in or near Iligan City, yes. Otherwise we run the kickoff on a video call.' },
       { q: 'Do you work with businesses outside Iligan?', a: 'Yes, anywhere in the Philippines. Everything runs online, from the Day 1 brief to launch.' },
     ] : []),
@@ -34,22 +35,23 @@ export const lpFaq = (php: boolean) => {
 
 // The LP shows the 6 strongest objections only (conversion rebuild, owner 2026-12-02: "reading too much").
 // The page's FAQPage JSON-LD uses this same list, so visible copy and schema stay equal.
-const TOP = ['Is the 7-day delivery actually guaranteed?', 'What happens after I send the brief?', 'What do I need to provide to get started?', 'What if I’m not happy with the design?', 'Will I own the website?', 'What payment methods do you accept?', 'How do I pay?'];
-export const lpFaqTop = (php: boolean) => lpFaq(php).filter((f) => TOP.includes(f.q)).sort((a, b) => TOP.indexOf(a.q) - TOP.indexOf(b.q));
+const TOP_PH = ['What if you miss the 7 days?', 'What happens after I send the brief?', 'Why pay ₱19,999 when cheaper websites exist?', 'What if I’m not happy with the design?', 'Will I own the website?', 'What payment methods do you accept?', 'Can you meet in person?'];
+const TOP_USD = ['What if you miss the 7 days?', 'What happens after I send the brief?', 'Who will I be working with?', 'What if I’m not happy with the design?', 'Will I own the website?', 'How do I pay?'];
+export const lpFaqTop = (php: boolean) => { const T = php ? TOP_PH : TOP_USD; return lpFaq(php).filter((f) => T.includes(f.q)).sort((a, b) => T.indexOf(a.q) - T.indexOf(b.q)); };
 
 // The 3 packages and the 7-day process: shown on the LPs (Lp.astro) and read by the site chat (src/lib/chat/knowledge.ts).
 export const lpPlans = (variant: 'usd' | 'php') => {
   const P = variant === 'php' ? prices.php : prices.usd;
   const st = offerPrice(variant, 'starter'); // { price, founding }: the founding rate while FOUNDING_PH.on, else the standard price
   return [
-    { id: 'starter', name: 'Starter', price: st.price, was: st.founding ? P.starter : '', tag: st.founding ? `Founding rate · ${FOUNDING_PH.spots} spots` : '', for: st.founding ? `New businesses getting online. Founding rate for our first ${FOUNDING_PH.spots} clients, secured with a refundable deposit.` : 'New businesses getting online', rows: ['5 custom-designed pages', 'Mobile-responsive layout', 'On-page SEO setup', 'Contact form', '2 revision rounds', '7-day delivery'] },
-    { id: 'growth', name: 'Growth', price: P.growth, for: 'Growing small businesses', popular: true, rows: ['8 custom-designed pages', 'Custom design system', 'Advanced on-page SEO', 'Blog + CMS setup · Google Analytics + Search Console', '3 revision rounds', '7-day delivery'] },
-    { id: 'pro', name: 'Pro', price: P.pro, for: 'Businesses ready to scale', rows: ['10+ custom pages', 'Full brand integration', 'Performance optimised (under 2s load)', 'E-commerce ready · Priority support', 'Unlimited revisions', '7-day delivery'] },
+    { id: 'starter', name: 'Starter', price: st.price, was: st.founding ? P.starter : '', tag: st.founding ? `Founding rate · ${FOUNDING_PH.spots} spots` : '', for: variant === 'php' ? 'Moving off Facebook-only' : 'Replacing a rented site', rows: ['5 custom-designed pages', 'Mobile-responsive layout', 'On-page SEO setup', 'Contact form', '2 revision rounds', '7-day delivery'] },
+    { id: 'growth', name: 'Growth', price: P.growth, for: 'You want a blog you can post to yourself', popular: true, rows: ['8 custom-designed pages', 'Custom design system', 'Advanced on-page SEO', 'Blog + CMS setup · Google Analytics + Search Console', '3 revision rounds', '7-day delivery'] },
+    { id: 'pro', name: 'Pro', price: P.pro, for: '10+ pages, ready to sell online', rows: ['10+ custom pages', 'Full brand integration', 'E-commerce ready · Priority support', 'Unlimited revisions', '7-day delivery'] },
   ];
 };
 
 export const lpProcess = [
-  ['Day 1', 'Kickoff & brief', 'You fill in a short brief and send your logo, photos and references. We confirm goals and the timeline.'],
+  ['Day 1', 'Kickoff & brief', 'You send your logo, photos and references through a short content form. We confirm goals and the timeline.'],
   ['Day 2–3', 'Design', 'We design your custom mockups. You review and send feedback within 24 hours.'],
   ['Day 4–5', 'Build', 'We build the full site: mobile-first, fast-loading and set up for search.'],
   ['Day 6', 'Review & revise', 'You test it on our staging link. We make the final changes.'],
