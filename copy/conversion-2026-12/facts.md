@@ -28,6 +28,7 @@ Built 2026-12-02 for the 7-day LP rebuild (branch `lp-convert`), then the automa
 - Founding rate (PH, while `FOUNDING_PH.on`): Starter ₱14,999 for our first 5 clients, secured with a refundable deposit; nothing asked in return — source: `offers.ts`
 - No payment until the quote is approved; deposit refundable if they change their mind before work starts — source: `lp.ts` FAQ
 - The domain, the site and the content are theirs; no lock-in contract — source: `lp.ts` FAQ
+- The client's domain is registered in the client's name — source: owner, 2026-12-02 ("yes domain is in their name")
 - "When it launches, the domain, hosting, logins and files are yours. No lock-in." — source: `services.ts` web chapter
 - Maya publicly warned users about fake Facebook sellers (Jul 2023) — source: Interaksyon, cited in reports/Fazed conversion copywriting research.md (general context, not a Fazed claim)
 - Payment PH: GCash, Maya, BPI, Metrobank, Wise. USD: Wise or bank transfer — source: `lp.ts` FAQ

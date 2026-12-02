@@ -34,11 +34,11 @@ const rows: [string, string][] = php
       ['Customers search Google for what you sell. They find a business with a website and message them, not you.', 'Before launch, every page gets the title and description Google reads. That’s where being found starts.'],
       ['Buyers have been warned about fake Facebook sellers. A page on its own can look like one.', 'Your own website and domain show buyers you’re a real business before they message.'],
       ['Facebook can restrict a page, and hacked pages happen. Your customers go with it.', 'Keep posting on Facebook. Your website and domain are the address that stays yours.'],
-      ['The cheap builder disappeared, and now you can’t even log in to your own site.', 'One fixed price. The domain, hosting, logins and files are yours. No lock-in.'],
+      ['The cheap builder disappeared, and now you can’t even log in to your own site.', 'One fixed price. Your domain is registered in your name, and the hosting, logins and files are yours. No lock-in.'],
       ['You paid a deposit and waited months for a website that never went live.', 'No payment until you approve the quote. Live in 7 business days, or 20% off.'],
     ]
   : [
-      ['You pay every month for a website you don’t own.', `One fixed price from ${P.starter}. The domain, hosting, logins and files are yours.`],
+      ['You pay every month for a website you don’t own.', `One fixed price from ${P.starter}. Your domain is registered in your name, and the hosting, logins and files are yours.`],
       ['Leave the plan and the site goes with it.', 'No contract to cancel. Once it’s paid for, it’s yours to keep or move.'],
       ['The monthly fee keeps creeping up.', `No monthly plan with us. Hosting runs in your own account, so every bill is yours to see and move. Care is optional, from ${P.care.replace('/month', ' a month')}.`],
       ['Your agency stopped answering your emails.', 'Lord Arcamo and a small team in Iligan City, Philippines. A real person replies within one business day.'],
@@ -57,7 +57,7 @@ const gets = [
   ['5 pages, planned with you', 'We agree which five with you on Day 1.'],
   php ? ['Messenger, one tap away', 'We can add a Messenger button, so customers keep messaging you the way they already do.'] : ['A contact form', 'Enquiries land straight in your inbox.'],
   ['See it before we build', 'Your design arrives on Day 2–3, with 2 revision rounds.'],
-  ['Yours to keep', 'The domain, the site and the content are yours. No lock-in.'],
+  ['Yours to keep', 'Your domain is registered in your name. The site and the content are yours. No lock-in.'],
 ]
 // 8Drive is a private staff-only system (case-seo.ts), so it never appears under a 'live sites' style line
 const clients = ['A Framing Company', 'Cleen & Green', 'CrateOnScene', 'The Telecom Shop', 'Canwell', 'Dotted Studios'].filter((t) => caseIndex.some((c) => c.title === t));
@@ -76,7 +76,7 @@ const clients = ['A Framing Company', 'Cleen & Green', 'CrateOnScene', 'The Tele
           <a class="btn btn--lime lp-go" href="#get-started" data-magnetic>Get my start date <span class="arrow" aria-hidden="true">→</span></a>
           <a class="link lp-see" href="#pricing">See prices</a>
         </div>
-        <p class="lp-terms">{FOUNDING ? <Fragment>From <b>{FOUNDING_PH.price}</b> for our first {FOUNDING_PH.spots} clients (usually {FOUNDING_PH.standard}) · No payment until you approve the quote · Pay by GCash, Maya or bank</Fragment> : php ? <Fragment>From <b>{st.price}</b>, one fixed price · No payment until you approve the quote · Pay by GCash, Maya or bank</Fragment> : <Fragment>From <b>{st.price}</b>, one fixed price · No payment until you approve the quote · 7 quick questions, about 60 seconds</Fragment>}</p>
+        <p class="lp-terms">{FOUNDING ? <Fragment>From <b>{FOUNDING_PH.price}</b> for our first {FOUNDING_PH.spots} clients (usually {FOUNDING_PH.standard}) · No payment until you approve the quote · Your domain, in your name · Pay by GCash, Maya or bank</Fragment> : php ? <Fragment>From <b>{st.price}</b>, one fixed price · No payment until you approve the quote · Your domain, in your name · Pay by GCash, Maya or bank</Fragment> : <Fragment>From <b>{st.price}</b>, one fixed price · No payment until you approve the quote · Your domain, in your name</Fragment>}</p>
       </div>
       <figure class="lp-shot">
         <div class="lp-win" aria-hidden="true"><i></i><i></i><i></i><span class="mono">dottedstudios.com</span></div>
@@ -157,7 +157,7 @@ const clients = ['A Framing Company', 'Cleen & Green', 'CrateOnScene', 'The Tele
     </ul>
     <div class="lp-terms-box" aria-label="Our terms">
       <p class="mono">Our terms</p>
-      <ul>{['No payment until you approve the quote.', 'A 50% deposit books your start date. Change your mind before work starts and it’s refunded.', 'The rest is due when your site is finished, before we hand everything over.', 'Live within 7 business days of getting your content, or 20% off if we’re late.', 'The domain, the site and the content are yours.'].map((x) => <li><span aria-hidden="true">✓</span>{x}</li>)}</ul>
+      <ul>{['No payment until you approve the quote.', 'A 50% deposit books your start date. Change your mind before work starts and it’s refunded.', 'The rest is due when your site is finished, before we hand everything over.', 'Live within 7 business days of getting your content, or 20% off if we’re late.', 'Your domain is registered in your name. The site and the content are yours.'].map((x) => <li><span aria-hidden="true">✓</span>{x}</li>)}</ul>
     </div>
     {/* TBC owner: is the domain registered in the client's name, and the yearly domain + hosting cost? Then add them here (copy/conversion-2026-12/lp-7day-*.md priceAfter). */}
     <p class="lp-note mono">After launch: hosting runs in your own account · Care is optional, from {P.care} · Extra pages {P.page} each · {capsCopy.sevenDay}</p>

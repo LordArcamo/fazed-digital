@@ -13,7 +13,7 @@ Ledger: `facts.md`. Copy: `lp-7day-ph.md`, `lp-7day-usd.md` → built into `src/
 LP pages link only to the brief (funnel rule: no links off the LP besides the phone number).
 
 ## TBC for the owner
-1. Is the client's domain registered in the client's name? If yes: hero/guarantee line "Your domain, in your name."
+1. ~~Is the client's domain registered in the client's name?~~ YES (owner, 2026-12-02): now on the hero line, terms box, table, FAQ.
 2. Yearly domain + hosting cost after launch (year 2), to print under the price.
 3. Pro "unlimited revisions": the research flags it as a doubt-raiser; keep, or name a number of rounds?
 
