@@ -14,7 +14,9 @@ const SITE = 'https://www.fazeddigital.com';
 
 export default defineConfig({
   site: SITE,
-  adapter: vercel(),
+  // imagesConfig turns on /_vercel/image so remote article images (Rankpilot's r2.dev, blocked on many PH networks)
+  // are served and resized from our own domain: src/lib/prose.ts
+  adapter: vercel({ imagesConfig: { sizes: [640, 960, 1280], formats: ['image/avif', 'image/webp'], minimumCacheTTL: 2592000, remotePatterns: [{ protocol: 'https', hostname: '**.r2.dev' }] } }),
   trailingSlash: 'ignore',
   integrations: [
     sitemap({
