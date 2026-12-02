@@ -26,16 +26,23 @@ const faq = lpFaqTop(php);
 // the cost of waiting: PH = the Facebook-page problem (approved copy, answers #25); USD = a dated or missing site
 // What the alternative costs. Copy: copy/conversion-2026-12/lp-7day-*.md (local-service-copy run, lint 0 FAIL, 2026-12-02);
 // research: reports/Fazed conversion copywriting research.md ("sell the terms, not the speed").
-const pains = php
+// Problem → fix rows (owner, 2026-12-02: "the copy is not solving any problem"). Pains from the research
+// (reports/Fazed conversion copywriting research.md): PH Facebook-only sellers, US/AU rented sites. Copy deck:
+// copy/conversion-2026-12/lp-7day-pas.md (local-service-copy lint 0 FAIL). Every fix is a ledger fact.
+const rows: [string, string][] = php
   ? [
-      ['Show up on Google.', 'Search “catering in Cagayan de Oro” and Google shows websites and Business Profiles, not Facebook posts.'],
-      ['Look like the real business.', 'Corporate clients and overseas buyers check for a website and a business email before they message you.'],
-      ['Stay yours.', 'Your page runs on Facebook’s rules. Your website and domain are yours, and a Messenger button keeps customers messaging the way they like.'],
+      ['Customers search Google for what you sell. Your Facebook page doesn’t show up, so they call someone else.', 'Your site is set up for Google before launch: the first step to showing up when people search.'],
+      ['Buyers have been warned about fake Facebook sellers. A page on its own can look like one.', 'Your own website and domain show buyers you’re a real business before they message.'],
+      ['Facebook can restrict a page, and hacked pages happen. Your customers go with it.', 'Keep posting on Facebook. Your website and domain are the address that stays yours.'],
+      ['The cheap builder disappeared, and now you can’t even log in to your own site.', 'One fixed price. The domain, hosting, logins and files are yours. No lock-in.'],
+      ['You paid a deposit and waited months for a website that never went live.', 'No payment until you approve the quote. Live in 7 business days, or 20% off.'],
     ]
   : [
-      ['You don’t own it.', 'On many monthly plans, the site stays with the vendor when you leave. Ours is yours once it’s paid for.'],
-      ['The bill never stops.', `A monthly website plan keeps charging long after the site is built. Ours is one fixed price, and care is optional from ${P.care.replace('/month', ' a month')}.`],
-      ['It looks older than you are.', 'Customers check your site before they call. A dated one makes a good business look like a risk.'],
+      ['You pay every month for a website you don’t own.', `One fixed price from ${P.starter}. The domain, hosting, logins and files are yours.`],
+      ['Leave the plan and the site goes with it.', 'No contract to cancel. Once it’s paid for, it’s yours to keep or move.'],
+      ['The monthly fee keeps creeping up.', `No monthly plan to pay. Care is optional, from ${P.care.replace('/month', ' a month')}.`],
+      ['Your agency stopped answering your emails.', 'A named team in the Philippines. A real person replies within one business day.'],
+      ['You paid months ago and the site still isn’t live.', 'Live in 7 business days, or 20% off. No payment until you approve the quote.'],
     ];
 // real, named work (cases.ts; no metrics: CASE_METRICS_REAL = false). Dotted Studios = the one real 1-week build.
 const workAll = [
@@ -64,15 +71,15 @@ const clients = caseIndex.map((c) => c.title).slice(0, 6);
     <div class="container lp-hero-in">
       <div class="lp-hero-copy">
         <p class="mono lp-eye">{php ? '🇵🇭 For Philippine businesses · Built in Iligan City' : 'Small business websites · Built in the Philippines'}</p>
-        <h1 id="lp-h" class="lp-h1">{php ? <Fragment>Your Facebook page, <span class="dim">now a website you own.</span></Fragment> : <Fragment>Stop renting your website. <span class="dim">Own it, from {P.starter}.</span></Fragment>}</h1>
+        <h1 id="lp-h" class="lp-h1">{php ? <Fragment>Customers search Google. <span class="dim">Your page isn’t there.</span></Fragment> : <Fragment>Renting your website? <span class="dim">Own it, from {P.starter}.</span></Fragment>}</h1>
         <p class="t-body-l lp-deck">{php
-          ? 'We turn the photos and details you already post into a website you own, live in 7 business days.'
-          : 'A custom website you own, built by our team in the Philippines and live in 7 business days.'}</p>
+          ? 'Get your own website, built from the photos and details you already post. Live in 7 business days, or 20% off.'
+          : 'Get a custom website that’s yours for one fixed price. Live in 7 business days, or 20% off.'}</p>
         <div class="lp-cta">
           <a class="btn btn--lime lp-go" href="#get-started" data-magnetic>Get my start date <span class="arrow" aria-hidden="true">→</span></a>
           <a class="link lp-see" href="#pricing">See prices</a>
         </div>
-        <p class="lp-terms">{FOUNDING ? <Fragment>From <b>{FOUNDING_PH.price}</b> founding rate</Fragment> : <Fragment>From <b>{bf ? <Fragment><span class="bf-off">{st.price}</span><span class="bf-on">{bf}</span></Fragment> : st.price}</b></Fragment>} · No payment until you approve the quote · Live in 7 days or 20% off</p>
+        <p class="lp-terms">{FOUNDING ? <Fragment>From <b>{FOUNDING_PH.price}</b> founding rate</Fragment> : <Fragment>From <b>{bf ? <Fragment><span class="bf-off">{st.price}</span><span class="bf-on">{bf}</span></Fragment> : st.price}</b></Fragment>} · No payment until you approve the quote · Built in Iligan City, Philippines</p>
       </div>
       <figure class="lp-shot">
         <div class="lp-win" aria-hidden="true"><i></i><i></i><i></i><span class="mono">dottedstudios.com</span></div>
@@ -92,11 +99,15 @@ const clients = caseIndex.map((c) => c.title).slice(0, 6);
     </div>
   </section>
 
-  <!-- 3 · Problem -->
+  <!-- 3 · Problem → fix: their pain in their words, our answer beside it -->
   <section class="section container lp-pain" aria-labelledby="pain-h">
-    <h2 id="pain-h" class="t-d2">{php ? <Fragment>What a page <span class="dim">can’t do.</span></Fragment> : <Fragment>What renting <span class="dim">costs you.</span></Fragment>}</h2>
-    <ol class="lp-3 lp-costs">{pains.map(([h, b], i) => <li><span class="mono lp-n">{String(i + 1).padStart(2, '0')}</span><h3 class="t-h3">{h}</h3><p>{b}</p></li>)}</ol>
-    {php && <p class="lp-sub">Keep your Facebook page. The website gives it a home on Google.</p>}
+    <h2 id="pain-h" class="t-d2">Sound familiar?</h2>
+    <p class="lp-sub">{php ? 'Here’s what selling only on Facebook costs you. Each one has a fix.' : 'Here’s what a rented website costs you. Each one has a fix.'}</p>
+    <div class="lp-pf" role="table" aria-label="Problems and how we fix them">
+      <div class="lp-pf-hd" role="row"><span class="mono" role="columnheader">The problem</span><span class="mono" role="columnheader">How we fix it</span></div>
+      {rows.map(([pain, fix]) => <div class="lp-pf-row" role="row"><p class="lp-pf-p" role="cell"><span aria-hidden="true">✕</span>{pain}</p><p class="lp-pf-f" role="cell"><span aria-hidden="true">✓</span>{fix}</p></div>)}
+    </div>
+    <a class="btn btn--lime" href="#get-started">{php ? 'Get my own website' : 'Get a site I own'} <span class="arrow" aria-hidden="true">→</span></a>
   </section>
 
   <!-- 4 · What you get (Starter, in plain words) -->
@@ -104,7 +115,7 @@ const clients = caseIndex.map((c) => c.title).slice(0, 6);
     <div class="lp-get-head">
       <h2 id="get-h" class="t-d2">{php ? <Fragment>Everything a first <span class="dim">website needs.</span></Fragment> : <Fragment>Everything you need. <span class="dim">Nothing rented.</span></Fragment>}</h2>
       <p class="lp-sub">What’s in Starter, the package most new sites start with.</p>
-      <a class="btn btn--lime" href="#get-started">{php ? 'Turn my page into a website' : 'Get a site I own'} <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="btn btn--lime" href="#get-started">Get my start date <span class="arrow" aria-hidden="true">→</span></a>
     </div>
     <ul class="lp-gets">{gets.map(([t, b]) => <li><span class="lp-tick" aria-hidden="true">✓</span><b>{t}</b><span>{b}</span></li>)}</ul>
   </section>
@@ -179,7 +190,7 @@ const clients = caseIndex.map((c) => c.title).slice(0, 6);
   .lp-hero-in { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gutter); row-gap: 2.5rem; align-items: center; }
   .lp-hero-copy { grid-column: 1 / span 7; display: grid; gap: 1.5rem; justify-items: start; }
   .lp-eye { color: var(--gray-300); }
-  .lp-h1 { font-size: clamp(2.5rem, 4.3vw, 4.5rem); line-height: 1.02; letter-spacing: -.025em; }
+  .lp-h1 { font-size: clamp(2.4rem, 3.6vw, 4rem); line-height: 1.02; letter-spacing: -.025em; }
   .lp-h1 .dim { display: block; } /* two thoughts, two lines: the problem, then the answer */
   .lp-deck { max-width: 40ch; color: var(--gray-200); }
   .lp-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-top: .25rem; }
@@ -201,11 +212,18 @@ const clients = caseIndex.map((c) => c.title).slice(0, 6);
   .lp-strip ul { display: flex; flex-wrap: wrap; gap: .5rem 2rem; }
   .lp-strip li { font-family: var(--font-display); font-weight: 600; font-size: 1.125rem; color: var(--white); letter-spacing: -.01em; }
 
-  /* 3 · problem */
+  /* 3 · problem → fix */
   .lp-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gutter); width: 100%; }
-  .lp-costs li { display: grid; gap: .6rem; align-content: start; padding: 1.75rem; background: var(--gray-900); border: 1px solid var(--gray-700); border-radius: 14px; }
-  .lp-costs p { color: var(--gray-200); }
-  .lp-n { color: var(--lime); }
+  .lp-pf { width: 100%; border: 1px solid var(--gray-700); border-radius: 16px; overflow: hidden; }
+  .lp-pf-hd, .lp-pf-row { display: grid; grid-template-columns: 1fr 1fr; }
+  .lp-pf-hd span { padding: 1rem 1.5rem; color: var(--gray-300); font-size: .72rem; letter-spacing: .1em; background: var(--gray-900); }
+  .lp-pf-hd span + span { color: var(--lime); }
+  .lp-pf-row { border-top: 1px solid var(--gray-700); }
+  .lp-pf-p, .lp-pf-f { display: grid; grid-template-columns: 1.6rem 1fr; gap: .5rem; padding: 1.35rem 1.5rem; font-size: 1.0625rem; line-height: 1.5; }
+  .lp-pf-p { color: var(--white); font-weight: 500; }
+  .lp-pf-p span { color: var(--err); font-weight: 700; } /* the token for "wrong" (tokens.css) */
+  .lp-pf-f { color: var(--gray-200); background: var(--lime-06); border-left: 1px solid var(--gray-700); }
+  .lp-pf-f span { color: var(--lime); font-weight: 700; }
 
   /* 4 · what you get */
   .lp-get { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gutter); row-gap: 2rem; align-items: start; }
@@ -272,6 +290,9 @@ const clients = caseIndex.map((c) => c.title).slice(0, 6);
     .lp-hero { padding-top: calc(var(--header-h) + 32px); }
     .lp-gets { grid-template-columns: 1fr; }
     .lp-steps { grid-template-columns: 1fr; }
+    .lp-pf-hd { display: none; }
+    .lp-pf-row { grid-template-columns: 1fr; }
+    .lp-pf-f { border-left: 0; border-top: 1px dashed var(--gray-700); }
     .lp-steps p { display: none; } /* phones: day + title is the timeline; the detail lives in the FAQ */
     .lp-strip ul { gap: .35rem 1.25rem; }
     .lp-strip li { font-size: 1rem; }
