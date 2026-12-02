@@ -67,7 +67,7 @@ const bookCard = (where: 'rail' | 'inline') => ({ where, h: where === 'rail' ? r
         <p class="qz-coach" data-coach role="status" aria-live="polite"></p>
         <p class="qz-resume" data-resume-row hidden><button type="button" class="qz-resume-go" data-resume><span data-resume-label>{start.resume}</span> <span aria-hidden="true">→</span></button><button type="button" class="qz-textbtn" data-restart>{start.restart}</button></p>
         <div class="qz-prog" aria-hidden="true">
-          <p class="qz-prog-t"><b data-count-n>1</b><span data-count-of>{chrome.of} {total}</span><em data-count-chip>{chrome.aboutYou}</em></p>
+          <p class="qz-prog-t"><b data-count-n>Question 1</b><span data-count-of></span><em data-count-chip>{chrome.aboutYou}</em></p>
           <div class="qz-track"><i data-bar style={`width:${(0.5 / total) * 100}%`}></i><s data-knob></s></div>
         </div>
 

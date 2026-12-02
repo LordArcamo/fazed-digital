@@ -40,15 +40,17 @@ export interface Question {
 
 /* ── Page ───────────────────────────────────────────────── */
 export const page = {
-  title: 'Website Quiz: Does Your Site Make People Call? | Fazed',
-  description: '12 one-tap questions on how your website looks, reads and persuades. Get a free score in about 90 seconds, plus the 3 fixes that matter most.',
+  title: 'Free Quiz: Is Your Website or Facebook Page Bringing Customers? | Fazed',
+  description: 'One-tap questions on how your website or Facebook page looks, reads and persuades. Your result in about a minute, free, plus the fixes that matter most.',
 };
 
 /* ── First screen (Direction B "Lime Room": the hero holds Q1, no Start gate) ── */
 const founderProjects = stats[0]; // "120+ Projects by our founder" (owner-confirmed, proof.ts)
 export const start = {
-  h1: ['Does your website make people call?', 'Score it in 12 taps.'],
-  meta: 'Free · About 90 seconds · No sign-up to see your score', // NEW (Direction B mock): recombines the copy's eyebrow + trust line 3
+  // Owner, 2026-12-02: 86% of visitors left before Q1. The old H1 spoke only to website owners (most PH buyers are
+  // Facebook-only) and asked for effort first ("12 taps"). Now it includes Facebook-only owners and leads with the payoff.
+  h1: ['Is your website or Facebook page', 'bringing you customers?'],
+  meta: 'Free · About a minute · Your result right away, no sign-up',
   trust: [
     `${founderProjects.value}${founderProjects.suffix} projects by our founder since ${FOUNDED}`,
     `A studio in ${NAP.city} · clients in the USA, Australia and the Philippines`,
@@ -76,12 +78,12 @@ export const chrome = {
 // `coach` = the micro-feedback line shown for about 1.5 s at the top of the next screen (copy/quiz.md §3).
 export const questions: Question[] = [
   {
-    id: 'has', n: 'Q1', kind: 'choice', h: 'Do you have a website?',
+    id: 'has', n: 'Q1', kind: 'choice', h: 'Where do customers find you online now?',
     options: [
-      { v: 'yes', label: 'Yes' },
-      { v: 'building', label: 'It’s being built', coach: 'Good timing. Fixing things before launch is the cheap way.' },
-      { v: 'facebook', label: 'Only a Facebook page', coach: 'A good start. Next: a page you own.' },
-      { v: 'no', label: 'No, not yet' },
+      { v: 'yes', label: 'On my website' },
+      { v: 'facebook', label: 'Only on my Facebook page', coach: 'A good start. Next: a page you own.' },
+      { v: 'building', label: 'My website is being built', coach: 'Good timing. Fixing things before launch is the cheap way.' },
+      { v: 'no', label: 'Nowhere yet' },
     ],
   },
   {
@@ -490,7 +492,7 @@ export const result = {
   },
   casesH: { match: 'Work for businesses like yours', local: 'Work for local service businesses', any: 'Recent work' },
   share: 'Send this quiz to your web person',
-  shareText: 'Score your website in 12 taps:',
+  shareText: 'Score your website or Facebook page in about a minute:',
   shared: 'Link copied',
   retake: 'Retake the quiz',
   footnote: 'Your score is based on your answers, not a scan of your site. On a call we look at the real thing.',

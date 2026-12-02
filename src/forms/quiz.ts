@@ -97,8 +97,10 @@ export function initQuiz(root: HTMLElement) {
     root.dataset.step = cur === 0 ? 'first' : 'mid';
     screens.forEach((x) => { const on = x === s; x.hidden = !on; x.inert = !on; });
     const n = cur + 1, total = list.length, p = ((n - 0.5) / total) * 100;
-    $('[data-count-n]').textContent = String(n);
-    $('[data-count-of]').textContent = `${D.t.of} ${total}`;
+    $('[data-count-n]').textContent = cur === 0 ? 'Question 1' : String(n);
+    // Q1 shows no total: the path (and so the length: 12 with a website, 5 without) is unknown until it's answered,
+    // and "of 12" on the first screen read as effort (owner, 2026-12-02: 86% left before Q1)
+    $('[data-count-of]').textContent = cur === 0 ? '' : `${D.t.of} ${total}`;
     const area = q.area ? AREA.get(q.area)! : D.t.aboutYou;
     $('[data-count-chip]').textContent = total >= 10 && n === Math.ceil(total / 2) ? `${area} · ${D.t.halfway}` : area;
     $('[data-bar]').style.width = `${p}%`;
