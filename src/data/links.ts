@@ -52,7 +52,7 @@ const POSTS: Record<string, [Key, string][]> = {
   'how-long-to-build-a-website': [['web', 'Custom website design and development'], ['02', 'The 8-week Cleen & Green brand and website'], ['03', 'CrateOnScene, an app MVP shipped in 5 weeks']],
   'website-cost-australia-2027': [['08', 'A Queensland law firm’s website and client portal'], ['05', 'Canwell, an Australian health platform with an admin portal'], ['web', 'Website design and development, quoted in USD']],
   'payment-gateway-philippines-gcash': [['ecom', 'E-commerce website design and development'], ['systems', 'Custom booking systems and portals'], ['06', 'The 8Drive car rental booking system']],
-  'website-design-general-contractors': [['01', 'A Framing Company, a Utah framing contractor’s website'], ['web', 'Website design for trades and contractors'], ['framer', 'A Framer concept site for a plumber and electrician']],
+  'website-design-general-contractors': [['01', 'Construction website design for a Utah framing contractor'], ['web', 'Website design for trades and contractors'], ['framer', 'A Framer concept site for a plumber and electrician']],
   'brand-identity-price-philippines': [['brand', 'Our brand identity design service'], ['02', 'The Cleen & Green rebrand'], ['09', 'Dotted Studios, an Iligan City branding studio’s website']],
   'small-business-website-cost-uk': [['web', 'What a custom website build includes'], ['framer', 'Framer website design, quoted upfront'], ['webflow', 'Webflow website development']],
   'magento-to-prestashop-migration': [['04', 'The Telecom Shop: the full migration case study'], ['ecom', 'E-commerce store migrations'], ['seo', 'SEO support before and after a platform move']],

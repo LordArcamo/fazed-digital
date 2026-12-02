@@ -2,17 +2,23 @@
 // Case study SEO layer. Facts come only from src/data/cases.ts (cases + CASE_EXTRA) and src/data/proof.ts (prices).
 // Brief and keyword research: docs/seo/pages/case-seo.md. UK spelling in copy. No metrics (CASE_METRICS_REAL is false).
 import { serviceHref } from './service-nav';
+import { prices } from './proof';
+import { NAP } from './site';
 export interface CaseSeo { kw: string; h1Tail: string; seoTitle: string; seoDescription: string; summary: string; stack: string[]; faq: { q: string; a: string }[]; related: { href: string; label: string }[] }
 
 export const caseSeo: Record<string, CaseSeo> = {
   '01': {
-    kw: 'framing contractor website design',
-    h1Tail: 'WordPress website for a Utah framing contractor',
-    seoTitle: 'Framing Contractor Website Design, Utah | Fazed Digital',
-    seoDescription: 'Framing contractor website design for A Framing Company in Utah: a portfolio-led WordPress site with pages for framing, concrete and roofing. 6 weeks.',
-    summary: 'A Framing Company is a Utah framing contractor working on residential and commercial builds. Fazed Digital designed and built its portfolio-led WordPress website in 6 weeks, with pages for wood framing, concrete and roofing and a gallery of finished builds. The team edits it themselves, and the site is now a core part of how they pitch for work.',
+    // Retargeted 2026-12-03: Search Console shows this page for "construction web design utah" (131 impressions, pos 24)
+    // and "website design for contractor utah / salt lake city / west jordan", not "framing contractor website".
+    kw: 'construction website design Utah',
+    h1Tail: 'Construction website design for a Utah framing contractor',
+    seoTitle: 'Construction Website Design, Utah: Case Study | Fazed',
+    seoDescription: `Construction website design for a Utah framing contractor: a WordPress site with a project gallery and pages the team edits itself. 7-day sites from ${prices.usd.starter}.`,
+    summary: 'A Framing Company is a Utah framing contractor working on residential and commercial builds. Fazed Digital designed and built its construction website on WordPress in 6 weeks: pages for wood framing, concrete and roofing, a gallery of finished builds across Utah, and past-client testimonials where decisions get made. The team edits it themselves, and the site is now a core part of how they pitch for work.',
     stack: ['WordPress'],
     faq: [
+      { q: 'Do you design websites for contractors in Utah?', a: `Yes. A Framing Company is a Utah framing contractor, and we designed and built its website remotely from Iligan City, Philippines. We work with clients across the USA through a written brief, a staging link to review and scheduled calls. US clients can call or text us on ${NAP.phoneUS}.` },
+      { q: 'How much does a construction or handyman website cost?', a: `Our 7-day website starts at ${prices.usd.starter} for 5 pages and 2 revision rounds, live in 7 business days. Growth is ${prices.usd.growth} for 8 pages with a blog, and Pro is ${prices.usd.pro} for 10 or more pages. A bigger build like A Framing Company’s, which took 6 weeks, is quoted once the scope is clear.` },
       { q: 'How long does a contractor website take to build?', a: 'The A Framing Company site took 6 weeks, including design, service pages for wood framing, concrete and roofing, a project gallery and testimonials. A smaller contractor site can go live faster on our 7-day website package, which starts at $499.' },
       { q: 'What should a framing contractor website include?', a: 'This one was built for three audiences: general contractors, developers and homeowners. It has a clear page per service, a gallery of completed builds across Utah, past-client testimonials where decisions get made, and a mobile-first layout for people checking from a job site.' },
       { q: 'Can we update our own projects after launch?', a: 'Yes. The site runs on WordPress, so the A Framing Company team adds new projects and edits content themselves, with no code and no developer needed for day-to-day changes.' },
@@ -142,9 +148,9 @@ export const caseSeo: Record<string, CaseSeo> = {
   },
   '08': {
     kw: 'law firm client portal',
-    h1Tail: 'Law firm website, client portal and mobile app',
+    h1Tail: 'Legal client portal, website and mobile app for a law firm', // "legal client portal" pos 28 (2026-12-03)
     seoTitle: 'Law Firm Client Portal, Website & Mobile App | Fazed',
-    seoDescription: 'A law firm client portal, website and iOS and Android app for QLD Law Group in Queensland. Clients track matters and upload documents. 14 weeks.',
+    seoDescription: 'A legal client portal, website and iOS and Android app for QLD Law Group, a Queensland law firm. Clients track matters, upload documents and message lawyers.',
     summary: 'QLD Law Group is a Queensland law firm serving individuals and companies. Over 14 weeks, Fazed Digital delivered three connected products: a public website, a secure client portal where clients track matter progress, upload documents and message their lawyer, and iOS and Android apps with the same access. Clients now self-serve uploads and status checks.',
     stack: ['iOS app', 'Android app'],
     faq: [

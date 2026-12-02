@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import BlogCover from '../../components/BlogCover.astro';
 import OfferCard from '../../components/OfferCard.astro';
 import { phPosts } from '../../data/blog-markets';
-import { seoTitles } from '../../data/blog-seo';
+import { seoTitles, seoDescriptions } from '../../data/blog-seo';
 import postsIndex from '../../data/.generated/posts.json';
 import { SITE_URL } from '../../data/site';
 import { crumbs, ORG_REF } from '../../lib/schema';
@@ -2590,7 +2590,7 @@ const schema = [
   crumbs([['Blog', '/blog'], [category, `/blog/category/${catSlug(category)}`], [title, `/blog/${slug}`]]),
 ];
 ---
-<Base title={pageTitle} description={excerpt} image={`/og/blog/${slug}.png`} formation="none" schema={schema} current="/blog">
+<Base title={pageTitle} description={seoDescriptions[slug] ?? excerpt} image={`/og/blog/${slug}.png`} formation="none" schema={schema} current="/blog">
   <div class="progress" aria-hidden="true"><span></span></div>
   <article class="post">
     <header class="container p-head">

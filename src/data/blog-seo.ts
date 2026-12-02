@@ -29,4 +29,17 @@ export const seoTitles: Record<string, string> = {
   'client-testimonials-strategy': 'How to Collect and Use Client Testimonials',
   'website-speed-fixes': 'Why Is My Website So Slow? 7 Causes and Fixes',
   'facebook-page-vs-website': 'Facebook Page vs Website: Why PH Businesses Need Both',
+  // CTR pass 2026-12-03 (Search Console, 31 Aug–30 Nov): pages showing on Google pages 2–3 with 0 clicks,
+  // retitled to match the searches they already appear for.
+  'payment-gateway-philippines-gcash': 'GCash Payment Gateway and API Integration for Websites', // "gcash payment gateway api" pos 14, "gcash api integration" pos 19
+  'astro-vs-nextjs-agencies': 'Astro vs Next.js: When to Use Each, From a Team Using Both', // "astro vs next.js" pos 21; old tag said "in 2025"
+  'magento-to-prestashop-migration': 'Magento to PrestaShop Migration: A Real Store Move', // "magento to prestashop" pos 17
+};
+
+// Meta descriptions that replace the excerpt in search results (the on-page deck keeps the excerpt).
+// Same CTR pass; every claim is in the post body.
+export const seoDescriptions: Record<string, string> = {
+  'payment-gateway-philippines-gcash': 'To accept GCash on your website you need a gateway, not a QR code. PayMongo, Xendit, DragonPay and Paynamics compared, and what API integration involves.',
+  'astro-vs-nextjs-agencies': 'Astro for marketing sites and blogs, Next.js for apps with logins and live data. How the two compare on speed, SEO, hosting, upkeep and hiring.',
+  'magento-to-prestashop-migration': 'How a Magento to PrestaShop migration works: data audit, a parallel build, staged moves of products, customers and orders, and redirects that keep rankings.',
 };
