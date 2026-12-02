@@ -16,6 +16,71 @@ import rankpilotPosts from '../../data/.generated/rankpilot.json';
 export function getStaticPaths() {
   const posts = [
     {
+      slug: '3d-website-design-is-it-worth-it',
+      title: "3D Websites for Brands: When Immersive Is Worth It",
+      category: 'Design',
+      date: '02 Dec 2026',
+      readTime: '4 min read',
+      author: 'Lord Arcamo',
+      authorRole: 'Founder',
+      authorPhoto: '/images/team/lord.jpeg',
+      image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&h=630&fit=crop&auto=format&q=80',
+      excerpt: "3D website design looks impressive — but is it right for your brand? Here is when immersive visuals convert, and when they just slow things down.",
+      content: `
+        <p>3D website design means adding three-dimensional visuals, geometry or interactive environments to a site — from subtle depth effects to fully rendered scenes. It works well for brands that sell premium, complex or visually distinctive products. For most small businesses, a well-structured two-dimensional site will perform better.</p>
+        <h2>What 3D Adds to a Brand Website</h2>
+        <p>A well-executed three-dimensional element on a website does two things: it communicates that your product or brand has depth and craftsmanship, and it invites the visitor to explore rather than scroll and leave. This is useful when what you are selling is difficult to photograph — machinery, architecture, jewellery, software, or anything where a flat image loses the detail that justifies the price.</p>
+        <p>The practical formats range from interactive product viewers (the visitor rotates or zooms a 3D model) to ambient background animations that reinforce your visual identity without asking for input. Scroll-driven 3D sequences — where animation plays as the user moves down the page — are common on product launch sites and portfolio pages for studios that want to demonstrate technical range.</p>
+        <h2>When 3D Website Design Earns Its Place</h2>
+        <p>Three broad situations justify the investment. First, your product is the hero: a hardware startup, a bespoke furniture maker, an architecture practice or a jewellery brand where showing the object from every angle is a selling argument. Second, the brand positioning is premium enough that visitors expect a considered, crafted experience before they trust the price. Third, you are in a competitive field where your site's motion and depth are a direct signal that your work is different — a creative studio, a games company, or a technology product where the site itself is part of the demo.</p>
+        <p>In each case, the 3D element has a job to do in the sales funnel, not just the aesthetic. If you can explain what the visual communicates to the buyer, it is probably worth considering. If the answer is "it looks cool," it may not convert the way you need it to.</p>
+        <h2>When It Works Against You</h2>
+        <p>Heavy 3D scenes are expensive to load. A scene that runs at 60 frames per second on a mid-range laptop may stutter on a three-year-old phone on a slow connection — and your visitor is not going to wait. Page speed is a ranking factor for Google, and a slow page penalises your visibility before anyone sees the animation.</p>
+        <p>Service businesses with straightforward conversion goals — a plumber, a dentist, a consultancy — rarely benefit from 3D. Their visitors want to know the price, the location and the phone number. A fast, clear two-dimensional site with strong <a href="https://www.fazeddigital.com/blog/visual-hierarchy-web-design">visual hierarchy in web design</a> will outperform an immersive experience when the buyer's decision is based on trust and relevance, not spectacle.</p>
+        <p>The same applies if the majority of your visitors come from mobile. 3D is harder to control on a touchscreen, and effects that feel immersive on desktop often feel awkward or incomplete on a phone. If your analytics show predominantly mobile traffic, that is a strong signal to keep the experience lean.</p>
+        <h2>What It Costs and How to Scope It</h2>
+        <p>A simple 3D background or ambient scene using a library such as Three.js is well within the scope of a custom-built site. A fully interactive product viewer, with custom models and physics, is a larger piece of work and usually sits outside a standard package. At Fazed Digital, our standard packages start from $499 (or ₱19,999 in the Philippines); 3D environments and interactive scenes are built as custom projects, scoped after a brief.</p>
+        <p>If you want to see what 3D and motion look like in production — including the WebGL dot field that runs across this site — take a look at <a href="https://www.fazeddigital.com/lab">our lab</a>, where we show the experimental and technical work we build for clients and ourselves.</p>
+        <h2>Frequently asked questions</h2>
+        <p><strong>Does a 3D website hurt my SEO?</strong> Not inherently — but a slow one does. Google's Core Web Vitals measure loading speed and visual stability. If a 3D scene delays the largest contentful paint or causes layout shift, your rankings can drop. Well-optimised 3D, loaded asynchronously and kept lightweight, can coexist with strong SEO.</p>
+        <p><strong>Can I add 3D to an existing site, or does it need a custom build?</strong> You can add limited 3D elements to most platforms using embeds or plugins, but performance and control are usually much better with a custom-built site where the 3D library is integrated properly. A retrofit often costs more than building it right from the start.</p>
+        <p><strong>Do I need 3D to have a distinctive website?</strong> No. Strong typography, considered spacing and purposeful animation can make a site feel premium without 3D at all. 3D is one tool — it is not a shortcut to feeling high-end if the rest of the design is not there.</p>
+        <p>If you are exploring what a site with motion and depth could look like for your brand, <a href="https://www.fazeddigital.com/lab">browse the Fazed lab</a> and get in touch to talk through what would actually fit your brief.</p>
+      `,
+    },
+    {
+      slug: 'uk-vat-overseas-web-designer',
+      title: "UK VAT on an Overseas Web Designer: A Plain-English Primer",
+      category: 'Strategy',
+      date: '30 Nov 2026',
+      readTime: '4 min read',
+      author: 'Reancirl Balaba',
+      authorRole: 'Co-Founder',
+      authorPhoto: '',
+      image: 'https://images.unsplash.com/photo-1434626881859-194d67b2b86f?w=1200&h=630&fit=crop&auto=format&q=80',
+      excerpt: "UK VAT on overseas services is not charged by your web studio — but VAT-registered UK businesses may still need to self-account via the reverse charge.",
+      content: `
+        <p>UK VAT on overseas services is not charged by the studio — the designer invoices you in their own currency, with no UK VAT added. If your business is VAT-registered, you apply the reverse charge yourself on your return; it is usually cost-neutral. If you are not registered, there is nothing to report to HMRC.</p>
+        <h2>UK VAT on Overseas Services: Why Studios Do Not Charge It</h2>
+        <p>A web studio based outside the UK is not registered for UK VAT and has no obligation to charge it. Under the UK's place of supply rules, digital and professional services sold to a UK business customer are treated as taking place in the UK. That shifts the tax responsibility to you, not the supplier. The studio simply invoices for their fee in their own currency — in our case, USD — and you pay exactly what the invoice says, with no VAT on top from them.</p>
+        <p>This applies to web design, branding, development and SEO work bought from overseas studios. HMRC's guidance on place of supply rules for services has the full detail if you need it. Your accountant can confirm how it applies to your specific business structure.</p>
+        <h2>The Reverse Charge: How It Works in Practice</h2>
+        <p>If your business is registered for UK VAT, the reverse charge applies when you buy services from an overseas supplier. You treat the net value of the invoice as though you both charged and reclaimed the VAT on the same return — entering an amount in box 1 (output tax) and the same amount in box 4 (input tax). For most businesses with fully taxable supplies, those two entries cancel out, so there is no extra payment. It is an accounting step, not an additional cost.</p>
+        <p>Ask the studio to include a line on the invoice stating that the UK reverse charge applies. Most professional studios can add this if requested, and it makes the paperwork cleaner for your accountant.</p>
+        <h2>If Your Business Is Not VAT Registered</h2>
+        <p>If your turnover is below the UK VAT registration threshold, you do not apply the reverse charge and there is nothing extra to declare. Pay the invoice and record it as a normal business expense. The fee is not reclaimable as input tax — but equally, there is no VAT added on top of what you agreed. For many small business owners commissioning a first website, this is the straightforward position: you pay the studio's fee and move on.</p>
+        <p>If your turnover is close to the threshold and you are unsure whether buying an overseas web project affects your VAT position, ask your accountant before you pay. That is a judgement call specific to your numbers.</p>
+        <h2>What to Confirm Before You Sign</h2>
+        <p>A few quick checks make the process simpler. Ask the studio what currency they invoice in — you will need to record the sterling equivalent in your accounts using the exchange rate on the payment date. Confirm they can note the reverse charge on the invoice if your accountant needs it. Check that you own the domain, the site and all content outright on final payment, with no ongoing platform fee or lock-in. At Fazed Digital, the client owns all deliverables once the invoice is settled, with no lock-in contract. We invoice in USD; for UK clients, payment works by Wise or international bank transfer — Wise usually handles the currency conversion more cheaply than a standard bank rate.</p>
+        <p>For a full picture of what UK-market web projects cost and where the price differences come from, our guide on <a href="https://www.fazeddigital.com/blog/small-business-website-cost-uk">small business website costs in the UK</a> breaks down the market range from a local agency to an offshore studio.</p>
+        <h2>Frequently asked questions</h2>
+        <p><strong>Does a Philippines-based web studio charge me UK VAT?</strong> No. Overseas studios outside the UK are not registered for UK VAT and do not add it to their invoices. If you are VAT-registered in the UK, you self-account using the reverse charge on your own return.</p>
+        <p><strong>Is the reverse charge an extra cost?</strong> For most UK businesses with fully taxable supplies, no. You enter the same VAT amount in box 1 and box 4 on your VAT return, and they cancel out. Check with your accountant if you have exempt or partially exempt supplies.</p>
+        <p><strong>How do I convert the invoice amount to sterling?</strong> Use the exchange rate on the date you made the payment and record the sterling equivalent in your accounts. HMRC provides guidance on approved methods for converting foreign currency transactions.</p>
+        <p>If you want to know exactly what an overseas fixed-fee build includes — scope, ownership and payment terms — <a href="https://www.fazeddigital.com/lp/7-day-website">see our 7-day website packages</a> and what is covered from brief to launch.</p>
+      `,
+    },
+    {
       slug: 'car-rental-booking-system-philippines',
       title: "Car Rental Booking System in the Philippines: The Must-Haves",
       category: 'Development',
