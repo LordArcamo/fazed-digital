@@ -15,7 +15,7 @@ import { homeFaq } from '../data/home';
 import Faq from '../components/Faq.astro';
 import { faqPage } from '../lib/schema';
 import { caseIndex, countries, FEATURED } from '../data/cases';
-import { stats, results, capsCopy } from '../data/proof';
+import { stats, results, capsCopy, ownChannels } from '../data/proof';
 import { team } from '../data/team';
 import { NAP, SITE_URL } from '../data/site';
 import { MARK_PATHS, MARK_TRANSFORM, MARK_VIEWBOX } from '../../scripts/lib/mark.mjs';
@@ -99,11 +99,11 @@ const schema = [
       </div>
     </section>
 
-    <!-- [HOME-03] SERVICES: a flat miniature of this page tips back into five sheets, one per service (motion/services.ts). -->
+    <!-- [HOME-03] SERVICES: a flat miniature of this page tips back into one sheet per service (motion/services.ts). Seven since 2026-12-02. -->
     <section class="services" id="services" data-f="lattice" data-fquiet="0.35" aria-labelledby="svc-h">
       <div class="container svc-head">
-        <h2 id="svc-h" class="svc-h rv">This page is five layers deep.</h2>
-        <p class="svc-intro rv">Web design on top. Branding, SEO, product design and custom systems underneath. {SERVICE_WORD} services, one connected system. <a class="link" href="/services">See all {SERVICE_WORD.toLowerCase()}</a></p>
+        <h2 id="svc-h" class="svc-h rv">This page is {SERVICE_WORD.toLowerCase()} layers deep.</h2>
+        <p class="svc-intro rv">Web design on top. Branding, SEO, social media, automations, product design and custom systems underneath. {SERVICE_WORD} services, one connected system. <a class="link" href="/services">See all {SERVICE_WORD.toLowerCase()}</a></p>
       </div>
       <div class="rig">
         <div class="stage">
@@ -126,7 +126,28 @@ const schema = [
               <div><div class="url">www.fazeddigital.com</div><div class="ttl">{pageTitle}</div><div class="dsc">{pageDesc}</div></div>
               <pre>{schemaLine}</pre>
             </div><i class="shade"></i></a>
-            <a class="plane p-prod" style="--i:3" href={serviceHref(services[3].id)} tabindex="-1" data-i="3"><div class="pl-in">
+            <a class="plane p-social" style="--i:3" href={serviceHref(services[3].id)} tabindex="-1" data-i="3"><div class="pl-in">
+              <p class="so-k">Our own channels · {ownChannels.totalPlays} reel plays</p>
+              <div class="so-reels">{[[0, 0], [1, 0], [0, 1], [1, 1], [0, 2]].map(([c, k]) => { const ch = ownChannels.channels[c]; return <div class:list={['so-reel', { 'so-top': k === 0 }]}><i class="so-play"></i><b>{ch.plays[k]}</b><span>{ch.name}</span></div>; })}</div>
+            </div><i class="shade"></i></a>
+            <a class="plane p-auto" style="--i:4" href={serviceHref(services[4].id)} tabindex="-1" data-i="4"><div class="pl-in">
+              <svg class="trip" viewBox="0 0 1000 625"><g transform="translate(-6.5 24)">
+                <g class="t-link"><path d="M240 250h44" /><path d="M481 250h44" /><path d="M722 250h44" /></g>
+                <g class="t-tip"><path d="m276 238 14 12-14 12" /><path d="m517 238 14 12-14 12" /><path d="m758 238 14 12-14 12" /></g>
+                <g class="t-tile"><rect x="50" y="110" width="190" height="280" /><rect x="291" y="110" width="190" height="280" /><rect x="532" y="110" width="190" height="280" /></g>
+                <rect class="t-lime" x="773" y="110" width="190" height="280" />
+                <g class="t-ink"><rect x="78" y="146" width="134" height="38" /><rect x="78" y="204" width="134" height="38" /><rect x="78" y="262" width="134" height="62" /></g>
+                <rect class="t-lime" x="78" y="340" width="86" height="26" rx="13" />
+                <rect class="t-lime" x="319" y="146" width="134" height="46" />
+                <g class="t-ink"><rect x="319" y="208" width="134" height="46" /><rect x="319" y="270" width="134" height="46" /><path d="M319 350h134" /></g>
+                <g class="t-ink"><rect x="562" y="176" width="130" height="96" /><path d="m562 176 65 56 65-56" /></g>
+                <circle class="t-lime" cx="692" cy="176" r="19" />
+                <path class="t-dark" d="M805 158h126v92h-72l-30 32v-32h-24z" />
+                <path class="t-check" d="m838 202 18 18 34-38" />
+                <text class="t-word" x="50" y="456">Form</text><text class="t-word" x="291" y="456">Inbox</text><text class="t-word" x="532" y="456">Gmail alert</text><text class="t-word t-word--hot" x="773" y="456">Follow-up</text>
+              </g></svg>
+            </div><i class="shade"></i></a>
+            <a class="plane p-prod" style="--i:5" href={serviceHref(services[5].id)} tabindex="-1" data-i="5"><div class="pl-in">
               <svg class="ux" viewBox="0 0 1000 625">
                 <rect class="ux-bar" width="1000" height="46" />
                 <text class="ux-m ux-hi" x="36" y="29">7-Day Brief</text><text class="ux-m" x="176" y="29">/ Phone flow</text>
@@ -167,22 +188,18 @@ const schema = [
                 <g class="ux-steps">{[0, 1, 2, 3, 4, 5, 6].map((n) => <circle class:list={[{ 'is-on': n < 3 }]} cx={826 + n * 24.6} cy="450" r="6" />)}</g>
               </svg>
             </div><i class="shade"></i></a>
-            <a class="plane p-sys" style="--i:4" href={serviceHref(services[4].id)} tabindex="-1" data-i="4"><div class="pl-in">
-              <svg class="trip" viewBox="0 0 1000 625"><g transform="translate(-6.5 24)">
-                <g class="t-link"><path d="M240 250h44" /><path d="M481 250h44" /><path d="M722 250h44" /></g>
-                <g class="t-tip"><path d="m276 238 14 12-14 12" /><path d="m517 238 14 12-14 12" /><path d="m758 238 14 12-14 12" /></g>
-                <g class="t-tile"><rect x="50" y="110" width="190" height="280" /><rect x="291" y="110" width="190" height="280" /><rect x="532" y="110" width="190" height="280" /></g>
-                <rect class="t-lime" x="773" y="110" width="190" height="280" />
-                <g class="t-ink"><rect x="78" y="146" width="134" height="38" /><rect x="78" y="204" width="134" height="38" /><rect x="78" y="262" width="134" height="62" /></g>
-                <rect class="t-lime" x="78" y="340" width="86" height="26" rx="13" />
-                <rect class="t-lime" x="319" y="146" width="134" height="46" />
-                <g class="t-ink"><rect x="319" y="208" width="134" height="46" /><rect x="319" y="270" width="134" height="46" /><path d="M319 350h134" /></g>
-                <g class="t-ink"><rect x="562" y="176" width="130" height="96" /><path d="m562 176 65 56 65-56" /></g>
-                <circle class="t-lime" cx="692" cy="176" r="19" />
-                <path class="t-dark" d="M805 158h126v92h-72l-30 32v-32h-24z" />
-                <path class="t-check" d="m838 202 18 18 34-38" />
-                <text class="t-word" x="50" y="456">Form</text><text class="t-word" x="291" y="456">Inbox</text><text class="t-word" x="532" y="456">Gmail alert</text><text class="t-word t-word--hot" x="773" y="456">Follow-up</text>
-              </g></svg>
+            <a class="plane p-sys" style="--i:6" href={serviceHref(services[6].id)} tabindex="-1" data-i="6"><div class="pl-in">
+              <svg class="board" viewBox="0 0 1000 625">
+                <text class="b-k" x="50" y="70">Bookings · Thursday</text><text class="b-k b-hi" x="950" y="70" text-anchor="end">Admin</text>
+                <g class="b-grid">{[0, 1, 2, 3, 4, 5, 6].map((n) => <path d={`M${250 + n * 110} 100v460`} />)}</g>
+                {['8:00', '9:00', '10:00', '11:00', '12:00', '1:00', '2:00'].map((t, n) => <text class="b-t" x={250 + n * 110} y="94" text-anchor="middle">{t}</text>)}
+                {['Driver 01', 'Driver 02', 'Driver 03', 'Driver 04', 'Driver 05'].map((d, n) => <><rect class="b-row" x="50" y={120 + n * 88} width="900" height="68" /><text class="b-d" x="70" y={160 + n * 88}>{d}</text></>)}
+                <rect class="b-job" x="260" y="130" width="200" height="48" /><rect class="b-job b-hot" x="480" y="218" width="250" height="48" /><rect class="b-job" x="300" y="306" width="150" height="48" />
+                <rect class="b-job" x="600" y="306" width="220" height="48" /><rect class="b-job" x="420" y="394" width="260" height="48" /><rect class="b-job b-hot" x="700" y="482" width="200" height="48" />
+                <rect class="b-job" x="260" y="482" width="140" height="48" />
+                <text class="b-j" x="276" y="160">Airport pickup</text><text class="b-j b-jk" x="496" y="248">Wedding · 3 cars</text><text class="b-j" x="316" y="336">Hotel run</text>
+                <text class="b-j" x="616" y="336">Corporate</text><text class="b-j" x="436" y="424">City tour</text><text class="b-j b-jk" x="716" y="512">New booking</text>
+              </svg>
             </div><i class="shade"></i></a>
           </div>
           <ol class="layers">
@@ -406,7 +423,7 @@ const schema = [
   .stage { max-width: var(--container); margin-inline: auto; padding: 0 var(--side) var(--section); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2.5rem, 6vw, 4.5rem) clamp(2rem, 4vw, 4rem); align-items: center; }
   .scene, .layers { display: contents; }
   .layer { grid-column: 1; }
-  .layer:nth-child(1), .plane:nth-child(1) { grid-row: 1; } .layer:nth-child(2), .plane:nth-child(2) { grid-row: 2; } .layer:nth-child(3), .plane:nth-child(3) { grid-row: 3; } .layer:nth-child(4), .plane:nth-child(4) { grid-row: 4; } .layer:nth-child(5), .plane:nth-child(5) { grid-row: 5; }
+  .layer:nth-child(1), .plane:nth-child(1) { grid-row: 1; } .layer:nth-child(2), .plane:nth-child(2) { grid-row: 2; } .layer:nth-child(3), .plane:nth-child(3) { grid-row: 3; } .layer:nth-child(4), .plane:nth-child(4) { grid-row: 4; } .layer:nth-child(5), .plane:nth-child(5) { grid-row: 5; } .layer:nth-child(6), .plane:nth-child(6) { grid-row: 6; } .layer:nth-child(7), .plane:nth-child(7) { grid-row: 7; }
   .layer h3 { font-size: clamp(3rem, 5.4vw, 5.25rem); line-height: 1; letter-spacing: -.02em; }
   .layer h3 a { display: inline-block; color: var(--white); transition: color .25s, transform .45s var(--ease-out); }
   .layer h3 a:hover { color: var(--lime); }
@@ -417,7 +434,7 @@ const schema = [
   .proof { display: inline-flex; align-items: center; gap: .5em; min-height: 44px; color: var(--lime); letter-spacing: .08em; }
   .proof span { transition: transform .25s var(--ease-out); }
   .proof:hover span, .proof:focus-visible span { transform: translateX(4px); }
-  /* the five sheets: everything inside is sized in cqw, so a sheet is the same drawing at any width */
+  /* the sheets: everything inside is sized in cqw, so a sheet is the same drawing at any width */
   .plane { grid-column: 2; position: relative; display: block; width: 100%; aspect-ratio: 16 / 10; container-type: inline-size; text-rendering: geometricPrecision; }
   .pl-in { position: absolute; inset: 0; overflow: hidden; }
   .shade { position: absolute; inset: 0; background: var(--black); opacity: 0; pointer-events: none; }
@@ -489,11 +506,36 @@ const schema = [
   .t-check { fill: none; stroke: var(--lime); stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; }
   .t-word { font: 600 30px var(--font-display); letter-spacing: -.01em; fill: var(--white); }
   .t-word--hot { fill: var(--lime); }
+  /* automations: the lead flow (form → inbox → Gmail alert → follow-up) we run on our own site */
+  .p-auto .pl-in { background: var(--gray-900); box-shadow: inset 0 0 0 1px var(--gray-700); }
+  /* social: our own channels' top reels, real Facebook play counts (proof.ts ownChannels) */
+  .p-social .pl-in { background: var(--black); box-shadow: inset 0 0 0 1px var(--gray-700); padding: 4.4cqw 5cqw; display: flex; flex-direction: column; gap: 3cqw; }
+  .so-k { font: 400 1.7cqw/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--lime); }
+  .so-reels { flex: 1; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.8cqw; align-items: end; }
+  .so-reel { position: relative; aspect-ratio: 9 / 16; border-radius: 1.4cqw; background: linear-gradient(180deg, var(--gray-800), var(--gray-900)); box-shadow: inset 0 0 0 .2cqw var(--gray-700); display: flex; flex-direction: column; justify-content: flex-end; padding: 1.4cqw; gap: .5cqw; }
+  .so-reel.so-top { background: var(--lime); box-shadow: none; }
+  .so-reel b { font: 600 3.4cqw/1 var(--font-display); letter-spacing: -.02em; color: var(--white); }
+  .so-reel span { font: 400 1.25cqw/1.2 var(--font-mono); color: var(--gray-300); letter-spacing: .04em; }
+  .so-reel.so-top b, .so-reel.so-top span { color: var(--black); }
+  .so-play { position: absolute; top: 1.6cqw; left: 1.6cqw; width: 0; height: 0; border-left: 1.6cqw solid var(--white); border-top: 1cqw solid transparent; border-bottom: 1cqw solid transparent; }
+  .so-top .so-play { border-left-color: var(--black); }
+  /* systems: a dispatch board, the kind of staff-only tool we build (8Drive) */
+  .board { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .b-k { font: 400 17px var(--font-mono); letter-spacing: .12em; text-transform: uppercase; fill: var(--gray-300); }
+  .b-hi { fill: var(--lime); }
+  .b-t { font: 400 14px var(--font-mono); fill: var(--gray-300); }
+  .b-grid path { stroke: var(--gray-700); stroke-width: 1.5; }
+  .b-row { fill: rgba(245, 244, 240, .02); stroke: var(--gray-700); stroke-width: 1.5; }
+  .b-d { font: 600 18px var(--font-display); fill: var(--white); }
+  .b-job { fill: var(--gray-700); stroke: var(--gray-500); stroke-width: 1.5; rx: 6; }
+  .b-hot { fill: var(--lime); stroke: none; }
+  .b-j { font: 500 16px var(--font-body); fill: var(--gray-200); }
+  .b-jk { fill: var(--black); font-weight: 700; }
 
   @media (max-width: 767px) {
     .stage { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
     .plane, .layer { grid-column: 1; }
-    .plane:nth-child(1) { grid-row: 1; } .layer:nth-child(1) { grid-row: 2; } .plane:nth-child(2) { grid-row: 3; } .layer:nth-child(2) { grid-row: 4; } .plane:nth-child(3) { grid-row: 5; } .layer:nth-child(3) { grid-row: 6; } .plane:nth-child(4) { grid-row: 7; } .layer:nth-child(4) { grid-row: 8; } .plane:nth-child(5) { grid-row: 9; } .layer:nth-child(5) { grid-row: 10; }
+    .plane:nth-child(1) { grid-row: 1; } .layer:nth-child(1) { grid-row: 2; } .plane:nth-child(2) { grid-row: 3; } .layer:nth-child(2) { grid-row: 4; } .plane:nth-child(3) { grid-row: 5; } .layer:nth-child(3) { grid-row: 6; } .plane:nth-child(4) { grid-row: 7; } .layer:nth-child(4) { grid-row: 8; } .plane:nth-child(5) { grid-row: 9; } .layer:nth-child(5) { grid-row: 10; } .plane:nth-child(6) { grid-row: 11; } .layer:nth-child(6) { grid-row: 12; } .plane:nth-child(7) { grid-row: 13; } .layer:nth-child(7) { grid-row: 14; }
     .layer:not(:last-child) { padding-bottom: 1.75rem; }
   }
 
@@ -503,21 +545,25 @@ const schema = [
     .scene { display: block; position: relative; perspective: calc(var(--W) * 2.95); perspective-origin: 50% 24%; }
     /* a sheet is laid out at the largest size it ever reaches and only ever scales down from there: Chrome holds a
        will-change layer at its layout resolution, so scaling up from a smaller box is what would soften the text */
-    .plane { position: absolute; left: 50%; top: 50%; width: var(--PW); height: var(--PH); aspect-ratio: auto; margin: calc(var(--PH) / -2) 0 0 calc(var(--PW) / -2); backface-visibility: hidden; transform-origin: 50% 50%; will-change: transform; pointer-events: none; z-index: calc(10 - var(--i)); transform: translate3d(0, calc((var(--i) - 2) * var(--fan)), 0) rotateX(68deg) scale(calc(1 / var(--S))); }
+    .plane { position: absolute; left: 50%; top: 50%; width: var(--PW); height: var(--PH); aspect-ratio: auto; margin: calc(var(--PH) / -2) 0 0 calc(var(--PW) / -2); backface-visibility: hidden; transform-origin: 50% 50%; will-change: transform; pointer-events: none; z-index: calc(10 - var(--i)); transform: translate3d(0, calc((var(--i) - 3) * var(--fan)), 0) rotateX(68deg) scale(calc(1 / var(--S))); }
     .pl-in { pointer-events: auto; }
     .shade { will-change: opacity; }
     .layer.is-on h3 a { color: var(--lime); }
     .layer.is-on .line { color: var(--white); }
   }
   @media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 560px) and (min-width: 1024px) {
-    .rig { --W: min(40vw, 66svh); --S: 1.34; --fan: calc((100svh - 180px - var(--W) * .25) / 4 * .92); height: 340svh; }
-    .stage { position: sticky; top: 0; height: 100svh; max-width: 1640px; padding: 88px var(--side) 92px; grid-template-columns: minmax(0, 1fr) var(--W) minmax(0, 1fr); grid-template-rows: repeat(5, minmax(0, 1fr)); gap: 0 clamp(36px, 4vw, 72px); align-items: stretch; }
+    .rig { --W: min(40vw, 66svh); --S: 1.34; --fan: calc((100svh - 180px - var(--W) * .25) / 6 * .92); height: 460svh; }
+    .stage { position: sticky; top: 0; height: 100svh; max-width: 1640px; padding: 88px var(--side) 92px; grid-template-columns: minmax(0, 1fr) var(--W) minmax(0, 1fr); grid-template-rows: repeat(7, minmax(0, 1fr)); gap: 0 clamp(36px, 4vw, 72px); align-items: stretch; }
     .scene { grid-column: 2; grid-row: 1 / -1; z-index: 10; }
     .layer { align-self: center; }
-    .layer:nth-child(1) { grid-area: 1 / 1; } .layer:nth-child(2) { grid-area: 2 / 3; } .layer:nth-child(3) { grid-area: 3 / 1; } .layer:nth-child(4) { grid-area: 4 / 3; } .layer:nth-child(5) { grid-area: 5 / 1; }
+    .layer:nth-child(1) { grid-area: 1 / 1; } .layer:nth-child(2) { grid-area: 2 / 3; } .layer:nth-child(3) { grid-area: 3 / 1; } .layer:nth-child(4) { grid-area: 4 / 3; } .layer:nth-child(5) { grid-area: 5 / 1; } .layer:nth-child(6) { grid-area: 6 / 3; } .layer:nth-child(7) { grid-area: 7 / 1; }
     .layer:nth-child(odd) { text-align: right; }
     .layer:nth-child(odd) .line { margin-left: auto; }
-    .layer h3 { font-size: min(4.4vw, 9.4svh, 5.25rem); }
+    .layer h3 { font-size: min(3.6vw, 7svh, 4.5rem); } /* seven rows share the screen height */
+    /* seven rows: only the standing service shows its line, so every title keeps its row */
+    .layer .line { display: none; }
+    .layer.is-on .line { display: block; }
+    :global(html:not(.js-motion)) .layer:is(:hover, :focus-within) .line { display: block; }
     .line { max-width: 34ch; margin-top: .4rem; font-size: clamp(.9375rem, 1.15vw, 1.0625rem); }
     .layer:nth-child(odd).is-on h3 a { transform: translateX(-.08em); }
     .layer:nth-child(even).is-on h3 a { transform: translateX(.08em); }
@@ -527,9 +573,9 @@ const schema = [
     .layer.is-on .more { opacity: 1; pointer-events: auto; }
     :global(html:not(.js-motion)) .layer:is(:hover, :focus-within) .more { opacity: 1; pointer-events: auto; }
   }
-  /* phones and tablets: the deck holds at the top of the screen while the five services scroll under it */
+  /* phones and tablets: the deck holds at the top of the screen while the services scroll under it */
   @media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 560px) and (max-width: 1023px) {
-    .rig { --W: min(80vw, 58svh, 560px); --S: 1.12; --sh: max(calc(var(--screen-h, 100svh) * .47), 300px); --fan: calc((var(--sh) - var(--W) * .25) / 4 * .92); }
+    .rig { --W: min(80vw, 58svh, 560px); --S: 1.12; --sh: max(calc(var(--screen-h, 100svh) * .47), 300px); --fan: calc((var(--sh) - var(--W) * .25) / 6 * .92); }
     .stage { display: block; max-width: none; padding: 0 var(--side) 24px; }
     .scene { position: sticky; top: 0; height: var(--sh); margin-inline: calc(var(--side) * -1); background: var(--black); z-index: 20; overflow: clip; }
     .layers { display: block; }

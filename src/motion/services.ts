@@ -1,4 +1,4 @@
-// Home services deck. A flat miniature of this page tips back and fans into five sheets; scroll, hover or keyboard focus
+// Home services deck. A flat miniature of this page tips back and fans into one sheet per service; scroll, hover or keyboard focus
 // stands one up. The stage is CSS position: sticky, so nothing here moves layout: it only writes transforms and opacity.
 // Layout lives in the media queries in pages/index.astro; these strings must match them.
 import { gsap } from 'gsap';
@@ -7,7 +7,6 @@ import { bus } from '../lib/bus';
 
 const LIVE = '(scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 560px)';
 const WIDE = '(min-width: 1024px)';
-const N = 5;
 const Q0 = 0.3; // share of the desktop scroll spent tipping the deck before the first sheet stands
 const FAN_TILT = 68, STAND_TILT = 5, STAND = 1.12;
 // A sheet at 68° is drawn about 0.3 of its height, and the GPU shrinks a layer that hard by dropping pixel rows: crossbars
@@ -23,6 +22,7 @@ export function initServices(svc: HTMLElement) {
   const stage = svc.querySelector<HTMLElement>('.stage')!;
   const scene = svc.querySelector<HTMLElement>('.scene')!;
   const planes = [...svc.querySelectorAll<HTMLElement>('.plane')];
+  const N = planes.length, MID = (N - 1) / 2; // seven services since 2026-12-02 (automations + social); any count works
   const faces = planes.map((p) => p.querySelector<HTMLElement>('.pl-in')!);
   const shades = planes.map((p) => p.querySelector<HTMLElement>('.shade')!);
   const labels = [...svc.querySelectorAll<HTMLElement>('.layer')];
@@ -65,7 +65,7 @@ export function initServices(svc: HTMLElement) {
     const grown = wide.matches ? lerp(1.34, 1, ee) : 1;
     planes.forEach((p, i) => {
       const a = act[i], side = k < 0 ? 0 : Math.sign(i - k);
-      const y = lerp((i - 2) * step * ee * lerp(1, 0.72, A) + side * sheetH * 0.2 * A, 0, a * 0.92);
+      const y = lerp((i - MID) * step * ee * lerp(1, 0.72, A) + side * sheetH * 0.2 * A, 0, a * 0.92);
       const th = lerp(e < 0.02 ? 0 : lerp(0, FAN_TILT, ee), STAND_TILT, a);
       const s = lerp(grown, STAND, a) / base;
       const sq = th > SQUASH_AT;

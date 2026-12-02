@@ -79,6 +79,18 @@ export const socialTerms = {
   founding: { on: true, off: '20%', spots: 3, months: 3, line: '20% off the first 3 months of any plan for our first 3 clients. Nothing is asked in return.' },
 };
 
+// Fazed's OWN Facebook channels (owner-confirmed 2026-12-02: "yes those are our own pages"). Proof for social media
+// content, never client results (SOCIAL_CLIENTS_REAL stays false). Plays = Facebook's rounded reel tile counts, read
+// 2026-12-02; re-read before changing a number. Say "plays", not views or reach.
+export const ownChannels = {
+  readOn: '2 Dec 2026',
+  totalPlays: '1.4M+',
+  channels: [
+    { id: 'glowup', name: 'Glowup Diary', url: 'https://www.facebook.com/maya.glowup.diary', idea: '30 days, one glow-up, and the audience votes on what happens next.', followers: '3.9K', reels: 18, topPlays: '603K', plays: ['603K', '103K', '44K', '38K', '27K'] },
+    { id: 'verdi3d', name: 'Verdi3D', url: 'https://www.facebook.com/profile.php?id=61596495256181', idea: 'Tiny 3D stories: small mistakes, fixed one at a time.', followers: '1.2K', reels: 10, topPlays: '323K', plays: ['323K', '45K', '30K', '19K', '17K'] },
+  ],
+} as const;
+
 // Work with no published price (owner, 10 Nov 2026). One line each, so the pages and the chat say the same thing.
 export const quotedCopy = {
   brand: 'Quoted per project', // owner: brand work is quoted per project, with no "from" price
