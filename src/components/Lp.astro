@@ -292,6 +292,19 @@ const clients = ['A Framing Company', 'Cleen & Green', 'CrateOnScene', 'The Tele
   .lp-person img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; flex: none; }
   .lp-person p { color: var(--gray-200); font-size: .95rem; }
 
+  /* Labels in the body face, sentence case (owner, 2026-12-02: the mono "technocraft" labels were "breaking our landing
+     page"). Space Mono stays everywhere else on the site; on the landing pages every .mono label, the brief and the
+     header's hours line read as plain text. Plus Jakarta Sans is already loaded, so this costs nothing. */
+  .lp :global(.mono), .lp :global(.f label), .lp :global(.qt-k) { font-family: var(--font-body); text-transform: none; letter-spacing: .005em; font-size: .875rem; font-weight: 600; line-height: 1.45; }
+  .lp-eye { font-size: .9375rem !important; color: var(--gray-200) !important; }
+  .lp-pf-hd span { font-size: .875rem !important; letter-spacing: 0 !important; }
+  .lp-terms-box .mono { font-size: .875rem !important; letter-spacing: 0 !important; }
+  .lp-strip .mono { font-size: .875rem !important; letter-spacing: 0 !important; color: var(--gray-200) !important; }
+  .lp-shot figcaption, .lp-win span { font-size: .8125rem !important; letter-spacing: 0 !important; font-weight: 500 !important; }
+  .lp-note { font-size: .875rem !important; letter-spacing: 0 !important; font-weight: 500 !important; }
+  :global(html:has(.lp)) :global(.hdr-tel) { font-family: var(--font-body); text-transform: none; letter-spacing: 0; font-size: 13px; font-weight: 500; }
+  :global(html:has(.lp)) :global(.sd-lp) :global(.mono), :global(html:has(.lp)) :global(.sd-go) { font-family: var(--font-body); text-transform: none; letter-spacing: 0; font-weight: 600; }
+
   @media (max-width: 1023px) {
     .lp-hero-copy, .lp-shot, .lp-get-head, .lp-gets, .lp-close-side, .lp-close > :global(.qf) { grid-column: 1 / -1; }
     .lp-get-head { position: static; }
