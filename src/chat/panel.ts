@@ -5,6 +5,7 @@ import { BOT, LIMITS, isSitePath } from './links';
 import { HEAD, fazzyRows, sprite } from './fazzy';
 import { bus } from '../lib/bus';
 import { leadSource } from '../lib/source';
+import { BOOK } from '../data/site';
 
 interface Msg { role: 'user' | 'assistant'; content: string; sig?: string }
 const KEY = 'fz-chat';
@@ -16,7 +17,7 @@ const geo = () => (html.dataset.geo === 'ph' ? 'ph' : 'intl');
 const uid = () => crypto.randomUUID?.() ?? `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}${Math.random().toString(36).slice(2)}`;
 
 const GREETING = `Hi, I’m ${BOT}, Fazed Digital’s AI assistant. Ask me about services, prices, timelines or our work.`;
-const CHIPS: [string, string?][] = [['How much is a website?'], ['How fast can you build it?'], ['Show me work like mine'], ['Talk to a person', 'form']];
+const CHIPS: [string, string?][] = [['How much is a website?'], ['How fast can you build it?'], ['Show me work like mine'], ['Book a free call', 'book']];
 const FALLBACK = ' You can also [send us a brief](/contact#brief), and a real person replies within one business day.';
 const ERRORS: Record<string, string> = {
   rate: `You’re moving fast, so I’ve paused for a few minutes.${FALLBACK}`,
@@ -34,13 +35,13 @@ let root: HTMLElement | null = null, trigger: HTMLElement | null = null;
 let panel: HTMLElement, log: HTMLElement, input: HTMLTextAreaElement, sendBtn: HTMLButtonElement, newBtn: HTMLButtonElement, status: HTMLElement, chips: HTMLElement, count: HTMLElement;
 let busy = false, pinned = true, restartTimer = 0;
 
-function fresh(leadSent = false) {
-  return { sid: uid(), msgs: [] as Msg[], notes: {} as Record<number, string>, leadSent, ended: false, at: Date.now() };
+function fresh(leadSent = false, booked = false) {
+  return { sid: uid(), msgs: [] as Msg[], notes: {} as Record<number, string>, leadSent, booked, ended: false, at: Date.now() };
 }
 function load(): ReturnType<typeof fresh> {
   try {
     const s = JSON.parse(sessionStorage.getItem(KEY) ?? 'null');
-    if (s?.sid && Array.isArray(s.msgs)) return s.ended || Date.now() - s.at > STALE ? fresh(s.leadSent) : { ...fresh(), ...s };
+    if (s?.sid && Array.isArray(s.msgs)) return s.ended || Date.now() - s.at > STALE ? fresh(s.leadSent, s.booked) : { ...fresh(), ...s };
   } catch {}
   return fresh();
 }
@@ -106,7 +107,7 @@ function greet() {
 /** Back to step one: the greeting and the starter questions, with a new conversation behind them. */
 function restart() {
   clearTimeout(restartTimer);
-  state = fresh(state.leadSent);
+  state = fresh(state.leadSent, state.booked);
   save();
   log.replaceChildren();
   greet();
@@ -153,12 +154,12 @@ async function ask(text: string) {
   status.textContent = `${BOT} is writing`;
   const body = li.querySelector<HTMLElement>('.fm-t')!;
 
-  let reply = '', sig = '', form = false, over = false, failed = '';
+  let reply = '', sig = '', form = false, over = false, book = false, failed = '';
   try {
     const res = await fetch('/api/chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ sid: state.sid, messages: state.msgs, market: geo(), tz: Intl.DateTimeFormat().resolvedOptions().timeZone, page: location.pathname, leadSent: state.leadSent }),
+      body: JSON.stringify({ sid: state.sid, messages: state.msgs, market: geo(), tz: Intl.DateTimeFormat().resolvedOptions().timeZone, page: location.pathname, leadSent: state.leadSent, booked: state.booked }),
     });
     if (!res.ok || !res.body) {
       const code = await res.json().then((j) => j.code, () => '');
@@ -178,7 +179,7 @@ async function ask(text: string) {
           const ev = JSON.parse(row);
           if (ev.t === 'd') reply += ev.v;
           else if (ev.t === 'swap') reply = ev.v;
-          else if (ev.t === 'end') { sig = ev.sig; form = ev.form; over = ev.done; }
+          else if (ev.t === 'end') { sig = ev.sig; form = ev.form; over = ev.done; book = !!ev.book; }
           else if (ev.t === 'err') failed = 'other';
         }
         frame ||= requestAnimationFrame(paint);
@@ -203,6 +204,7 @@ async function ask(text: string) {
     save();
     status.textContent = `${BOT} says: ${body.textContent}`;
     if (over) endChat(5000);
+    else if (book && !state.booked) bookingPicker();
     else if (form && !state.leadSent) leadForm();
     else if (atLimit()) { note(ERRORS.turns); endChat(); }
   }
@@ -306,6 +308,193 @@ function leadForm() {
   f.querySelector('input')?.focus();
 }
 
+/* ── a call with the team: real free times from the calendar, then the visitor's own details ── */
+const localTz = () => Intl.DateTimeFormat().resolvedOptions().timeZone;
+const dayLabel = (d: Date) => new Intl.DateTimeFormat(undefined, { weekday: 'short', day: 'numeric', month: 'short' }).format(d);
+const timeLabel = (d: Date) => new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' }).format(d);
+const dayKey = (d: Date) => new Intl.DateTimeFormat('en-CA', { year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+
+function bookingShell(label: string) {
+  chips.hidden = true;
+  const li = document.createElement('li');
+  li.className = 'fm fm--bot';
+  const box = document.createElement('div');
+  box.className = 'fl fb';
+  box.setAttribute('role', 'group');
+  box.setAttribute('aria-label', label);
+  li.append(box);
+  log.append(li);
+  pinned = true;
+  scroll();
+  return { li, box };
+}
+function skipButton(li: HTMLElement, text = 'Not now') {
+  const skip = document.createElement('button');
+  skip.type = 'button';
+  skip.className = 'fl-x';
+  skip.textContent = text;
+  skip.addEventListener('click', () => { li.remove(); input.focus(); });
+  return skip;
+}
+/** Google Calendar not connected (or not answering): Google's own booking page, in a new tab. */
+function bookingLink(li: HTMLElement, box: HTMLElement, url: string) {
+  const p = document.createElement('p');
+  p.className = 'fb-t';
+  p.textContent = 'Pick a time that suits you on our booking calendar. Google emails you the Meet link straight away.';
+  const a = document.createElement('a');
+  a.className = 'btn btn--lime';
+  a.href = /^https:\/\/calendar\.google\.com\//.test(url) ? url : BOOK;
+  a.target = '_blank';
+  a.rel = 'noopener';
+  a.textContent = 'See free times';
+  a.addEventListener('click', () => (window as any).gtag?.('event', 'chat_book_link', { market: geo() }));
+  const row = document.createElement('div');
+  row.className = 'fl-b';
+  row.append(a, skipButton(li));
+  box.replaceChildren(p, row);
+  scroll();
+}
+async function bookingPicker() {
+  if (state.booked) { note('You’re already booked in. The invite with the Meet link is in your email.'); return; }
+  const open = log.querySelector<HTMLElement>('.fb');
+  if (open) { open.querySelector<HTMLElement>('button, a')?.focus(); return; }
+  const { li, box } = bookingShell('Book a call with the team');
+  const wait = document.createElement('p');
+  wait.className = 'fb-t';
+  wait.textContent = 'Finding free times…';
+  box.append(wait);
+  let data: { mode?: string; url?: string; minutes?: number; slots?: string[] } = {};
+  try {
+    const res = await fetch('/api/book-slots', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+    data = await res.json();
+    if (!res.ok) data = { mode: 'link', url: BOOK };
+  } catch { data = { mode: 'link', url: BOOK }; }
+  if (data.mode !== 'pick' || !data.slots?.length) return bookingLink(li, box, data.url ?? BOOK);
+
+  const minutes = data.minutes ?? 30;
+  const byDay = new Map<string, Date[]>();
+  for (const iso of data.slots) { const d = new Date(iso); const k = dayKey(d); byDay.set(k, [...(byDay.get(k) ?? []), d]); }
+  let picked: Date | null = null;
+
+  const intro = document.createElement('p');
+  intro.className = 'fb-t';
+  intro.textContent = `A free ${minutes}-minute call on Google Meet. Times are in your time zone (${localTz().replace(/_/g, ' ')}).`;
+  const days = document.createElement('div');
+  days.className = 'fb-days';
+  days.setAttribute('role', 'tablist');
+  days.setAttribute('aria-label', 'Day');
+  const times = document.createElement('div');
+  times.className = 'fb-times';
+  times.setAttribute('aria-label', 'Time');
+
+  const f = document.createElement('form');
+  f.className = 'fb-f';
+  f.noValidate = true;
+  f.hidden = true;
+  const consent = document.createElement('label');
+  consent.className = 'fl-c';
+  const tick = document.createElement('input');
+  Object.assign(tick, { type: 'checkbox', name: 'consent', required: true });
+  const txt = document.createElement('span');
+  rich(txt, 'Fazed Digital can email me the invite, contact me about this call and keep a copy of this chat. [Privacy](/privacy#chat)');
+  consent.append(tick, txt);
+  const trap = document.createElement('input');
+  Object.assign(trap, { type: 'text', name: 'fz_check', tabIndex: -1, autocomplete: 'off', className: 'fl-hp' });
+  trap.setAttribute('aria-hidden', 'true');
+  trap.setAttribute('data-1p-ignore', '');
+  trap.setAttribute('data-lpignore', 'true');
+  const err = document.createElement('p');
+  err.className = 'fl-e';
+  err.setAttribute('role', 'alert');
+  const go = document.createElement('button');
+  go.type = 'submit';
+  go.className = 'btn btn--lime';
+  const row = document.createElement('div');
+  row.className = 'fl-b';
+  row.append(go, skipButton(li));
+  f.append(
+    field('Name', 'name', 'text', 'name', true),
+    field('Email', 'email', 'email', 'email', true),
+    field('Business', 'business', 'text', 'organization', false),
+    field('Website', 'site', 'url', 'url', false, 'yourbusiness.com'),
+    trap, consent, err, row,
+  );
+
+  const showDay = (k: string) => {
+    for (const b of days.children) b.setAttribute('aria-selected', String((b as HTMLElement).dataset.day === k));
+    times.replaceChildren(...(byDay.get(k) ?? []).map((d) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = timeLabel(d);
+      b.dataset.at = d.toISOString();
+      b.setAttribute('aria-pressed', String(picked?.getTime() === d.getTime()));
+      b.addEventListener('click', () => {
+        picked = d;
+        for (const x of times.children) x.setAttribute('aria-pressed', String(x === b));
+        go.textContent = `Book ${dayLabel(d)}, ${timeLabel(d)}`;
+        f.hidden = false;
+        err.textContent = '';
+        scroll();
+        f.querySelector<HTMLInputElement>('input[name="name"]')?.focus();
+      });
+      return b;
+    }));
+  };
+  for (const [k, list] of byDay) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('role', 'tab');
+    b.dataset.day = k;
+    b.textContent = dayLabel(list[0]);
+    b.addEventListener('click', () => showDay(k));
+    days.append(b);
+  }
+  box.replaceChildren(intro, days, times, f);
+  showDay(byDay.keys().next().value!);
+  scroll();
+  days.querySelector<HTMLElement>('button')?.focus();
+
+  const idem = uid();
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const d = new FormData(f);
+    const name = String(d.get('name') ?? '').trim(), email = String(d.get('email') ?? '').trim();
+    err.textContent = !picked ? 'Please pick a time.' : !name || !email ? 'Please add your name and email.' : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? 'That email doesn’t look right.' : !tick.checked ? 'Please tick the box so we can send the invite.' : '';
+    if (err.textContent || !picked) return;
+    const label = go.textContent;
+    go.disabled = true;
+    go.textContent = 'Booking…';
+    try {
+      const res = await fetch('/api/book', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          start: picked.toISOString(), name, email, business: d.get('business'), site: d.get('site'), trap: d.get('fz_check'), consent: tick.checked, idem,
+          tz: localTz(), market: geo(), page: location.pathname, source: leadSource(), transcript: state.msgs.map(({ role, content }) => ({ role, content })),
+        }),
+      });
+      const j = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        if (j.taken) { times.querySelector(`[data-at="${picked.toISOString()}"]`)?.remove(); picked = null; f.hidden = true; }
+        if (j.url && res.status >= 500) return bookingLink(li, box, j.url);
+        throw new Error(j.error);
+      }
+      state.booked = true;
+      save();
+      (window as any).gtag?.('event', 'chat_book', { market: geo() });
+      const when = `${dayLabel(picked)}, ${timeLabel(picked)}`;
+      li.remove();
+      const msg = `You’re booked for ${when} your time. Google is emailing the invite with the Meet link to ${email}. Talk soon!`;
+      note(msg).insertAdjacentHTML('beforeend', sprite(fazzyRows('hype'), 'fm-hype'));
+      status.textContent = msg;
+    } catch (x) {
+      err.textContent = (x as Error).message || 'That didn’t go through. Please try again, or email info@fazeddigital.com.';
+      go.disabled = false;
+      go.textContent = picked ? label : 'Book';
+    }
+  });
+}
+
 /* ── the panel ── */
 function fitInput() {
   input.style.height = 'auto';
@@ -378,7 +567,7 @@ function build(host: HTMLElement) {
     const b = document.createElement('button');
     b.type = 'button';
     b.textContent = label;
-    b.addEventListener('click', () => (act === 'form' ? leadForm() : ask(label)));
+    b.addEventListener('click', () => (act === 'book' ? bookingPicker() : act === 'form' ? leadForm() : ask(label)));
     chips.append(b);
   }
 

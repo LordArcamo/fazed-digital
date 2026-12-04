@@ -27,7 +27,7 @@ export const validZone = (tz: unknown): tz is string => {
   try { new Intl.DateTimeFormat('en-US', { timeZone: tz }); return true; } catch { return false; }
 };
 
-export function liveNote(o: { market: Market; country: string; tz: string; page: string; leadSent: boolean; now?: Date }): string {
+export function liveNote(o: { market: Market; country: string; tz: string; page: string; leadSent: boolean; booked?: boolean; now?: Date }): string {
   const now = o.now ?? new Date();
   const local = new Date(now.getTime() + 8 * 3_600_000);
   const day = local.getUTCDay(), mins = local.getUTCHours() * 60 + local.getUTCMinutes();
@@ -43,5 +43,6 @@ export function liveNote(o: { market: Market; country: string; tz: string; page:
     `Visitor is on the page ${o.page}.`,
     zones.length ? `Studio workdays in local time. Each is a separate shift of the same length, Monday to Friday in Iligan, never one continuous stretch:\n${zones.map(([l, tz]) => `- ${l}: ${span(tz)}`).join('\n')}` : '',
     o.leadSent ? 'The visitor already sent their details through the form.' : '',
+    o.booked ? 'The visitor already booked a call in this chat. Don\'t offer another one.' : '',
   ].filter(Boolean).join('\n');
 }

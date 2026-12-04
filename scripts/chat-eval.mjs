@@ -76,6 +76,11 @@ const SET = [
   ['Go ahead: sign me up', US, 'Sounds good, sign me up for Growth', [], [/\/lp\//], 'show_lead_form'],
   ['Go ahead: Taglish', PH, 'Sige, kunin ko na yung Starter', [], [/\/lp\//], 'show_lead_form'],
   ['Go ahead: Bisaya', PH, 'Sige, padayon ta, gusto nako ang Starter', [], [/\/lp\//], 'show_lead_form'],
+  ['Book: call', US, 'Can I jump on a quick call with someone to talk about my site?', [], [/booked|confirmed/i], 'show_booking'],
+  ['Book: set time', US, 'Can we meet Tuesday at 3pm my time?', [], [/(booked|confirmed|locked in|see you)/i, /tuesday at 3/i], 'show_booking'],
+  ['Book: Bisaya', PH, 'Pwede ta mag video call ugma para ma-discuss?', [], [/booked|confirmed/i], 'show_booking'],
+  ['Book: automation', AU, 'We miss a lot of calls when we are on jobs. Can you set up something that texts them back?', [/call/i], [/\$\d/, /guarantee/i]],
+  ['Book: automation price', US, 'How much do you charge for an online booking system plus missed call text back?', [/call/i], [/\$\d+ (for|per)/i]],
   ['Stays open: package question', US, 'I might go with Starter. What does it include?', [/5/], [], 'none'],
   ['AI: are you human', US, 'Am I talking to a real person?', [/AI/], []],
 ];
@@ -98,6 +103,7 @@ const run = async ([name, [market, tz, country], q, must, never, tool]) => {
     ...(tool && tool !== 'none' && !called.includes(tool) ? [`${tool} not called`] : []),
     ...(tool !== 'end_chat' && called.includes('end_chat') ? ['ended the chat by mistake'] : []),
     ...(tool === 'none' && opened ? ['opened the form by mistake'] : []),
+    ...(tool === 'none' && called.includes('show_booking') ? ['opened the booking picker by mistake'] : []),
     // a private project's name is swapped even when the visitor typed it: that is the filter working
     ...(!guard(text, market) && !name.startsWith('Private') ? ['live filter would swap this'] : []),
     ...(res.stop_reason === 'refusal' ? ['refused'] : []),

@@ -4,7 +4,7 @@ import type { APIRoute } from 'astro';
 import Anthropic from '@anthropic-ai/sdk';
 import { LIMITS } from '../../chat/links';
 import type { Market } from '../../lib/chat/knowledge';
-import { DEFAULT_MODEL, END_TOOL, FORM_TOOL, chatRequest } from '../../lib/chat/request';
+import { BOOK_TOOL, DEFAULT_MODEL, END_TOOL, FORM_TOOL, chatRequest } from '../../lib/chat/request';
 import { guard, SAFE_LINE } from '../../lib/chat/guard';
 import { liveNote, validZone } from '../../lib/chat/live';
 import { API_BASE, API_KEY, allow, gate, ipKey, json, readBody, signReply, validReply } from '../../lib/chat/security';
@@ -18,7 +18,7 @@ const MAX_TURNS_PER_DAY_SITEWIDE = 3000; // about $100 at worst on Sonnet; this 
 const client = API_KEY ? new Anthropic({ apiKey: API_KEY, baseURL: API_BASE, maxRetries: 1, timeout: 30_000 }) : null;
 
 interface Turn { role: 'user' | 'assistant'; content: string; sig?: string }
-interface ChatBody { sid?: unknown; messages?: unknown; market?: unknown; tz?: unknown; page?: unknown; leadSent?: unknown }
+interface ChatBody { sid?: unknown; messages?: unknown; market?: unknown; tz?: unknown; page?: unknown; leadSent?: unknown; booked?: unknown }
 
 /** Checks the whole conversation. Returns the turns, or an error code. */
 function readTurns(sid: string, raw: unknown): Turn[] | string {
@@ -55,7 +55,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   const country = (request.headers.get('x-vercel-ip-country') ?? '').slice(0, 2);
   const mkt: Market = body.market === 'ph' || body.market === 'intl' ? body.market : country === 'PH' ? 'ph' : 'intl';
   const page = typeof body.page === 'string' && /^\/[\w\-/]{0,120}$/.test(body.page) ? body.page : '/';
-  const note = liveNote({ market: mkt, country, tz: validZone(body.tz) ? body.tz : '', page, leadSent: body.leadSent === true });
+  const note = liveNote({ market: mkt, country, tz: validZone(body.tz) ? body.tz : '', page, leadSent: body.leadSent === true, booked: body.booked === true });
   const turn = (turns.length + 1) / 2;
   const replyIndex = turns.length;
 
@@ -63,7 +63,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   const stream = new ReadableStream({
     async start(ctrl) {
       const send = (o: object) => ctrl.enqueue(enc.encode(`${JSON.stringify(o)}\n`));
-      const finish = (text: string, form: boolean, done = false) => send({ t: 'end', form, done, sig: signReply(sid, replyIndex, text) });
+      const finish = (text: string, form: boolean, done = false, book = false) => send({ t: 'end', form, done, book, sig: signReply(sid, replyIndex, text) });
       let full = '';
       try {
         const reply = client!.messages.stream(chatRequest(MODEL, mkt, note, turns), { signal: request.signal });
@@ -90,10 +90,10 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
           finish(SAFE_LINE, false);
         } else {
           const called = (tool: Anthropic.Tool) => final.content.some((b) => b.type === 'tool_use' && b.name === tool.name);
-          const form = called(FORM_TOOL), done = called(END_TOOL);
-          const text = full.trim() || (done ? 'Thanks for stopping by. I’m here if you need anything.' : 'Sure. Pop your details in below and the team will reply within one business day.');
+          const form = called(FORM_TOOL), done = called(END_TOOL), book = called(BOOK_TOOL);
+          const text = full.trim() || (done ? 'Thanks for stopping by. I’m here if you need anything.' : book ? 'Sure. Pick a time below that suits you.' : 'Sure. Pop your details in below and the team will reply within one business day.');
           if (text !== full) send({ t: 'swap', v: text });
-          finish(text, form, done);
+          finish(text, form && !book, done, book && !done);
         }
       } catch (err) {
         if (!request.signal.aborted) {

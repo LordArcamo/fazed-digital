@@ -84,6 +84,18 @@ html.rm .fzy-2 .fzy { animation: none; } html.rm .fzy-2 .fzy:nth-child(2) { opac
 .fl-b { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .fl-b .btn { min-height: 44px; padding: 0 1.1rem; font-size: .9rem; }
 .fl-x { min-height: 44px; padding: 0 .75rem; color: var(--gray-300); font-size: .875rem; text-decoration: underline; text-underline-offset: .2em; }
+.fb-t { margin: 0; font-size: .875rem; line-height: 1.5; color: var(--gray-200, #ddd); }
+.fb-days { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: thin; }
+.fb-days button { flex: none; min-height: 40px; padding: 0 12px; border: 1px solid var(--gray-700); border-radius: 999px; color: var(--gray-300); font-size: .8125rem; white-space: nowrap; }
+.fb-days button[aria-selected="true"] { border-color: var(--lime); color: var(--white); }
+.fb-times { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 6px; }
+.fb-times button { min-height: 40px; border: 1px solid var(--gray-700); border-radius: 10px; color: var(--white); font-size: .875rem; }
+.fb-times button:hover, .fb-days button:hover { border-color: var(--gray-400); }
+.fb-times button[aria-pressed="true"] { background: var(--lime); border-color: var(--lime); color: var(--black); }
+.fb-f { display: grid; gap: 10px; }
+.fb-f[hidden] { display: none; }
+.fb .btn { min-height: 44px; padding: 0 1.1rem; font-size: .9rem; }
+.fcp .fb a.btn--lime, .fcp .fb a.btn--lime:hover { color: var(--black); text-decoration: none; } /* the chat's link colour would hide it */
 
 @media (max-width: 767px) {
   .fcp { top: var(--fc-top, 0); right: 0; bottom: auto; left: 0; width: 100%; height: var(--fc-h, 100dvh); border: 0; border-radius: 0; box-shadow: none; clip-path: none; transition: none; padding-bottom: env(safe-area-inset-bottom); }

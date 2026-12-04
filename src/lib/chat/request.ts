@@ -14,6 +14,12 @@ export const FORM_TOOL: Anthropic.Tool = {
   input_schema: { type: 'object', properties: {}, additionalProperties: false },
 };
 
+export const BOOK_TOOL: Anthropic.Tool = {
+  name: 'show_booking',
+  description: 'Opens a time picker in the chat where the visitor books a free call with the team on Google Meet: they pick a free time and type their own name and email, and Google sends them the invite. Call it when the visitor wants a call, a meeting, a demo, a free website check, or to talk an automation or project through with a person.',
+  input_schema: { type: 'object', properties: {}, additionalProperties: false },
+};
+
 export const END_TOOL: Anthropic.Tool = {
   name: 'end_chat',
   description: 'Ends this chat and resets it to the start. Call it right after a one-sentence goodbye when the visitor says they are done or need nothing else.',
@@ -31,7 +37,7 @@ export function chatRequest(model: string, mkt: Market, note: string, messages: 
     max_tokens: MAX_REPLY_TOKENS,
     thinking: (model === DEFAULT_MODEL ? { type: 'between_tools' } : { type: 'disabled' }) as unknown as Anthropic.ThinkingConfigParam,
     output_config: { effort: 'low' },
-    tools: [FORM_TOOL, END_TOOL],
+    tools: [FORM_TOOL, BOOK_TOOL, END_TOOL],
     system: [
       { type: 'text', text: shared, cache_control: { type: 'ephemeral' } },
       { type: 'text', text: (blackFridayLive() ? saleMarket : market)[mkt], cache_control: { type: 'ephemeral' } },
