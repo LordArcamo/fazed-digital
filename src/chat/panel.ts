@@ -396,7 +396,7 @@ async function bookingPicker() {
   const tick = document.createElement('input');
   Object.assign(tick, { type: 'checkbox', name: 'consent', required: true });
   const txt = document.createElement('span');
-  rich(txt, 'Fazed Digital can email me the invite, contact me about this call and keep a copy of this chat. [Privacy](/privacy#chat)');
+  rich(txt, 'Fazed Digital can email me the invite, contact me about this call and keep a copy of this chat. [Privacy](/privacy#booking)');
   consent.append(tick, txt);
   const trap = document.createElement('input');
   Object.assign(trap, { type: 'text', name: 'fz_check', tabIndex: -1, autocomplete: 'off', className: 'fl-hp' });
