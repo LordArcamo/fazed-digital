@@ -40,7 +40,7 @@ export function rulesFromEnv(env: Record<string, string | undefined>): SlotRules
   const days = parseDays(env.BOOKING_DAYS ?? '');
   return {
     minutes: n(env.BOOKING_MINUTES, 30, 15, 120),
-    windows: windows.length ? windows : [[540, 720], [780, 1020]], // 9am-12pm, 1pm-5pm Iligan
+    windows: windows.length ? windows : [[360, 480], [540, 720], [780, 1020]], // 6-8am (US afternoons/evenings), 9am-12pm, 1-5pm Iligan
     days: days.length ? days : [1, 2, 3, 4, 5],
     noticeHours: n(env.BOOKING_NOTICE_HOURS, 12, 1, 168),
     horizonDays: n(env.BOOKING_HORIZON_DAYS, 14, 1, 60),

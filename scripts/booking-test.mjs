@@ -15,7 +15,9 @@ const at = (ms) => new Date(ms + 8 * H).toISOString().slice(0, 16).replace('T', 
 
 // Now = Sun 6 Dec 10:00 Manila: 12h notice -> first slot Mon 9:00 Manila
 let s = freeSlots(monMidnight - 14 * H, [], r);
-assert.equal(at(s[0]), '2026-12-07 09:00');
+assert.equal(at(s[0]), '2026-12-07 06:00', 'early US-friendly slot');
+assert.ok(s.map(at).includes('2026-12-07 07:30') && !s.map(at).includes('2026-12-07 08:00') && !s.map(at).includes('2026-12-07 08:30'), '6-8am window, then a gap to 9');
+assert.ok(s.map(at).includes('2026-12-07 09:00'));
 assert.ok(!s.map(at).includes('2026-12-07 12:00'), 'lunch hour is skipped');
 assert.ok(s.map(at).includes('2026-12-07 16:30'), 'last 30-min slot of the day');
 assert.ok(!s.map(at).includes('2026-12-07 17:00'));

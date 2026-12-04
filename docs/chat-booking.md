@@ -30,7 +30,7 @@ Permissions asked: `calendar.freebusy` (busy/free only, never event details) and
 
 | Var | Default | Meaning |
 |---|---|---|
-| `BOOKING_HOURS` | `09:00-12:00,13:00-17:00` | Bookable hours in Iligan time. US evenings = Iligan mornings, e.g. `06:00-08:00,09:00-12:00,13:00-17:00` |
+| `BOOKING_HOURS` | `06:00-08:00,09:00-12:00,13:00-17:00` | Bookable hours in Iligan time. 6-8am Iligan = 2-4pm Pacific / 5-7pm Eastern the day before (US winter time) |
 | `BOOKING_DAYS` | `1-5` | Weekdays (0 = Sunday) |
 | `BOOKING_MINUTES` | `30` | Call length |
 | `BOOKING_NOTICE_HOURS` | `12` | Nothing sooner than this |
