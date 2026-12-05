@@ -1,6 +1,6 @@
 # Fazed Digital
 
-> Web design, branding and SEO studio in Iligan City, Lanao del Norte, Philippines (est. 2022). Websites, brands and web apps for clients in the USA, Australia and the Philippines. 120+ projects delivered by our founder since 2022.
+> Studio in Iligan City, Lanao del Norte, Philippines (est. 2022) that builds websites, runs Meta (Facebook + Instagram) ads and sets up AI automation for small businesses, with branding, SEO, social media and custom web apps alongside. Clients in the USA, Australia and the Philippines. 120+ projects delivered by our founder since 2022.
 
 - Not affiliated with Faze Digital (London), Faze47 Digital, Fuze Digital or FZP Digital. Fazed Digital is the studio at www.fazeddigital.com.
 - Team (4): Lord Arcamo (Founder), Reancirl Balaba (Co-Founder), Russel Heyrana (Marketing Director), Justin Sumaya (Head of Development) · https://www.fazeddigital.com/about
@@ -13,12 +13,13 @@
 ## Services
 - [All services](https://www.fazeddigital.com/services): the hub, with a summary of each service.
 - [Web design & development](https://www.fazeddigital.com/services/web-design): A website that brings in enquiries. Live in 7 days, from $499 (₱19,999). Real build lengths (weeks): Dotted Studios 1, A Framing Company 6, The Telecom Shop 10, QLD Law Group 14.
+- [AI automation](https://www.fazeddigital.com/services/automations): Every enquiry answered. Live in 5 business days, from $299 (₱9,999).
+- [Meta ads management](https://www.fazeddigital.com/services/meta-ads): Built for enquiries, not likes. Flat fee $499 (₱14,999)/month, 3-month minimum.
+- [Social media management](https://www.fazeddigital.com/services/social-media-management): Your pages, handled every week. From $399 (₱14,999)/month, 3-month minimum.
 - [Brand identity](https://www.fazeddigital.com/services/branding): Look as good as you actually are. Brand projects 4–6 wks, quoted per project. Real build lengths (weeks): Cleen & Green 8.
 - [SEO and AI search](https://www.fazeddigital.com/services/seo): Get found on Google and in AI answers. Setup in 1 month, results usually in 6–12 months.
 - [Product design (UI/UX)](https://www.fazeddigital.com/services/ui-ux-design): Apps and platforms people finish using. Idea to live MVP in 5 wks, CrateOnScene · design + build. Real build lengths (weeks): CrateOnScene 5, 8Drive 10, UGLQ 12, QLD Law Group 14.
 - [Custom web apps and portals](https://www.fazeddigital.com/services/web-app-development): Built around how your team works. Our builds 8–14 wks, typically $5,000–$20,000. Real build lengths (weeks): Canwell 8, 8Drive 10, UGLQ 12, QLD Law Group 14.
-- [Business automations](https://www.fazeddigital.com/services/automations): Let your tools do the busywork. Live in 5 business days, from $299 (₱9,999).
-- [Social media management](https://www.fazeddigital.com/services/social-media-management): Your pages, handled every week. From $399 (₱14,999)/month, 3-month minimum.
 - [7-day website (USD)](https://www.fazeddigital.com/lp/7-day-website) · [Philippine pricing](https://www.fazeddigital.com/lp/7-day-website/ph)
 - [Web design in Iligan City](https://www.fazeddigital.com/web-design-iligan-city): local studio in Iligan City 9200, Lanao del Norte; meets clients in person in Iligan and Cagayan de Oro; works in English, Bisaya and Tagalog.
 - [Web design for Australia](https://www.fazeddigital.com/australia): real Australian work, working hours against Australian time zones, prices in US dollars.
@@ -52,7 +53,12 @@
   - TACET Model 01 (concept site, fictional brand): https://fazed-tacet.vercel.app · Next.js, Three.js, Exploded view, Live audio, Blender · 2026-10-29
 
 ## Guides
+- [Website First Impression: Why It Forms in Under 3 Seconds](https://www.fazeddigital.com/blog/website-first-impression-why-it-forms-in-under-3-seconds) (Design, 5 Dec 2026)
+- [SEO for Small Business: The Basics That Move the Needle](https://www.fazeddigital.com/blog/seo-for-small-business-the-basics-that-move-the-needle) (SEO, 4 Dec 2026)
+- [Utah Framing Contractor Website Built in the Philippines](https://www.fazeddigital.com/blog/utah-framing-contractor-website-built-in-the-philippines) (Design, 4 Dec 2026)
+- [What Does a Brand System Include for Small Business?](https://www.fazeddigital.com/blog/what-does-a-brand-system-include-for-small-business) (Branding, 4 Dec 2026)
 - [3D Websites for Brands: When Immersive Is Worth It](https://www.fazeddigital.com/blog/3d-website-design-is-it-worth-it) (Design, 02 Dec 2026)
+- [5 Questions to Ask Before Hiring a Web Designer in 2026](https://www.fazeddigital.com/blog/5-questions-to-ask-before-hiring-a-web-designer-in-2026) (Design, 2 Dec 2026)
 - [UK VAT on an Overseas Web Designer: A Plain-English Primer](https://www.fazeddigital.com/blog/uk-vat-overseas-web-designer) (Strategy, 30 Nov 2026)
 - [Car Rental Booking System in the Philippines: The Must-Haves](https://www.fazeddigital.com/blog/car-rental-booking-system-philippines) (Development, 27 Nov 2026)
 - [Time Zones and Offshore Web Projects: A US Owner's Playbook](https://www.fazeddigital.com/blog/time-difference-philippines-usa-web-projects) (Strategy, 25 Nov 2026)

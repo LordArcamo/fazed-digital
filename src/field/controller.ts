@@ -81,7 +81,7 @@ export async function start(g: Gate, flags: Flags) {
     await Promise.all(tasks);
     // the rest lazily, in idle time
     const later = () => {
-      bin('glyphs7').then((b) => (glyphs = F.parseGlyphs(b))) // glyphs7: new count-header format, new URL past the 7-day cache.catch(() => {});
+      bin('glyphs8').then((b) => (glyphs = F.parseGlyphs(b))) // glyphs8: 8 glyphs since 2026-12-05 (Meta ads), new URL past the 7-day cache.catch(() => {});
       bin('globe').then((b) => (land = new Uint8Array(b))).catch(() => {});
       bin('wordmark').then((b) => (word = F.parseWordmark(b))).catch(() => {});
     };

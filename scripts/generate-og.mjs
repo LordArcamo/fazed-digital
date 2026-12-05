@@ -85,9 +85,9 @@ const LATTICE = [];
 for (let y = 12; y < 630; y += 24) for (let x = 12; x < 1200; x += 24) LATTICE.push({ type: 'circle', props: { cx: x, cy: y, r: 1.3, fill: '#2A2A2A' } });
 const META = 'Iligan City, PH · 8.2280° N 124.2452° E · Est. 2022';
 const pages = {
-  home: { eyebrow: 'Web design · Branding · SEO', title: 'Built in Iligan. Live worldwide.', meta: META },
+  home: { eyebrow: 'Websites · Meta ads · AI automation', title: 'From first ad to new customer.', meta: META },
   about: { eyebrow: 'About · 04 people · 01 city', title: 'We make bold brands for ambitious people.', meta: META },
-  services: { eyebrow: 'What we do · 07 services', title: 'Seven services. One connected brand.', meta: 'Web · Brand · SEO · UI/UX · Web apps · Automations · Social' },
+  services: { eyebrow: 'What we do · 08 services', title: 'Eight services. One connected brand.', meta: 'Web · AI automation · Meta ads · Social · Brand · SEO · UI/UX · Web apps' },
   work: { eyebrow: 'Selected work · 09 cases · 03 countries', title: 'Projects we’re proud of.', meta: 'USA · Australia · Philippines' },
   contact: { eyebrow: 'Signal · reply within 1 business day', title: 'Let’s build something great.', meta: META },
   blog: { eyebrow: 'Insights · practical guides', title: 'Ideas that move brands forward.', meta: 'SEO · Branding · Design · Development · Strategy' },

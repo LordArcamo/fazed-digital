@@ -5,7 +5,7 @@
  *  mark-mask.bin   2-bit mask of the 3 isometric planes (192×277), 0 = empty, 1..3 = plane
  *  shot-NN.bin     case screenshots: 16:10 top crop sampled on a 181×113 grid (20,453 pts)
  *                  layout: header (8 B) + cols*rows u8 luma
- *  glyphs7.bin     the service glyphs (7) stroke-sampled every 3px in a 280×280 box
+ *  glyphs8.bin     the service glyphs (8) stroke-sampled every 3px in a 280×280 box
  *  globe.bin       land bitmask over a 20,480-point fibonacci sphere (1 bit per index)
  *  wordmark.bin    "FAZED" rasterised with Clash Display 700, 2-bit-ish 1-bit mask
  *
@@ -136,7 +136,7 @@ for (const [id, o] of Object.entries(LAB)) {
 
 /* ── 3. service glyphs: stroke-sampled points in a 280-unit box ───────────── */
 {
-  const out = join(OUT, 'glyphs7.bin'); // renamed with the 7-glyph format: /formations/* is cached for 7 days
+  const out = join(OUT, 'glyphs8.bin'); // renamed for each new glyph count (7 → 8 on 2026-12-05): /formations/* is cached for 7 days
   if (stale(out, me, join(ROOT, 'scripts/lib/glyphs.mjs'))) {
     // Rasterise each glyph's strokes at 1px/unit, then keep a 3px-pitch subsample of
     // the stroke pixels (a cheap, even "stroke sampled every 3px").
@@ -162,7 +162,7 @@ for (const [id, o] of Object.entries(LAB)) {
       for (let k = 0; k < p.length; k += 3) { buf.writeUInt16LE(p[k], o); buf.writeUInt16LE(p[k + 1], o + 2); buf[o + 4] = p[k + 2]; o += 5; }
     });
     writeFileSync(out, buf);
-    log('glyphs7.bin', buf.length, 'B', parts.map((p) => p.length / 3).join('/'));
+    log('glyphs8.bin', buf.length, 'B', parts.map((p) => p.length / 3).join('/'));
   }
 }
 

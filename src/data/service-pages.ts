@@ -8,7 +8,7 @@
 // Retainers (seo, automations, social) use months: bars there may only be `own` (our own site or business, with a start
 // date pinned to a commit) or `plan` rows. Never a client bar without a case, never a placeholder: rulerBars() throws.
 // Prices in running text use "$X (₱Y)": the geo swap in Base.astro reduces that pattern to the visitor's currency.
-import { prices, capsCopy, automationPrices, automationTerms, socialPrices, socialTerms, quotedCopy } from './proof.ts';
+import { prices, capsCopy, automationPrices, automationTerms, socialPrices, socialTerms, metaAdsPrice as MA, metaAdsTerms, ownChannels, quotedCopy } from './proof.ts';
 import { chapters, serviceFaq } from './services.ts';
 import { caseIndex } from './cases.ts';
 
@@ -185,7 +185,7 @@ export const servicePages: Record<string, ServicePage> = {
       { q: 'Do you offer support after launch?', a: `Yes. Monthly care plans start at ${U.care} (${P.care} in the Philippines) and cover updates, backups, security monitoring, uptime checks and small content changes.` },
     ],
     related: ['how-long-to-build-a-website', 'wordpress-vs-custom-build', 'signs-website-needs-redesign', { usd: 'small-business-website-cost-us', ph: 'web-design-pricing-guide' }],
-    close: close(['Week 0', 'starts here.'], { label: 'Next: Brand identity', href: '/services/branding' }, {
+    close: close(['Week 0', 'starts here.'], { label: 'Next: AI automation', href: '/services/automations' }, {
       caps: [capsCopy.custom, capsCopy.sevenDay], alsoLead: 'Need it in a week?',
       also: [{ label: 'Get live in 7 days', href: '/lp/7-day-website' }, { label: 'See peso pricing (₱)', href: '/lp/7-day-website/ph', market: 'ph' }],
     }),
@@ -435,7 +435,7 @@ export const servicePages: Record<string, ServicePage> = {
           ['A public site and an ops tool, built apart', 'The public website and a separate admin portal, delivered together', '05', 'Canwell · Australia'],
           ['An idea that needs real users, fast', 'A multi-user MVP shipped as an installable PWA', '03', 'CrateOnScene · USA'],
         ].map(([th, built, slug, name]) => ({ th, cells: [built, `[${name}](/work/${slug})`] })),
-        foot: 'Need one workflow automated, not a whole system? [Business automations](/services/automations)',
+        foot: 'Need one workflow automated, not a whole system? [AI automation](/services/automations)',
       },
       {
         kind: 'runs', id: 'proof', eyebrow: 'Proof · 04 real runs, shortest first', h2: ['Real projects.', 'Real weeks.'],
@@ -486,18 +486,18 @@ export const servicePages: Record<string, ServicePage> = {
       { q: 'Do you look after the system after launch?', a: 'Yes. Ongoing maintenance and support is part of the service. It’s scoped and priced with your build rather than on our website care plans, and the system is built so it can grow with you.' },
     ],
     related: ['online-booking-system-philippines', 'payment-gateway-philippines-gcash', 'wordpress-vs-custom-build', { usd: 'outsource-web-development-philippines', ph: 'offshore-web-design-australia' }],
-    close: close(['Week 0', 'starts here.'], { label: 'Next: Automations', href: '/services/automations' }, { caps: [capsCopy.custom] }),
+    close: close(['Week 0', 'starts here.'], { label: 'Next: Web design', href: '/services/web-design' }, { caps: [capsCopy.custom] }),
     schema: { serviceType: 'Custom web application development', caseList: ['03', '05', '06', '07', '08'] },
   },
 
-  /* ── 06 Automations · copy/service-pages/automations.md ────────────────────────────────────────────── */
+  /* ── 02 AI automation (renamed from Automations 5 Dec 2026; copy: reports/AI automation and Meta ads copy.md) · was copy/service-pages/automations.md ────────────────────────────────────────────── */
   automations: {
     id: 'automations',
-    title: 'Business Automation Services: n8n, Zapier & Make | Fazed',
-    description: `We automate repeat work with n8n, Zapier, Make, HubSpot or custom code. One workflow from ${A.single.usd}, live in 5 business days. Start with a free 15-minute check.`,
-    crumb: 'Automations', name: 'Business automations',
-    h1: ['Business automations.', 'Let your tools do the busywork.'],
-    intro: `Fazed Digital automates the repeat work in your business with n8n, Zapier, Make, HubSpot or custom code. Leads, follow-ups, reports, handoffs between apps: if your team does it the same way every time, we can automate it. A single automation is ${both(A.single.usd, A.single.php)} and goes live in 5 business days. Start with a free 15-minute automation check.`,
+    title: 'AI Automation for Small Businesses: Chat & Leads | Fazed',
+    description: `AI chat that answers enquiries, captures leads and follows up, built on your own accounts with n8n, Zapier, Make or HubSpot. One automation from ${A.single.usd}.`,
+    crumb: 'AI automation', name: 'AI automation',
+    h1: ['AI automation.', 'Every enquiry answered.'],
+    intro: `Fazed Digital sets up AI automation for small businesses: AI that answers the first enquiry on your website chat or Messenger, takes the details and hands the lead to your team, plus the workflows behind it in n8n, Zapier, Make, HubSpot or custom code. A single automation is ${both(A.single.usd, A.single.php)} and goes live in 5 business days. AI assistants and custom code are quoted after a free 15-minute automation check.`,
     cta: { label: 'Ask for a free 15-minute automation check', href: '/contact?service=automations' }, ghost: { label: 'See the packages', href: '#price' },
     meter: { lead: 'Live in', big: '5', unit: 'business days', tailPre: 'from', tail: m(A.single.usd, A.single.php) },
     ruler: {
@@ -511,23 +511,37 @@ export const servicePages: Record<string, ServicePage> = {
     },
     sections: [
       {
-        kind: 'getfit', eyebrow: 'What we automate · who it’s for', h2: ['If it’s the same every time,', 'it can run itself.'], getH: 'What we work with',
-        lead: 'Most small teams lose hours to copying details from one app to another: a new lead into the CRM, a booking into the calendar, an order into a spreadsheet. We connect the tools you already pay for so that work happens on its own, the same way, every time.',
+        kind: 'getfit', eyebrow: 'What we automate · who it’s for', h2: ['Answer, capture,', 'follow up, hand over.'], getH: 'What we set up',
+        lead: 'Small teams lose leads in the gaps: an enquiry that waits overnight, details typed twice, a follow-up nobody sent. We set up AI and automation for those narrow, checkable jobs, inside the tools you already pay for.',
         get: [
-          { t: 'n8n', d: 'Flexible workflows.' }, // TBC owner: "including ones that run on your own server" is cut until self-hosting is confirmed
-          { t: 'Zapier', d: 'Quick links between thousands of everyday apps.' },
-          { t: 'Make', d: 'Visual, multi-step scenarios.' },
-          { t: 'HubSpot', d: 'Lead capture, contact records and follow-ups inside your CRM.' },
-          { t: 'Custom code', d: 'For systems with no ready-made link, and for AI agents.' },
+          { t: 'AI enquiry replies', d: 'A first answer on your website chat or Messenger, from what you’ve approved, then a handoff to your team.' },
+          { t: 'Lead capture', d: 'Name, number and request into your inbox, sheet or CRM, with an alert to the right person.' },
+          { t: 'Follow-ups', d: 'Reminders and follow-up emails, drafted for you to send or sent on a schedule you set.' },
+          { t: 'Handoffs between apps', d: 'Bookings, orders and forms moved between tools with n8n, Zapier, Make or HubSpot.' }, // TBC owner: n8n self-hosting line still cut
+          { t: 'Custom code and AI assistants', d: 'For systems with no ready-made link, and for an assistant like ours.' },
         ],
         getNote: 'We pick the tool that fits what you already use, not the one we like best.',
-        fit: ['Someone on your team copies the same details between apps every week', 'New leads wait in an inbox before anyone follows up', 'You pay for tools that don’t talk to each other'],
+        fit: ['Enquiries wait overnight for a reply', 'Someone on your team copies the same details between apps every week', 'You pay for tools that don’t talk to each other'],
       },
       {
-        kind: 'prose', id: 'proof', eyebrow: 'Proof · our own business', h2: ['No client automations to show yet.', 'Here’s ours.'],
-        body: ['When you fill in our contact form or leave your details in our site chat, nobody copies them anywhere. The lead lands in our Gmail inbox and in HubSpot at the same moment, and a chat lead arrives with a summary and the conversation attached. If one channel fails, the others still get the lead. We built it, and we run on it every day.'],
-        flow: { from: ['Contact form', 'Site chat'], to: ['Gmail · team alert', 'HubSpot · contact record'] },
+        kind: 'prose', id: 'proof', eyebrow: 'Proof · our own business', h2: ['No client automations yet.', 'Try ours instead.'],
+        // Fazzy: live since 2026-11-05 (88e9d89, chat leads); greets as an AI assistant and offers "Talk to a person". Lead flow since 2026-10-18 (583ecb7).
+        body: [
+          'The chat on this site is Fazzy, the AI assistant we built for ourselves. It says it’s an AI, answers from our own prices and pages, and hands you to a person when you ask. Leave your details and a summary of the chat lands in our Gmail and HubSpot at the same moment.',
+          'Our contact form and website quiz run on the same flow, and quiz leads get their result by email without anyone pressing send. We built it, and we run on it every day.',
+        ],
+        flow: { from: ['Site chat · Fazzy', 'Contact form', 'Website quiz'], to: ['Gmail · team alert', 'HubSpot · contact record'] },
         small: 'Our own business, not a client project.',
+      },
+      {
+        kind: 'prose', eyebrow: 'What it will and won’t do', h2: ['It says it’s AI.', 'Your team stays in charge.'],
+        body: ['We set AI up for narrow jobs you can check. Anything that needs judgement, like discounts, complaints or payments, goes to a person.'],
+        list: [
+          { t: 'It says it’s an AI', d: 'Every time, and it hands over to your team when someone asks for a person.' },
+          { t: 'It answers from what you approve', d: 'Your prices, hours and policies. It doesn’t invent a price, a date or a promise.' },
+          { t: 'You get an alert when a chat needs you', d: 'With the details and a summary, so nobody has to ask twice.' },
+          { t: 'It runs on your accounts', d: 'It keeps only what the job needs, and you can turn it off at any time.' },
+        ],
       },
       {
         kind: 'table', id: 'price', eyebrow: 'Price', h2: ['Five ways in.', 'One is free.'],
@@ -539,9 +553,9 @@ export const servicePages: Record<string, ServicePage> = {
           { th: A.custom.name, cells: [m(A.custom.usd, `${A.custom.php[0].toUpperCase()}${A.custom.php.slice(1)} in pesos`), 'Custom code, AI agents, and systems with no ready-made link.'] },
           { th: A.care.name, cells: [m(A.care.usd, A.care.php), 'Monitoring, and fixes when a tool changes.'] },
         ],
-        foot: 'Tool subscriptions (Zapier, Make, n8n, HubSpot and the rest) are in your own name and paid by you, so the automations stay yours if we stop working together.',
+        foot: 'Tool subscriptions (Zapier, Make, n8n, HubSpot and the rest) and any AI model fees are in your own name and paid by you, so the automations stay yours if we stop working together.',
       },
-      ...(automationTerms.founding.on ? [{ kind: 'prose' as const, eyebrow: 'Founding clients', h2: [`${automationTerms.founding.off} off`, `for our first ${automationTerms.founding.spots} clients.`] as Pair, body: [`Automations is our newest service, so the first ${automationTerms.founding.spots} automation clients get ${automationTerms.founding.off} off. Nothing is asked in return.`], small: `Founding rate for the first ${automationTerms.founding.spots} automation clients only.` }] : []),
+      ...(automationTerms.founding.on ? [{ kind: 'prose' as const, eyebrow: 'Founding clients', h2: [`${automationTerms.founding.off} off`, `for our first ${automationTerms.founding.spots} clients.`] as Pair, body: [`AI automation is our newest service, so the first ${automationTerms.founding.spots} automation clients get ${automationTerms.founding.off} off. Nothing is asked in return.`], small: `Founding rate for the first ${automationTerms.founding.spots} automation clients only.` }] : []),
       { kind: 'prose', eyebrow: 'Ownership', h2: ['Your accounts.', 'Your automations.'], body: ['We build inside your own accounts, and every tool subscription is in your name. Packs come with a walkthrough video and written steps, so your team knows what runs, when and why.'] },
       {
         kind: 'process', eyebrow: 'Process and timeline', h2: ['Same five steps.', 'Measured in days.'],
@@ -556,15 +570,16 @@ export const servicePages: Record<string, ServicePage> = {
       },
     ],
     faq: [
-      { q: 'Which tools do you use?', a: 'n8n, Zapier, Make, HubSpot and custom code. We pick what fits the tools you already use. If two apps have no ready-made link, we write the code that connects them.' },
-      { q: 'What can you automate?', a: 'Any process your team repeats the same way: moving leads into a CRM, follow-up emails, reports, bookings, handoffs between apps. If you’re not sure, the free 15-minute check is for exactly that.' },
-      { q: 'How much does it cost?', a: `A single automation is ${both(A.single.usd, A.single.php)} and goes live in 5 business days. A pack of up to 3 connected workflows is ${both(A.pack.usd, A.pack.php)}. Custom work with code or AI agents starts at ${A.custom.usd.replace('from ', '')}. Care is ${both(A.care.usd, A.care.php)}.` },
-      { q: 'Who pays for the tools?', a: 'You do, directly. Every tool subscription is in your own name, so the automations stay yours.' },
+      { q: 'Which tools do you use?', a: 'n8n, Zapier, Make, HubSpot and custom code, with an AI model where a job needs one: answering enquiries, summarising, drafting. We pick what fits the tools you already use. If two apps have no ready-made link, we write the code that connects them.' },
+      { q: 'What can you automate?', a: 'Narrow jobs your team repeats the same way: answering the first enquiry, capturing the lead’s details, follow-up emails, reports, bookings and handoffs between apps. If you’re not sure, the free 15-minute check is for exactly that, and it can end with “not worth automating”.' },
+      { q: 'Will the AI say something wrong to my customers?', a: 'It answers only from what you’ve approved, and it hands over to your team when a question falls outside that or someone asks for a person. During the fixes window we go through its answers with you and correct what it gets wrong.' },
+      { q: 'How much does it cost?', a: `A single automation is ${both(A.single.usd, A.single.php)} and goes live in 5 business days. A pack of up to 3 connected workflows is ${both(A.pack.usd, A.pack.php)}. Custom work with code or AI assistants starts at ${A.custom.usd.replace('from ', '')}. Care is ${both(A.care.usd, A.care.php)}.` },
+      { q: 'Who pays for the tools?', a: 'You do, directly. Every tool subscription and any AI model fee is in your own name, so the automations stay yours.' },
       { q: 'What happens when one of the apps changes?', a: `Every automation comes with a fixes window: 14 days for a single automation, 30 days for a pack. After that, automation care at ${both(A.care.usd, A.care.php)} covers monitoring and fixes when a tool changes.` },
-      { q: 'Have you done this for other businesses?', a: `Not as a paid service yet. Automations is our newest service. We run our own lead flow on it: every contact form and chat lead goes to Gmail and HubSpot automatically.${automationTerms.founding.on ? ` Our first ${automationTerms.founding.spots} automation clients get ${automationTerms.founding.off} off.` : ''}` },
+      { q: 'Have you done this for other businesses?', a: `Not as a paid service yet. AI automation is our newest service. We run our own business on it: the AI chat on this site, and every contact form, chat and quiz lead going to Gmail and HubSpot automatically.${automationTerms.founding.on ? ` Our first ${automationTerms.founding.spots} automation clients get ${automationTerms.founding.off} off.` : ''}` },
     ],
     related: ['online-booking-system-philippines', 'contact-page-design', 'get-more-google-reviews', 'website-maintenance-guide'],
-    close: close(['Day 1', 'starts here.'], { label: 'Next: Social media management', href: '/services/social-media-management' }, {
+    close: close(['Day 1', 'starts here.'], { label: 'Next: Meta ads', href: '/services/meta-ads' }, {
       body: 'Ask for a free 15-minute check, or send a short brief. We’ll reply within one business day with questions, a rough scope and next steps.',
       alsoLead: 'Need a whole system, not one workflow?', also: [{ label: 'Custom web apps and portals', href: '/services/web-app-development' }],
     }),
@@ -579,6 +594,96 @@ export const servicePages: Record<string, ServicePage> = {
     },
   },
 
+  /* ── 03 Meta ads management (owner, 5 Dec 2026) · copy: reports/AI automation and Meta ads copy.md ───── */
+  // No ad clients yet (META_ADS_CLIENTS_REAL false): nothing here is a result. Proof is our own campaign (the /quiz page
+  // and its ads, Nov 2026) and our own reels (organic plays, never called ad results).
+  'meta-ads': {
+    id: 'ads',
+    title: 'Meta Ads Management: Facebook & Instagram Ads | Fazed',
+    description: `Facebook and Instagram ads for small businesses: Pixel and Conversions API, ads made from your own photos, a landing page and weekly changes. ${perMonth(MA.usd)} a month.`,
+    crumb: 'Meta ads', name: 'Meta ads management',
+    h1: ['Meta ads management.', 'Built for enquiries, not likes.'],
+    intro: `Fazed Digital runs Facebook and Instagram ads for small businesses. We set up the Meta Pixel and Conversions API so every enquiry is counted, make the ads from your own photos and footage, build the page they land on, and change what isn’t working every week. It’s ${both(MA.usd, MA.php)} with a 3-month minimum. Ad spend is on top, and you pay it straight to Meta.`,
+    cta: { label: 'Ask about Meta ads', href: '/contact?service=ads' }, ghost: { label: 'See what’s included', href: '#price' },
+    meter: { lead: 'Flat fee', big: m(perMonth(MA.usd), perMonth(MA.php)), unit: '/month', tail: '3-month minimum' },
+    ruler: {
+      unit: 'months', span: 12, marks: [], runs: [],
+      bands: [{ from: 0, to: 3, label: '3-month minimum' }, { from: 3, to: 12, label: 'Then month to month · 30 days’ notice' }],
+      // a plan row, not a client: four optimising passes a month, the monthly report lit
+      bars: [{ plan: 'manage', posts: 4, videos: 1, label: 'Plan · weekly changes · monthly report' }],
+      aria: 'How Meta ads management runs: a 3-month minimum, then month to month with 30 days’ notice. The ads are changed every week, with a report every month.',
+    },
+    sections: [
+      {
+        kind: 'getfit', eyebrow: 'What’s included · who it’s for', h2: ['From the ad', 'to the enquiry.'], getH: 'What we handle',
+        lead: 'Ads that don’t work often fail somewhere other than the ad: tracking that never counts the enquiry, or a page that loses people after the click. We look after the whole path, from the ad to the message in your inbox.',
+        get: [
+          { t: 'Meta Pixel and Conversions API', d: 'Set up and tested on your site before anything launches, so Meta learns from real enquiries.' },
+          { t: 'Ad creatives', d: 'Designed images and short videos, edited from your own photos and footage.' },
+          { t: 'A landing page', d: 'One page built for the campaign, so people land on the offer they clicked.' },
+          { t: 'Weekly changes', d: 'Every week we cut what isn’t working and put more behind what is.' },
+          { t: 'A monthly report', d: 'In plain English: what you spent, what came in, and what changes next.' },
+        ],
+        fit: ['You’ve boosted posts and got likes, not enquiries', 'Your ads get clicks but no messages or sales', 'Nobody has looked at your ads in weeks'],
+      },
+      {
+        kind: 'prose', eyebrow: 'Clicks, no sales', h2: ['Clicks but no sales?', 'Check the page first.'],
+        body: ['When ads bring clicks and nothing else, the ad is often not the problem. The page people land on is slow or vague, or the tracking never tells Meta who enquired, so Meta keeps finding people who click and leave. That’s why the tracking and the landing page come with the ads, not as extras.'],
+      },
+      {
+        kind: 'prose', id: 'proof', eyebrow: 'Proof · our own business', h2: ['No ad clients yet.', 'Here’s our own campaign.'],
+        body: [
+          'In November 2026 we ran Meta ads for our own business: two versions of an ad sending business owners in the Philippines to a website quiz we built as the landing page. Everyone who finishes it gets their result and three fixes by email, automatically, and their details reach our inbox and HubSpot at the same moment.',
+          'We show it to explain how we set a campaign up, not as a result.',
+        ],
+        flow: { from: ['Ad · version A', 'Ad · version B'], to: ['Landing page · quiz', 'Result email · sent automatically', 'Gmail + HubSpot · lead'] },
+        small: 'Our own business, not a client project. No results are claimed.',
+      },
+      {
+        kind: 'prose', eyebrow: 'Ad creatives', h2: ['Your photos and footage.', 'Our design and edits.'],
+        body: [`We design the images and edit short videos from what you already have, or send us from the job, the shop floor or the kitchen. The same team edits the reels on our own two Facebook pages, which have ${ownChannels.totalPlays} plays. Those are our pages, not a client’s, and the plays are not ad results.`, 'We don’t run photo shoots.'],
+        links: ownChannels.channels.map((c) => ({ label: `${c.name} on Facebook`, href: c.url })),
+      },
+      {
+        kind: 'table', id: 'price', eyebrow: 'Price', h2: ['One plan.', 'Everything above included.'],
+        head: ['Plan', 'Price', 'What it covers'],
+        rows: [
+          { th: MA.name, cells: [m(MA.usd, MA.php), 'Pixel and Conversions API, ad creatives, a landing page, weekly changes and a monthly report.'] },
+          { th: 'Ad spend', cells: ['Paid by you', 'Straight to Meta, from your own ad account. We suggest a starting budget on the call, and you set the limit.'] },
+        ],
+        ctas: [{ label: 'Ask about Meta ads', href: '/contact?service=ads' }],
+        foot: metaAdsTerms.minimum,
+      },
+      { kind: 'prose', eyebrow: 'The minimum', h2: ['Three months,', 'then month to month.'], body: ['Meta needs time and real enquiries to learn who to show your ads to. Month 1 tests, month 2 cuts what doesn’t work, and by month 3 you can judge us on what came in.', 'After that it’s month to month. To stop, give us 30 days’ notice.'] },
+      { kind: 'prose', eyebrow: 'Ownership', h2: ['Your ad account.', 'Your data.'], body: ['Your ad account, Facebook page, Pixel and data stay in your own Meta business account. We work through partner access, which you can remove at any time. Meta bills the ad spend to you, never through us.'] },
+      { kind: 'prose', eyebrow: 'When Meta says no', h2: ['Ad rejected?', 'We handle it.'], body: ['We write ads to Meta’s rules from the start. If one is rejected anyway, we fix it or appeal it and tell you what happened. Nobody can promise Meta will never restrict an account, and we won’t.', 'Real estate, jobs and loans have extra limits on who ads can reach. If that’s you, we’ll say so before you sign.'] },
+      {
+        kind: 'process', eyebrow: 'Process', h2: ['Same five steps.', 'Then every week.'],
+        steps: [
+          ['Short call', 'What you sell, who buys it, and what an enquiry is worth to you.'],
+          ['Tracking', 'Meta Pixel and Conversions API set up and tested on your site.'],
+          ['Page and ads', 'The landing page and the first ads, made from your photos and footage. You approve them before launch.'],
+          ['Launch, then weekly changes', 'The ads go live. Every week we cut what isn’t working and back what is.'],
+          ['Report', 'Every month, in plain English: what you spent, what came in, what changes next.'],
+        ],
+        timeline: metaAdsTerms.minimum,
+      },
+    ],
+    faq: [
+      { q: 'How much does Meta ads management cost?', a: `${both(MA.usd, MA.php)}, with a 3-month minimum, then month to month with 30 days’ notice. Ad spend is on top, and you pay it straight to Meta.` },
+      { q: 'How much should I spend on the ads themselves?', a: 'It depends on what you sell and where. We suggest a starting budget on the call, and you set the limit in your own ad account.' },
+      { q: 'Do you guarantee leads or sales?', a: 'No. Nobody can honestly promise leads or sales from ads. We promise the work: tracking set up and tested, ads made from your photos and footage, changes every week and a report every month.' },
+      { q: 'How soon will I see results?', a: 'The ads go live once the tracking, the page and the first ads are ready, and data starts coming in that first week. Meta then needs a few weeks to learn who to show them to, which is why the minimum is 3 months.' },
+      { q: 'Who owns the ad account?', a: 'You do. The ad account, page, Pixel and data stay in your own Meta business account, and we work through partner access you can remove at any time.' },
+      { q: 'Do you have Meta ads clients we can look at?', a: 'Not yet. Meta ads is our newest service. We run Meta ads for our own business, and we’ll walk you through how we set that campaign up on the call.' },
+    ],
+    related: ['landing-page-conversion-design', 'facebook-page-vs-website', 'google-analytics-4-small-business', 'ux-mistakes-killing-conversions'],
+    close: close(['Month 1', 'starts here.'], { label: 'Next: Social media management', href: '/services/social-media-management' }, {
+      body: 'Send a short brief: what you sell, where, and what an enquiry looks like for you. We’ll reply within one business day with questions and next steps.',
+      alsoLead: 'No site to send the ads to yet?', also: [{ label: 'Get a website live in 7 days', href: '/lp/7-day-website' }, { label: 'See peso pricing (₱)', href: '/lp/7-day-website/ph', market: 'ph' }],
+    }),
+    schema: { serviceType: 'Social media advertising', offers: [{ name: MA.name, price: num(MA.usd), monthly: true, url: '/services/meta-ads' }] },
+  },
   /* ── 07 Social media management · copy/service-pages/social-media-management.md ────────────────────── */
   'social-media-management': {
     id: 'social',
@@ -646,7 +751,7 @@ export const servicePages: Record<string, ServicePage> = {
       { q: 'Do you have social media clients we can look at?', a: `Not yet. It’s our newest service${socialTerms.founding.on ? `, so our first ${socialTerms.founding.spots} clients get ${socialTerms.founding.off} off their first ${socialTerms.founding.months} months` : ''}.` },
     ],
     related: ['facebook-page-vs-website', 'content-strategy-small-business', 'brand-voice-guide', 'client-testimonials-strategy'],
-    close: close(['Month 1', 'starts here.'], { label: 'Next: Web design', href: '/services/web-design' }, {
+    close: close(['Month 1', 'starts here.'], { label: 'Next: Brand identity', href: '/services/branding' }, {
       body: 'Send a short brief: your platforms and what you sell. We’ll reply within one business day with questions and the plan we’d recommend.',
       alsoLead: 'Pages look different every time?', also: [{ label: 'Start with the brand', href: '/services/branding' }],
     }),

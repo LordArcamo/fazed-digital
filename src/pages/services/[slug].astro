@@ -36,7 +36,7 @@ const post = (s: string) => { const p = postBy.get(s) as { slug: string; title: 
 const related = page.related.map((r) => (typeof r === 'string' ? [{ p: post(r), market: undefined }] : [{ p: post(r.usd), market: 'usd' }, { p: post(r.ph), market: 'ph' }])).flat();
 const fill = (s: string) => s.replace('{postCount}', String(posts.length));
 const kase = (s: string) => caseIndex.find((c) => c.slug === s)!;
-const faqH: Record<string, string> = { 'web-design': 'web design', branding: 'brand identity', seo: 'SEO', 'ui-ux-design': 'UI/UX design', 'web-app-development': 'custom web apps', automations: 'automations', 'social-media-management': 'social media management' };
+const faqH: Record<string, string> = { 'web-design': 'web design', branding: 'brand identity', seo: 'SEO', 'ui-ux-design': 'UI/UX design', 'web-app-development': 'custom web apps', automations: 'AI automation', 'meta-ads': 'Meta ads', 'social-media-management': 'social media management' };
 /** "[label](/href)" inside data strings → parts */
 const md = (s: string) => s.split(/(\[[^\]]+\]\([^)]+\))/).filter(Boolean).map((x) => { const m = x.match(/^\[([^\]]+)\]\(([^)]+)\)$/); return m ? { label: m[1], href: m[2] } : x; });
 const isMoney = (v: unknown): v is Money => typeof v === 'object' && v !== null && 'usd' in v;

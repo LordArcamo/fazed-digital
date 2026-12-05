@@ -17,7 +17,7 @@ const S = 'https://www.fazeddigital.com';
 const lines = [
   '# Fazed Digital',
   '',
-  '> Web design, branding and SEO studio in Iligan City, Lanao del Norte, Philippines (est. 2022). Websites, brands and web apps for clients in the USA, Australia and the Philippines. 120+ projects delivered by our founder since 2022.',
+  '> Studio in Iligan City, Lanao del Norte, Philippines (est. 2022) that builds websites, runs Meta (Facebook + Instagram) ads and sets up AI automation for small businesses, with branding, SEO, social media and custom web apps alongside. Clients in the USA, Australia and the Philippines. 120+ projects delivered by our founder since 2022.',
   '',
   '- Not affiliated with Faze Digital (London), Faze47 Digital, Fuze Digital or FZP Digital. Fazed Digital is the studio at www.fazeddigital.com.',
   `- Team (${team.length}): ` + team.map((p) => `${p.name} (${p.role})`).join(', ') + ` · ${S}/about`,

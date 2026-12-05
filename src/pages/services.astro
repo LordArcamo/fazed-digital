@@ -10,20 +10,22 @@ import { SERVICE_NAV, SERVICE_TOTAL, serviceHref, servicePath } from '../data/se
 import { servicePages } from '../data/service-pages';
 import posts from '../data/.generated/posts.json';
 
-// Seven services (copy/service-pages/hub.md, 10 Nov 2026). H1 approved by the owner (relayed by the coordinator).
+// Eight services since 5 Dec 2026 (Meta ads added, automations renamed AI automation; was seven: copy/service-pages/hub.md, 10 Nov 2026).
+// H1 pattern approved by the owner (relayed by the coordinator); the count comes from SERVICE_TOTAL.
 // Each chapter is a summary that hands off to its own page; the chapter ids stay (blog posts link to them).
 const N = SERVICE_TOTAL;
+const SERVICE_WORD = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'][N] ?? String(N);
 const pad2 = (n: number) => String(n).padStart(2, '0');
 const navOf = (id: string) => SERVICE_NAV.find((s) => s.id === id)!;
 const handoff: Record<string, string> = {
   web: 'Web design and development in detail', brand: 'Brand identity: process and deliverables', seo: 'How our SEO and AI search service works',
-  product: 'UI/UX and product design in detail', systems: 'Custom web apps, booking systems and portals', automations: 'Automations: tools, packages and prices', social: 'Social media plans and what’s in them',
+  product: 'UI/UX and product design in detail', systems: 'Custom web apps, booking systems and portals', automations: 'AI automation: tools, packages and prices', ads: 'Meta ads: what’s included and the price', social: 'Social media plans and what’s in them',
 };
 // one proof line per chapter; SEO uses our own site (no client SEO result is claimed), with the live guide count
 const proofOf = (c: (typeof chapters)[number]) => c.id === 'seo'
   ? { tag: 'Our own site', text: `${posts.length} practical guides on our blog, plus structured data on every page of this site. We practise what we sell.`, link: { label: 'Read the SEO guides', href: '/blog/category/seo' } }
   : c.proof[0];
-const jumpLabel: Record<string, string> = { web: 'Web', brand: 'Brand', seo: 'SEO', product: 'UI/UX', systems: 'Web apps', automations: 'Automations', social: 'Social' };
+const jumpLabel: Record<string, string> = { web: 'Web', automations: 'AI automation', ads: 'Meta ads', social: 'Social', brand: 'Brand', seo: 'SEO', product: 'UI/UX', systems: 'Web apps' };
 // a question marked up on a service page leaves the hub's FAQPage (one marked-up instance per question sitewide)
 const owned = new Set(Object.values(servicePages).flatMap((p) => p.faq.map((f) => f.q)));
 const hubFaqMarkup = serviceFaq.filter((f) => !owned.has(f.q));
@@ -45,9 +47,9 @@ const schema = [
 ];
 ---
 <Base
-  title="Web Design, Branding, SEO, Apps & Automation | Fazed"
+  title="Services: Web Design, AI Automation & Meta Ads | Fazed"
   image="/og/services.png"
-  description={`Websites, brand identity, SEO, UI/UX, web apps, automations and social media from one studio in the Philippines. 7-day sites from ${prices.usd.starter}.`}
+  description={`Websites, AI automation and Meta ads, plus branding, SEO, social media and web apps, from one studio in the Philippines. 7-day sites from ${prices.usd.starter}.`}
   formation="pentagon"
   schema={schema}
   current="/services"
@@ -60,16 +62,16 @@ const schema = [
     </svg>
     <div class="container s-hero-in">
       <p class="mono">What we do · {pad2(N)} services · 01 system</p>
-      <h1 id="s-h" class="t-d1"><span class="h-l1">Seven services.</span> <span class="h-l2">One connected brand.</span></h1>
-      <p class="t-body-l s-deck">Fazed Digital is one team in Iligan City, Philippines, with seven services that fit together: web design, brand identity, SEO and AI search, UI/UX design, custom web apps, automations and social media management. Fixed-price websites start at {prices.usd.starter} ({prices.php.starter}) and go live in 7 business days. Custom builds take 4–12+ weeks and typically run {prices.customRange}. Hire us for one piece, or connect the lot.</p>
+      <h1 id="s-h" class="t-d1"><span class="h-l1">{SERVICE_WORD} services.</span> <span class="h-l2">One connected brand.</span></h1>
+      <p class="t-body-l s-deck">Fazed Digital is one team in Iligan City, Philippines, with {SERVICE_WORD.toLowerCase()} services that fit together: web design, AI automation, Meta ads, social media management, brand identity, SEO and AI search, UI/UX design and custom web apps. Fixed-price websites start at {prices.usd.starter} ({prices.php.starter}) and go live in 7 business days. Custom builds take 4–12+ weeks and typically run {prices.customRange}. Hire us for one piece, or connect the lot.</p>
       <div class="s-cta">
         <a class="btn btn--lime" href="/contact" data-magnetic>Start a project <span class="arrow" aria-hidden="true">→</span></a>
         <a class="btn btn--ghost" href="/lp/7-day-website">Get live in 7 days</a>
       </div>
     </div>
-    <!-- the heptagon's vertices are the jump links (≥1024 they sit on the field's nodes) -->
+    <!-- the octagon's vertices are the jump links (≥1024 they sit on the field's nodes) -->
     <nav class="s-jump" aria-label="Jump to a service">
-      <ul>{chapters.map((c, k) => { const p = vert(k); return <li style={`--x:${p.x.toFixed(4)};--y:${p.y.toFixed(4)}`} class:list={[`v${k}`, p.x > 0.05 ? 'is-r' : p.x < -0.05 ? 'is-l' : 'is-t']}><a href={`#${c.id}`}><span class="mono">{c.n}</span> <span class="s-jl">{jumpLabel[c.id]}</span><span class="sr-only">: {c.h2}</span></a></li>; })}</ul>
+      <ul>{chapters.map((c, k) => { const p = vert(k); return <li style={`--x:${p.x.toFixed(4)};--y:${p.y.toFixed(4)}`} class:list={[`v${k}`, p.x > 0.05 ? 'is-r' : p.x < -0.05 ? 'is-l' : p.y > 0 ? 'is-b' : 'is-t']}><a href={`#${c.id}`}><span class="mono">{c.n}</span> <span class="s-jl">{jumpLabel[c.id]}</span><span class="sr-only">: {c.h2}</span></a></li>; })}</ul>
     </nav>
   </section>
   {chapters.map((c, i) => {
@@ -84,12 +86,12 @@ const schema = [
         <div class="chap-main">
           <h2 id={`${c.id}-h`} class="t-h3 chap-h2">{c.h2}</h2>
           <p class="t-d2 chap-out">{c.outcome}</p>
-          <div class="chap-body"><p>{c.body[0]}</p>{c.id === 'systems' && <p>Need one workflow, not a whole system? <a class="link" href={serviceHref('automations')}>See automations</a>.</p>}</div>
+          <div class="chap-body"><p>{c.body[0]}</p>{c.id === 'systems' && <p>Need one workflow, not a whole system? <a class="link" href={serviceHref('automations')}>See AI automation</a>.</p>}</div>
           <div class="chap-cols">
             <div><h3 class="mono">What you get</h3><ul class="ticks">{c.get.slice(0, 4).map((g) => <li>{g}</li>)}</ul></div>
             <div class="chap-proof"><h3 class="mono">Proof</h3><ul><li><p class="mono">{pr.tag}</p><p>{pr.text}</p><a class="link" href={pr.link.href}>{pr.link.label}</a></li></ul></div>
           </div>
-          {(c.id === 'automations' || c.id === 'social') && c.timeline && <p class="chap-time"><span class="mono">{c.id === 'social' ? 'Plans' : 'Price'}</span> {c.timeline}</p>}
+          {(c.id === 'automations' || c.id === 'ads' || c.id === 'social') && c.timeline && <p class="chap-time"><span class="mono">{c.id === 'social' ? 'Plans' : 'Price'}</span> {c.timeline}</p>}
           {nav.live && <a class="chap-hand" href={servicePath(nav)}><span class="mono">{nav.n.replace('04.', '0')} · Full page</span><span class="chap-hand-l">{handoff[c.id]}</span><span class="arrow" aria-hidden="true">→</span></a>}
           <a class="btn btn--lime chap-cta" href={c.cta.href}>{c.cta.label} <span class="arrow" aria-hidden="true">→</span></a>
         </div>
@@ -141,14 +143,15 @@ const schema = [
   @media (min-width: 1024px) {
     .s-jump li { position: absolute; left: calc(50% + var(--x) * var(--R)); top: calc(var(--cy) + var(--y) * var(--R)); translate: var(--tx) var(--ty); white-space: nowrap; }
     .s-jump a { padding: 0 6px; }
-    /* the H1 is sized off the heptagon: "Seven services." (≈6.9em, one character longer than the old "Five services.") ends
+    /* the H1 is sized off the polygon: "Eight services." (≈6.9em, as long as "Seven services.") ends
        inside the side vertex labels at every width/height (tuned from the pentagon's .297 by the line-length ratio) */
     .s-hero h1 { font-size: min(var(--fs-d1), calc(var(--R) * .276 - 10px)); }
-    /* the heptagon's side vertices sit at ±.975R, level with the deck: keep the deck (and its lines) inside them */
+    /* the side vertices sit at ±R (octagon; ±.975R on the heptagon), level with the deck: keep the deck (and its lines) inside them */
     .s-deck { max-width: min(56ch, calc(var(--R) * 1.95 - 72px)); }
     .s-jump li { --tx: 14px; --ty: -50%; }
     .s-jump li.is-l { --tx: calc(-100% - 14px); }
     .s-jump li.is-t { --tx: -50%; --ty: calc(-100% - 6px); }
+    .s-jump li.is-b { --tx: -50%; --ty: 6px; }
   }
   @media (max-width: 1023px) {
     .s-hero { --R: 27vw; }

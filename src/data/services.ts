@@ -1,12 +1,14 @@
 // copy/home.md HOME-03 (node blocks). Full chapters for /services live in copy/services.md.
 // Chapters 06 and 07 (automations, social media management) and the FAQ edits: copy/service-pages/hub.md (10 Nov 2026).
-import { prices, automationPrices, socialPrices } from './proof.ts';
+// 5 Dec 2026: Meta ads added and automations renamed AI automation, both moved up to 02/03 (reports/AI automation and Meta ads copy.md).
+import { prices, automationPrices, socialPrices, metaAdsPrice as MA } from './proof.ts';
 export const services = [
   { id: 'web', short: 'Websites', title: 'Web design & development', line: 'Fast, mobile-first sites you can update yourself, built to bring in enquiries.', scope: ['Custom design', 'WordPress / Astro', 'Core Web Vitals', 'CMS handover'], proof: { label: 'CASE 09 →', name: 'Dotted Studios', href: '/work/09' } },
+  { id: 'automations', short: 'AI automation', title: 'AI automation', line: 'AI that answers enquiries at 2 a.m., takes the details and hands the lead to you.', scope: ['AI replies + handoff', 'n8n · Zapier · Make', 'HubSpot', 'Custom code'], proof: { label: 'OUR OWN AI →', name: 'our own AI at work', href: '/services/automations#proof' } },
+  { id: 'ads', short: 'Meta ads', title: 'Meta ads management', line: 'Facebook and Instagram ads made from your photos, tracked and changed every week.', scope: ['Pixel + Conversions API', 'Ad creatives', 'Landing page', 'Weekly changes'], proof: { label: 'OUR OWN CAMPAIGN →', name: 'our own campaign', href: '/services/meta-ads#proof' } },
+  { id: 'social', short: 'Social', title: 'Social media management', line: 'Posts and short videos made for your feed, planned a month ahead and posted for you.', scope: ['Content plan', 'Reels + posts', 'Captions', 'Monthly report'], proof: { label: 'OUR CHANNELS →', name: 'our own channels', href: '/services/social-media-management' } },
   { id: 'brand', short: 'Brands', title: 'Brand identity', line: 'Logos, colour, type and guidelines that make a good business look as good as it is.', scope: ['Logo system', 'Colour + type', 'Guidelines', 'Templates'], proof: { label: 'CASE 02 →', name: 'Cleen & Green', href: '/work/02' } },
   { id: 'seo', short: 'SEO', title: 'SEO marketing', line: 'Get found by the people already searching for what you sell, locally or worldwide.', scope: ['Technical audit', 'Keywords', 'On-page', 'GA4 + Search Console'], proof: { label: 'CASE 01 →', name: 'A Framing Company', href: '/work/01' } },
-  { id: 'social', short: 'Social', title: 'Social media management', line: 'Posts and short videos made for your feed, planned a month ahead and posted for you.', scope: ['Content plan', 'Reels + posts', 'Captions', 'Monthly report'], proof: { label: 'OUR CHANNELS →', name: 'our own channels', href: '/services/social-media-management' } },
-  { id: 'automations', short: 'Automations', title: 'Business automations', line: 'The repeat work between your apps, handled: new leads, follow-ups, reports and handoffs.', scope: ['n8n', 'Zapier + Make', 'HubSpot', 'Custom code'], proof: { label: 'HOW IT WORKS →', name: 'how it works', href: '/services/automations' } },
   { id: 'product', short: 'Products', title: 'Product design', line: 'Research, flows and UI for apps and platforms people actually finish using.', scope: ['UX research', 'Wireframes', 'Figma UI', 'Design systems'], proof: { label: 'CASE 05 →', name: 'Canwell', href: '/work/05' } },
   { id: 'systems', short: 'Systems', title: 'Custom systems', line: 'Booking, membership and admin tools built around how your team really works.', scope: ['Web apps', 'Portals', 'APIs', 'Dashboards'], proof: { label: 'CASE 06 →', name: '8Drive', href: '/work/06' } },
 ] as const;
@@ -40,7 +42,37 @@ export const chapters: Chapter[] = [
     cta: { label: 'Start a website project', href: '/contact?service=web' },
   },
   {
-    id: 'brand', n: '02', h2: 'Brand identity', outcome: 'Look as good as you actually are.',
+    id: 'automations', n: '02', h2: 'AI automation', outcome: 'Every enquiry answered, every lead followed up.',
+    body: ['We set up AI and automation for the narrow jobs that cost small businesses leads: answering the first enquiry, taking the details, following up and moving data between apps. It runs on your own accounts with n8n, Zapier, Make, HubSpot or custom code, says it’s an AI, and hands over to a person when it should.'],
+    get: ['AI replies to enquiries, with a handoff to your team', 'One workflow, live in 5 business days', 'Up to 3 connected workflows in a pack', 'Custom code, AI assistants, and monitoring when a tool changes'],
+    fit: ['Enquiries wait overnight for a reply', 'Someone copies the same details between apps every week', 'Your tools don’t talk to each other'],
+    proof: [{ tag: 'Our own business', text: 'The AI chat on this site is ours: it says it’s an AI, answers from our own pages, and sends every lead to Gmail and HubSpot. We run on it every day.', link: { label: 'See how our own AI runs', href: '/services/automations#proof' } }],
+    timeline: `A single automation is ${AU('single').usd} (${AU('single').php}) and goes live in 5 business days. Start with a free 15-minute check.`,
+    reading: [],
+    cta: { label: 'Book a free automation check', href: '/contact?service=automations' },
+  },
+  {
+    id: 'ads', n: '03', h2: 'Meta ads', outcome: 'Ads built for enquiries, not likes.',
+    body: ['We run your Facebook and Instagram ads end to end: the Meta Pixel and Conversions API on your site, ads made from your own photos and footage, a landing page for the campaign, changes every week and a plain-English report every month. Your ad account stays yours, and you pay Meta directly.'],
+    get: ['Meta Pixel and Conversions API, set up and tested', 'Ad images and short videos from your own photos and footage', 'A landing page for the campaign', 'Changes every week, a report every month'],
+    fit: ['You’ve boosted posts and got likes, not enquiries', 'Your ads get clicks but no messages or sales', 'Nobody has looked at your ads in weeks'],
+    proof: [{ tag: 'Our own business', text: 'We ran Meta ads for our own website quiz in November 2026: two ad versions, a landing page we built, and an automatic result email for every lead. No results are claimed.', link: { label: 'See how we set it up', href: '/services/meta-ads#proof' } }],
+    timeline: `Meta ads management is ${MA.usd.replace('/month', '')} (${MA.php.replace('/month', '')}) a month, 3-month minimum. Ad spend is paid by you, straight to Meta.`,
+    reading: [],
+    cta: { label: 'Ask about Meta ads', href: '/contact?service=ads' },
+  },
+  {
+    id: 'social', n: '04', h2: 'Social media management', outcome: 'Your pages, handled every week.',
+    body: ['We design your posts, edit short videos from your own photos and footage, write the captions and schedule everything, on every platform you use.'],
+    get: ['12, 20 or 30 posts a month', 'Short videos on Growth and Pro', 'Replies to comments and DMs on business days (Growth)', 'A monthly report'],
+    fit: ['Your last post was weeks ago', 'Your pages look different every time someone new posts', 'Messages wait days for a reply'],
+    proof: [{ tag: 'New service', text: 'Founding rate: 20% off the first 3 months for our first 3 clients.', link: { label: 'Social media plans and what’s in them', href: '/services/social-media-management#price' } }],
+    timeline: `Plans from ${SO('starter').usd} (${SO('starter').php}), 3-month minimum, then month to month.`,
+    reading: [],
+    cta: { label: 'Ask about social media', href: '/contact?service=social' },
+  },
+  {
+    id: 'brand', n: '05', h2: 'Brand identity', outcome: 'Look as good as you actually are.',
     body: [
       'Plenty of businesses are better than they look. A brand closes that gap. We build a complete identity system (logo, colour, type, voice) so every touchpoint, from your van to your website, says the same thing in the same way.',
       'We start with positioning, not with the logo. Who are you for, and what should they feel? Then we design the system, write the rules down and hand you files your team can use for years.',
@@ -53,7 +85,7 @@ export const chapters: Chapter[] = [
     cta: { label: 'Start a brand project', href: '/contact?service=brand' },
   },
   {
-    id: 'seo', n: '03', h2: 'SEO marketing', outcome: 'Get found by people already looking for you.',
+    id: 'seo', n: '06', h2: 'SEO marketing', outcome: 'Get found by people already looking for you.',
     body: [
       'The customers who search are the ones most ready to buy. SEO puts you in front of them, whether that’s “framing contractor Utah” or “cleaning service near me” in Cagayan de Oro.',
       'We fix the technical foundation first, then build the keyword and content plan, optimise every page and earn links that count. Every month you get a plain-English report: what we did, what moved, and what’s next.',
@@ -69,7 +101,7 @@ export const chapters: Chapter[] = [
     cta: { label: 'Ask about SEO', href: '/contact?service=seo' },
   },
   {
-    id: 'product', n: '04', h2: 'Product design', outcome: 'Apps and platforms people finish using.',
+    id: 'product', n: '07', h2: 'Product design', outcome: 'Apps and platforms people finish using.',
     body: [
       'A feature nobody can find is a feature nobody uses. We design the flows, screens and system behind your app or platform: research and structure first, polished UI second.',
       'You get developer-ready files and a design system, whether we build it or your own team does.',
@@ -84,7 +116,7 @@ export const chapters: Chapter[] = [
     cta: { label: 'Start a product project', href: '/contact?service=product' },
   },
   {
-    id: 'systems', n: '05', h2: 'Custom system development', outcome: 'Software that fits how your team works.',
+    id: 'systems', n: '08', h2: 'Custom system development', outcome: 'Software that fits how your team works.',
     body: [
       'Off-the-shelf tools rarely fit. So your team ends up working around spreadsheets, inboxes and three apps that don’t talk to each other. We build the one system that replaces them: bookings, memberships, portals, dashboards and the automation in between.',
       'Access by role, secure by default, and built so it can grow with you.',
@@ -99,26 +131,6 @@ export const chapters: Chapter[] = [
     timeline: 'Our system builds have run 8–14 weeks (Canwell 8, 8Drive 10, UGLQ 12, QLD Law Group 14).',
     reading: [post('wordpress-vs-custom-build', 'WordPress vs custom build'), post('website-maintenance-guide', 'Website maintenance guide')],
     cta: { label: 'Scope a system', href: '/contact?service=systems' },
-  },
-  {
-    id: 'automations', n: '06', h2: 'Automations', outcome: 'Let your tools do the busywork.',
-    body: ['Most small teams lose hours copying details from one app to another. We connect the tools you already pay for, with n8n, Zapier, Make, HubSpot or custom code, so that work runs on its own.'],
-    get: ['One workflow, live in 5 business days', 'Up to 3 connected workflows in a pack', 'Custom code and AI agents', 'Monitoring and fixes when a tool changes'],
-    fit: ['Someone copies the same details between apps every week', 'New leads wait in an inbox', 'Your tools don’t talk to each other'],
-    proof: [{ tag: 'Our own business', text: 'Every contact form and site chat lead goes to Gmail and HubSpot automatically. We run on it every day.', link: { label: 'See how our lead flow runs', href: '/services/automations#proof' } }],
-    timeline: `A single automation is ${AU('single').usd} (${AU('single').php}) and goes live in 5 business days. Start with a free 15-minute check.`,
-    reading: [],
-    cta: { label: 'Book a free automation check', href: '/contact?service=automations' },
-  },
-  {
-    id: 'social', n: '07', h2: 'Social media management', outcome: 'Your pages, handled every week.',
-    body: ['We design your posts, edit short videos from your own photos and footage, write the captions and schedule everything, on every platform you use.'],
-    get: ['12, 20 or 30 posts a month', 'Short videos on Growth and Pro', 'Replies to comments and DMs on business days (Growth)', 'A monthly report'],
-    fit: ['Your last post was weeks ago', 'Your pages look different every time someone new posts', 'Messages wait days for a reply'],
-    proof: [{ tag: 'New service', text: 'Founding rate: 20% off the first 3 months for our first 3 clients.', link: { label: 'Social media plans and what’s in them', href: '/services/social-media-management#price' } }],
-    timeline: `Plans from ${SO('starter').usd} (${SO('starter').php}), 3-month minimum, then month to month.`,
-    reading: [],
-    cta: { label: 'Ask about social media', href: '/contact?service=social' },
   },
 ];
 

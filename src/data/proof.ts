@@ -79,6 +79,20 @@ export const socialTerms = {
   founding: { on: true, off: '20%', spots: 3, months: 3, line: '20% off the first 3 months of any plan for our first 3 clients. Nothing is asked in return.' },
 };
 
+// Meta ads management (owner, 5 Dec 2026, AskUserQuestion): its own page /services/meta-ads; $499 / ₱14,999 a month, a
+// 3-month minimum like social, ad spend paid by the client straight to Meta. Included (owner ticked all four): Pixel +
+// Conversions API, ad creatives, weekly optimising with a monthly report, and a campaign landing page (TBC owner: one page).
+// No ad clients yet, so nothing here is a result; our own Meta ads (the /quiz campaign, Nov 2026) are proof of doing, not of results.
+export const META_ADS_CLIENTS_REAL = false;
+export const metaAdsPrice = { id: 'manage', name: 'Meta ads management', usd: '$499/month', php: '₱14,999/month' } as const;
+export const metaAdsTerms = {
+  minimum: '3-month minimum, then month to month with 30 days’ notice.',
+  spend: 'Ad spend is paid by you, straight to Meta, on your own ad account.',
+  includes: ['Meta Pixel and Conversions API set up on your site', 'Ad creatives: designed images and short videos edited from your own photos and footage', 'A landing page for the campaign', 'Weekly optimising', 'A plain-English monthly report'],
+  // Our own campaign (memory: project_quiz_lp): Traffic, Philippines, ₱500/day, two ad variants, 20 Nov–4 Dec 2026. No results claimed.
+  own: { what: 'our own lead quiz', market: 'the Philippines', since: 'November 2026', daily: '₱500 a day', variants: 2 },
+};
+
 // Fazed's OWN Facebook channels (owner-confirmed 2026-12-02: "yes those are our own pages"). Proof for social media
 // content, never client results (SOCIAL_CLIENTS_REAL stays false). Plays = Facebook's rounded reel tile counts, read
 // 2026-12-02; re-read before changing a number. Say "plays", not views or reach.

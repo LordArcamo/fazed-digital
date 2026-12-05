@@ -163,7 +163,7 @@ const cluster = (out: Pt[], c: P2, r: number, count: number, tone: number, seed:
 export interface Glyphs { pts: { x: number; y: number; lit: number }[][] }
 export function parseGlyphs(buf: ArrayBuffer): Glyphs {
   const dv = new DataView(buf);
-  const N = dv.getUint16(0, true); // glyph count (7 since the heptagon)
+  const N = dv.getUint16(0, true); // glyph count (8 since the octagon, 2026-12-05)
   const counts = Array.from({ length: N }, (_, i) => dv.getUint16(2 + i * 2, true));
   let o = 2 + N * 2;
   const pts = counts.map((c) => {
@@ -173,9 +173,9 @@ export function parseGlyphs(buf: ArrayBuffer): Glyphs {
   });
   return { pts };
 }
-export const SERVICE_IDS = ['web', 'brand', 'seo', 'product', 'systems', 'automations', 'social'];
+export const SERVICE_IDS = ['web', 'automations', 'ads', 'social', 'brand', 'seo', 'product', 'systems'];
 
-/* ── pentagon (now any polygon: the /services hub is a heptagon, one node per service): nodes + edges + spokes;
+/* ── pentagon (now any polygon: the /services hub is an octagon, one node per service): nodes + edges + spokes;
       the active node becomes its glyph ── */
 export function pentagon(c: P2, r: number, n: number, v: View, active = -1, glyphs?: Glyphs, glyphSize = 220, dim = 1, sides = 5): Formation {
   // solid edges (2.5px pitch reads as a line), crisp 6px nodes; only the active node is lime with a halo

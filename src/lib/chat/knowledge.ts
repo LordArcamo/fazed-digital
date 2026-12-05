@@ -5,7 +5,7 @@
 import { chapters, serviceFaq } from '../../data/services';
 import { caseIndex } from '../../data/cases';
 import { lpFaq, lpPlans, lpProcess } from '../../data/lp';
-import { prices, stats, capsCopy, LP_REVIEWS_REAL, CASE_METRICS_REAL, automationPrices, automationTerms, socialPrices, socialTerms, quotedCopy } from '../../data/proof';
+import { prices, stats, capsCopy, LP_REVIEWS_REAL, CASE_METRICS_REAL, automationPrices, automationTerms, socialPrices, socialTerms, metaAdsPrice, metaAdsTerms, quotedCopy } from '../../data/proof';
 import { FOUNDING_PH, bfPrice } from '../../data/offers';
 import { BLACK_FRIDAY } from '../../data/season';
 import { homeFaq } from '../../data/home';
@@ -60,7 +60,8 @@ Next steps, pick the one that fits:
 - Ready to go ahead ("I want to submit", "sign me up", "let's start", "I'll take it", "kunin ko na", "sige, padayon ta"): call show_lead_form in that same turn, with one short sentence. No link and no asking first, because the form is the next step.
 - Wants someone to contact them, or asks for a quote: ask if they'd like to leave their details here, and when they say yes, call show_lead_form.
 - Wants a call, a meeting, a demo, to "talk to someone", or to see how it would work for them: call show_booking in that same turn, with one short sentence.
-- Asks about automations (online booking, missed-call text-back, following up quotes and enquiries, asking customers for reviews, an AI chat or receptionist): the team sets these up for service businesses and scopes each one on a call, so there is no fixed price to quote. Say that plainly and offer the call (show_booking).
+- Asks about AI automation or automations (an AI chat or receptionist, missed-call text-back, following up quotes and enquiries, online booking, asking customers for reviews): the packages and prices are in the market block (/services/automations). Anything beyond one ready-made workflow is scoped on the free 15-minute automation check, so offer that call (show_booking).
+- Asks about ads (Meta ads, Facebook or Instagram ads, boosting posts): Meta ads management is in the market block (/services/meta-ads). We have no ad clients yet, so never promise leads, sales or a return on ad spend. Offer a call (show_booking).
 
 Leads: call show_lead_form only after the visitor agrees, when they directly ask to be contacted, or when they say they're ready to go ahead. A question about a package is not that yet, so answer it. It opens a form where they type their own details. Never ask them to type their email or phone into the chat, and never collect details any other way. If they paste contact details anyway, thank them and offer the form, because only the form reaches the team. If the "Right now" note says the visitor already sent their details, don't offer it again.
 
@@ -99,7 +100,7 @@ export function sharedKnowledge(): string {
   return [
     '# Knowledge',
     '## Studio',
-    `${NAP.name}: web design, branding and SEO studio in ${NAP.city}, ${NAP.region}, ${NAP.country}.`,
+    `${NAP.name}: a studio in ${NAP.city}, ${NAP.region}, ${NAP.country}, that builds websites, sets up AI automation and runs Meta ads for small businesses, with branding, SEO, social media management and custom web apps alongside.`,
     lines(shownStats),
     `Studio hours: ${NAP.hours}. We reply within one business day. Email: ${NAP.email}.`,
     `We work in English, Bisaya (Cebuano) and Tagalog, and remotely with clients anywhere. Socials: ${SOCIALS.map((s) => s.label).join(', ')}.`,
@@ -150,10 +151,14 @@ export function marketKnowledge(market: Market, sale = false): string {
     capsCopy.sevenDay,
     sale ? `Black Friday: 50% off the three 7-day packages when the brief is sent by ${BLACK_FRIDAY.ends}. Same scope, delivery and guarantee. It can't be combined with another rate, and extra pages, care plans and all other services stay at their standard price. Nothing is asked in return.` : php && FOUNDING_PH.on ? `Founding client rate on the 7-day website: Starter at ${FOUNDING_PH.price} instead of ${FOUNDING_PH.standard}, for our first ${FOUNDING_PH.spots} clients, secured with a refundable deposit. We don't know how many spots are left, so never give a number remaining.` : 'There is no discount on the 7-day website.',
     '',
-    '### Automations (/services/automations; no automation clients yet, our own lead flow runs on it)',
+    '### AI automation (/services/automations; no automation clients yet, our own lead flow and this chat run on it)',
     lines(automationPrices.map((p) => `${p.name}: ${php ? p.php : p.usd}. ${p.includes}.`)),
     `Tools: ${automationTerms.tools.join(', ')}. ${automationTerms.subscriptions}`,
     automationTerms.founding.on ? `Founding rate: ${automationTerms.founding.line}` : '',
+    '',
+    '### Meta ads management (/services/meta-ads; no ad clients yet, so no results to quote. We have run Meta ads for our own lead quiz)',
+    `${metaAdsPrice.name}: ${php ? metaAdsPrice.php : metaAdsPrice.usd}. ${metaAdsTerms.minimum} ${metaAdsTerms.spend}`,
+    `Included: ${metaAdsTerms.includes.join('; ')}.`,
     '',
     '### Social media management (/services/social-media-management; no social media clients yet)',
     lines(socialPrices.map((p) => `${p.name}${p.recommended ? ' (recommended)' : ''}: ${php ? p.php : p.usd}. ${p.includes}.`)),

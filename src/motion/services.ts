@@ -22,7 +22,7 @@ export function initServices(svc: HTMLElement) {
   const stage = svc.querySelector<HTMLElement>('.stage')!;
   const scene = svc.querySelector<HTMLElement>('.scene')!;
   const planes = [...svc.querySelectorAll<HTMLElement>('.plane')];
-  const N = planes.length, MID = (N - 1) / 2; // seven services since 2026-12-02 (automations + social); any count works
+  const N = planes.length, MID = (N - 1) / 2; // eight services since 2026-12-05 (Meta ads); any count works
   const faces = planes.map((p) => p.querySelector<HTMLElement>('.pl-in')!);
   const shades = planes.map((p) => p.querySelector<HTMLElement>('.shade')!);
   const labels = [...svc.querySelectorAll<HTMLElement>('.layer')];

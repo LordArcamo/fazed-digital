@@ -50,12 +50,12 @@ const org = {
       telephone: NAP.tel,
       address: { '@type': 'PostalAddress', addressLocality: NAP.city, addressRegion: NAP.region, postalCode: NAP.postal, addressCountry: NAP.countryCode },
       geo: { '@type': 'GeoCoordinates', latitude: '8.2280', longitude: '124.2452' },
-      description: 'Fazed Digital is a web design, branding and SEO studio in Iligan City, Northern Mindanao, Philippines, building websites, brands and web apps for clients in the USA, Australia and the Philippines.',
+      description: 'Fazed Digital is a studio in Iligan City, Northern Mindanao, Philippines, that builds websites, sets up AI automation and runs Meta ads for small businesses in the USA, Australia and the Philippines, with branding, SEO, social media and custom web apps alongside.',
       openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '08:30', closes: '17:00' }],
       priceRange: '$499–$20,000',
       areaServed: [{ '@type': 'Country', name: 'Philippines' }, { '@type': 'Country', name: 'United States' }, { '@type': 'Country', name: 'Australia' }],
       contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: NAP.email, telephone: NAP.tel, availableLanguage: ['English', 'Cebuano', 'Tagalog'] },
-      knowsAbout: ['Web design', 'Brand identity', 'Search engine optimisation', 'Product design', 'Custom software development', 'WordPress', 'Astro', 'PrestaShop'],
+      knowsAbout: ['Web design', 'AI automation', 'Business process automation', 'Meta ads', 'Facebook advertising', 'Instagram advertising', 'Social media management', 'Brand identity', 'Search engine optimisation', 'Product design', 'Custom software development', 'n8n', 'Zapier', 'HubSpot', 'WordPress', 'Astro', 'PrestaShop'],
       founder: [
         { '@type': 'Person', '@id': `${SITE_URL}/about#lord`, name: 'Lord Arcamo', jobTitle: 'Founder' },
         { '@type': 'Person', '@id': `${SITE_URL}/about#reancirl`, name: 'Reancirl Balaba', jobTitle: 'Co-Founder' },
@@ -64,7 +64,7 @@ const org = {
       hasOfferCatalog: {
         '@type': 'OfferCatalog', name: 'Digital Agency Services',
         // a service with its own page points at that page's Service entity (`${url}#service`)
-        itemListElement: ([['web', 'Web Design & Development'], ['brand', 'Brand Identity'], ['seo', 'SEO Marketing'], ['product', 'Product Design'], ['systems', 'Custom Systems']] as const).map(([id, n]) => {
+        itemListElement: ([['web', 'Web Design & Development'], ['automations', 'AI Automation'], ['ads', 'Meta Ads Management'], ['social', 'Social Media Management'], ['brand', 'Brand Identity'], ['seo', 'SEO Marketing'], ['product', 'Product Design'], ['systems', 'Custom Systems']] as const).map(([id, n]) => {
           const live = SERVICE_NAV.find((x) => x.id === id)?.live, url = `${SITE_URL}${serviceHref(id)}`;
           return { '@type': 'Offer', itemOffered: { '@type': 'Service', name: n, ...(live ? { '@id': `${url}#service`, url } : {}) } };
         }),

@@ -15,19 +15,20 @@ import { homeFaq } from '../data/home';
 import Faq from '../components/Faq.astro';
 import { faqPage } from '../lib/schema';
 import { caseIndex, countries, FEATURED } from '../data/cases';
-import { stats, results, capsCopy, ownChannels } from '../data/proof';
+import { stats, results, capsCopy, ownChannels, prices } from '../data/proof';
 import { team } from '../data/team';
 import { NAP, SITE_URL } from '../data/site';
 import { MARK_PATHS, MARK_TRANSFORM, MARK_VIEWBOX } from '../../scripts/lib/mark.mjs';
 
 // The top sheets of the services deck are miniatures of this page, so the copy they repeat is written once, here.
-const pageTitle = 'Web Design & Branding Studio in the Philippines | Fazed';
-const pageDesc = 'Custom websites, brands, SEO and web apps from Iligan City, Philippines, for businesses in the USA, Australia and the Philippines. 7-day sites from $499.';
-const heroLines = ['Built in Iligan.', 'Live worldwide.'];
-// the hub's count ("Seven services. One connected brand.", approved 2026-11-10), from service-nav.ts so it can't drift
+const pageTitle = 'Web Design, Meta Ads & AI Automation | Fazed Digital';
+const pageDesc = `Websites, Meta (Facebook + Instagram) ads and AI automation for small businesses, from a studio in the Philippines. 7-day sites from ${prices.usd.starter}.`;
+// 5 Dec 2026: the hero leads with the three services as one chain (reports/AI automation and Meta ads copy.md); Iligan moved to the strip
+const heroLines = ['From first ad', 'to new customer.'];
+// the hub's count ("Eight services. One connected brand."; pattern approved 2026-11-10), from service-nav.ts so it can't drift
 const SERVICE_WORD = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'][SERVICE_TOTAL] ?? String(SERVICE_TOTAL);
-const heroDeck = 'Websites, brands and web apps for owners who want to be found, trusted and chosen. Made in the Philippines, shipped to the USA, Australia and home.';
-const unfoldLines = ['Web design, branding', 'and SEO from the Philippines.'];
+const heroDeck = 'Websites, Meta ads and AI automation for small businesses. The ads bring people in, your website turns them into enquiries, and AI answers and follows up so no one sits waiting.';
+const unfoldLines = ['Websites, Meta ads', 'and AI automation from the Philippines.'];
 const searchLine = unfoldLines.join(' ').replace(/\.$/, '');
 const navLabels = ['Work', 'Lab', 'Services', 'About', 'Blog', 'Contact'];
 const caseListName = 'Fazed Digital case studies';
@@ -87,7 +88,7 @@ const schema = [
       <div class="container unfold-in">
         <h2 id="unfold-h" class="t-d1 rv">{unfoldLines[0]} <span class="dim">{unfoldLines[1]}</span></h2>
         <div class="unfold-body">
-          <p class="t-body-l rv">Fazed Digital is a small studio in <a class="link" href="/web-design-iligan-city">Iligan City</a>, Mindanao. We design and build the websites, brand systems and custom tools that small and mid-sized businesses run on, from a framing contractor in Utah to a law firm in Queensland.</p>
+          <p class="t-body-l rv">Fazed Digital is a small studio in <a class="link" href="/web-design-iligan-city">Iligan City</a>, Mindanao. We build websites for small and mid-sized businesses, from a framing contractor in Utah to a law firm in Queensland. Now we also run Meta ads and set up AI automation, so the ads, the site and the follow-up work as one.</p>
           <p class="rv">Every project starts with the same three questions: who are you, who are you talking to, and what do you want them to feel? The answers shape everything that follows.</p>
         </div>
         <dl class="unfold-facts rv">
@@ -99,11 +100,11 @@ const schema = [
       </div>
     </section>
 
-    <!-- [HOME-03] SERVICES: a flat miniature of this page tips back into one sheet per service (motion/services.ts). Seven since 2026-12-02. -->
+    <!-- [HOME-03] SERVICES: a flat miniature of this page tips back into one sheet per service (motion/services.ts). Eight since 2026-12-05 (Meta ads). -->
     <section class="services" id="services" data-f="lattice" data-fquiet="0.35" aria-labelledby="svc-h">
       <div class="container svc-head">
         <h2 id="svc-h" class="svc-h rv">This page is {SERVICE_WORD.toLowerCase()} layers deep.</h2>
-        <p class="svc-intro rv">Web design on top. Branding, SEO, social media, automations, product design and custom systems underneath. {SERVICE_WORD} services, one connected system. <a class="link" href="/services">See all {SERVICE_WORD.toLowerCase()}</a></p>
+        <p class="svc-intro rv">Websites on top, with AI automation and Meta ads right behind them. Social media, branding, SEO, product design and custom systems underneath. {SERVICE_WORD} services, one connected system. <a class="link" href="/services">See all {SERVICE_WORD.toLowerCase()}</a></p>
       </div>
       <div class="rig">
         <div class="stage">
@@ -115,22 +116,7 @@ const schema = [
               <p>{heroDeck}</p>
               <span class="go">Start a project →</span>
             </div><i class="shade"></i></a>
-            <a class="plane p-brand" style="--i:1" href={serviceHref(services[1].id)} tabindex="-1" data-i="1"><div class="pl-in">
-              <svg class="p-mark" viewBox={MARK_VIEWBOX.join(' ')}><use class="t-solid" href="#sv-mark" /></svg>
-              <div class="aa">Aa</div>
-              <div class="sw"><i></i><i></i><i></i></div>
-              <div class="fonts">#090909 #F5F4F0 #C9FF57<br />Clash Display / Plus Jakarta Sans / Space Mono</div>
-            </div><i class="shade"></i></a>
-            <a class="plane p-seo" style="--i:2" href={serviceHref(services[2].id)} tabindex="-1" data-i="2"><div class="pl-in">
-              <div class="q"><i></i>{searchLine}</div>
-              <div><div class="url">www.fazeddigital.com</div><div class="ttl">{pageTitle}</div><div class="dsc">{pageDesc}</div></div>
-              <pre>{schemaLine}</pre>
-            </div><i class="shade"></i></a>
-            <a class="plane p-social" style="--i:3" href={serviceHref(services[3].id)} tabindex="-1" data-i="3"><div class="pl-in">
-              <p class="so-k">Our own channels · {ownChannels.totalPlays} reel plays</p>
-              <div class="so-reels">{[[0, 0], [1, 0], [0, 1], [1, 1], [0, 2]].map(([c, k]) => { const ch = ownChannels.channels[c]; return <div class:list={['so-reel', { 'so-top': k === 0 }]}><i class="so-play"></i><b>{ch.plays[k]}</b><span>{ch.name}</span></div>; })}</div>
-            </div><i class="shade"></i></a>
-            <a class="plane p-auto" style="--i:4" href={serviceHref(services[4].id)} tabindex="-1" data-i="4"><div class="pl-in">
+            <a class="plane p-auto" style="--i:1" href={serviceHref(services[1].id)} tabindex="-1" data-i="1"><div class="pl-in">
               <svg class="trip" viewBox="0 0 1000 625"><g transform="translate(-6.5 24)">
                 <g class="t-link"><path d="M240 250h44" /><path d="M481 250h44" /><path d="M722 250h44" /></g>
                 <g class="t-tip"><path d="m276 238 14 12-14 12" /><path d="m517 238 14 12-14 12" /><path d="m758 238 14 12-14 12" /></g>
@@ -147,7 +133,39 @@ const schema = [
                 <text class="t-word" x="50" y="456">Form</text><text class="t-word" x="291" y="456">Inbox</text><text class="t-word" x="532" y="456">Gmail alert</text><text class="t-word t-word--hot" x="773" y="456">Follow-up</text>
               </g></svg>
             </div><i class="shade"></i></a>
-            <a class="plane p-prod" style="--i:5" href={serviceHref(services[5].id)} tabindex="-1" data-i="5"><div class="pl-in">
+            <a class="plane p-ads" style="--i:2" href={serviceHref(services[2].id)} tabindex="-1" data-i="2"><div class="pl-in">
+              <svg class="ad" viewBox="0 0 1000 625">
+                <rect class="ad-card" x="50" y="50" width="400" height="525" rx="14" />
+                <circle class="t-lime" cx="92" cy="94" r="20" /><text class="ad-n" x="126" y="91">Your business</text><text class="ad-m" x="126" y="114">Sponsored</text>
+                <rect class="ad-pic" x="50" y="140" width="400" height="250" />
+                <g class="ad-photo"><circle cx="330" cy="212" r="30" /><path d="M50 390 170 262l86 82 60-52 134 98z" /></g>
+                <text class="ad-h" x="74" y="432">Your offer, in one line.</text><text class="ad-s" x="74" y="462">Made from your own photos.</text>
+                <rect class="t-lime" x="74" y="500" width="160" height="50" rx="25" /><text class="ad-b" x="154" y="532" text-anchor="middle">Book now</text>
+                <g class="t-link"><path d="M450 345h56" /></g>
+                <text class="ad-k" x="530" y="82">Pixel + Conversions API</text>
+                <g class="ad-rows">{[['PageView', 128], ['ViewContent', 196], ['Lead', 264], ['Schedule', 332]].map(([e, y]) => <><rect class="ad-row" x="530" y={y} width="420" height="52" /><text class="ad-e" x="552" y={(y as number) + 33}>{e}</text><text class="ad-t" x="820" y={(y as number) + 33} text-anchor="end">browser</text><text class="ad-t ad-hi" x="928" y={(y as number) + 33} text-anchor="end">server</text></>)}</g>
+                <text class="ad-k" x="530" y="440">Every week</text>
+                <g class="ad-wk">{[0, 1, 2, 3].map((n) => <rect class:list={[{ 'is-on': n < 3 }]} x={530 + n * 108} y="462" width="96" height="44" />)}</g>
+                {['Wk 1', 'Wk 2', 'Wk 3', 'Wk 4'].map((w, n) => <text class:list={['ad-w', { 'ad-wk-on': n < 3 }]} x={578 + n * 108} y="491" text-anchor="middle">{w}</text>)}
+                <text class="ad-m" x="530" y="556">Monthly report, in plain English</text>
+              </svg>
+            </div><i class="shade"></i></a>
+            <a class="plane p-social" style="--i:3" href={serviceHref(services[3].id)} tabindex="-1" data-i="3"><div class="pl-in">
+              <p class="so-k">Our own channels · {ownChannels.totalPlays} reel plays</p>
+              <div class="so-reels">{[[0, 0], [1, 0], [0, 1], [1, 1], [0, 2]].map(([c, k]) => { const ch = ownChannels.channels[c]; return <div class:list={['so-reel', { 'so-top': k === 0 }]}><i class="so-play"></i><b>{ch.plays[k]}</b><span>{ch.name}</span></div>; })}</div>
+            </div><i class="shade"></i></a>
+            <a class="plane p-brand" style="--i:4" href={serviceHref(services[4].id)} tabindex="-1" data-i="4"><div class="pl-in">
+              <svg class="p-mark" viewBox={MARK_VIEWBOX.join(' ')}><use class="t-solid" href="#sv-mark" /></svg>
+              <div class="aa">Aa</div>
+              <div class="sw"><i></i><i></i><i></i></div>
+              <div class="fonts">#090909 #F5F4F0 #C9FF57<br />Clash Display / Plus Jakarta Sans / Space Mono</div>
+            </div><i class="shade"></i></a>
+            <a class="plane p-seo" style="--i:5" href={serviceHref(services[5].id)} tabindex="-1" data-i="5"><div class="pl-in">
+              <div class="q"><i></i>{searchLine}</div>
+              <div><div class="url">www.fazeddigital.com</div><div class="ttl">{pageTitle}</div><div class="dsc">{pageDesc}</div></div>
+              <pre>{schemaLine}</pre>
+            </div><i class="shade"></i></a>
+            <a class="plane p-prod" style="--i:6" href={serviceHref(services[6].id)} tabindex="-1" data-i="6"><div class="pl-in">
               <svg class="ux" viewBox="0 0 1000 625">
                 <rect class="ux-bar" width="1000" height="46" />
                 <text class="ux-m ux-hi" x="36" y="29">7-Day Brief</text><text class="ux-m" x="176" y="29">/ Phone flow</text>
@@ -188,7 +206,7 @@ const schema = [
                 <g class="ux-steps">{[0, 1, 2, 3, 4, 5, 6].map((n) => <circle class:list={[{ 'is-on': n < 3 }]} cx={826 + n * 24.6} cy="450" r="6" />)}</g>
               </svg>
             </div><i class="shade"></i></a>
-            <a class="plane p-sys" style="--i:6" href={serviceHref(services[6].id)} tabindex="-1" data-i="6"><div class="pl-in">
+            <a class="plane p-sys" style="--i:7" href={serviceHref(services[7].id)} tabindex="-1" data-i="7"><div class="pl-in">
               <svg class="board" viewBox="0 0 1000 625">
                 <text class="b-k" x="50" y="70">Bookings · Thursday</text><text class="b-k b-hi" x="950" y="70" text-anchor="end">Admin</text>
                 <g class="b-grid">{[0, 1, 2, 3, 4, 5, 6].map((n) => <path d={`M${250 + n * 110} 100v460`} />)}</g>
@@ -380,7 +398,7 @@ const schema = [
     .hero { flex-direction: column; align-items: stretch; justify-content: flex-end; min-height: var(--screen-h, 100svh); }
     /* SIGNAL DOCK: CTAs clear the 64px mobile dock (+12px inset) with air to spare */
     .hero-in { padding-top: 20px; padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
-    .hero-h { font-size: clamp(2.4rem, 11.6vw, 4.6rem); max-width: none; }
+    .hero-h { font-size: clamp(2.1rem, 10.6vw, 4.6rem); max-width: none; } /* "to new customer." ≈ 8.1em: fits the 16px gutters down to 320 */
     .hero-strip { margin-bottom: .75rem; font-size: .7rem; letter-spacing: .1em; }
     .hs-d { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .hs-m { display: inline; }
     .hero-deck { margin-top: 1rem; font-size: 1.0625rem; }
@@ -423,7 +441,7 @@ const schema = [
   .stage { max-width: var(--container); margin-inline: auto; padding: 0 var(--side) var(--section); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2.5rem, 6vw, 4.5rem) clamp(2rem, 4vw, 4rem); align-items: center; }
   .scene, .layers { display: contents; }
   .layer { grid-column: 1; }
-  .layer:nth-child(1), .plane:nth-child(1) { grid-row: 1; } .layer:nth-child(2), .plane:nth-child(2) { grid-row: 2; } .layer:nth-child(3), .plane:nth-child(3) { grid-row: 3; } .layer:nth-child(4), .plane:nth-child(4) { grid-row: 4; } .layer:nth-child(5), .plane:nth-child(5) { grid-row: 5; } .layer:nth-child(6), .plane:nth-child(6) { grid-row: 6; } .layer:nth-child(7), .plane:nth-child(7) { grid-row: 7; }
+  .layer:nth-child(1), .plane:nth-child(1) { grid-row: 1; } .layer:nth-child(2), .plane:nth-child(2) { grid-row: 2; } .layer:nth-child(3), .plane:nth-child(3) { grid-row: 3; } .layer:nth-child(4), .plane:nth-child(4) { grid-row: 4; } .layer:nth-child(5), .plane:nth-child(5) { grid-row: 5; } .layer:nth-child(6), .plane:nth-child(6) { grid-row: 6; } .layer:nth-child(7), .plane:nth-child(7) { grid-row: 7; } .layer:nth-child(8), .plane:nth-child(8) { grid-row: 8; }
   .layer h3 { font-size: clamp(3rem, 5.4vw, 5.25rem); line-height: 1; letter-spacing: -.02em; }
   .layer h3 a { display: inline-block; color: var(--white); transition: color .25s, transform .45s var(--ease-out); }
   .layer h3 a:hover { color: var(--lime); }
@@ -506,8 +524,29 @@ const schema = [
   .t-check { fill: none; stroke: var(--lime); stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; }
   .t-word { font: 600 30px var(--font-display); letter-spacing: -.01em; fill: var(--white); }
   .t-word--hot { fill: var(--lime); }
-  /* automations: the lead flow (form → inbox → Gmail alert → follow-up) we run on our own site */
+  /* AI automation: the lead flow (form → inbox → Gmail alert → follow-up) we run on our own site */
   .p-auto .pl-in { background: var(--gray-900); box-shadow: inset 0 0 0 1px var(--gray-700); }
+  /* Meta ads: an ad card, the Pixel + Conversions API events behind it, and the weekly rhythm. No results shown: we have none to show yet */
+  .p-ads .pl-in { background: var(--gray-900); box-shadow: inset 0 0 0 1px var(--gray-700); }
+  .ad { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .ad-card { fill: var(--black); stroke: var(--gray-700); stroke-width: 2; }
+  .ad-pic { fill: var(--gray-800); }
+  .ad-photo circle { fill: var(--gray-500); }
+  .ad-photo path { fill: var(--gray-700); }
+  .ad-n { font: 600 19px var(--font-display); fill: var(--white); }
+  .ad-m { font: 400 14px var(--font-mono); letter-spacing: .08em; fill: var(--gray-300); }
+  .ad-h { font: 600 26px var(--font-display); letter-spacing: -.01em; fill: var(--white); }
+  .ad-s { font: 400 17px var(--font-body); fill: var(--gray-300); }
+  .ad-b { font: 600 18px var(--font-body); fill: var(--black); }
+  .ad-k { font: 400 16px var(--font-mono); letter-spacing: .1em; text-transform: uppercase; fill: var(--lime); }
+  .ad-row { fill: var(--gray-800); stroke: var(--gray-700); stroke-width: 1.5; }
+  .ad-e { font: 600 21px var(--font-display); fill: var(--white); }
+  .ad-t { font: 400 14px var(--font-mono); fill: var(--gray-300); }
+  text.ad-hi { fill: var(--lime); }
+  .ad-wk rect { fill: none; stroke: var(--gray-500); stroke-width: 2; }
+  .ad-wk rect.is-on { fill: var(--lime); stroke: none; }
+  .ad-w { font: 400 15px var(--font-mono); fill: var(--gray-300); }
+  text.ad-wk-on { fill: var(--black); }
   /* social: our own channels' top reels, real Facebook play counts (proof.ts ownChannels) */
   .p-social .pl-in { background: var(--black); box-shadow: inset 0 0 0 1px var(--gray-700); padding: 4.4cqw 5cqw; display: flex; flex-direction: column; gap: 3cqw; }
   .so-k { font: 400 1.7cqw/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--lime); }
@@ -535,7 +574,7 @@ const schema = [
   @media (max-width: 767px) {
     .stage { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
     .plane, .layer { grid-column: 1; }
-    .plane:nth-child(1) { grid-row: 1; } .layer:nth-child(1) { grid-row: 2; } .plane:nth-child(2) { grid-row: 3; } .layer:nth-child(2) { grid-row: 4; } .plane:nth-child(3) { grid-row: 5; } .layer:nth-child(3) { grid-row: 6; } .plane:nth-child(4) { grid-row: 7; } .layer:nth-child(4) { grid-row: 8; } .plane:nth-child(5) { grid-row: 9; } .layer:nth-child(5) { grid-row: 10; } .plane:nth-child(6) { grid-row: 11; } .layer:nth-child(6) { grid-row: 12; } .plane:nth-child(7) { grid-row: 13; } .layer:nth-child(7) { grid-row: 14; }
+    .plane:nth-child(1) { grid-row: 1; } .layer:nth-child(1) { grid-row: 2; } .plane:nth-child(2) { grid-row: 3; } .layer:nth-child(2) { grid-row: 4; } .plane:nth-child(3) { grid-row: 5; } .layer:nth-child(3) { grid-row: 6; } .plane:nth-child(4) { grid-row: 7; } .layer:nth-child(4) { grid-row: 8; } .plane:nth-child(5) { grid-row: 9; } .layer:nth-child(5) { grid-row: 10; } .plane:nth-child(6) { grid-row: 11; } .layer:nth-child(6) { grid-row: 12; } .plane:nth-child(7) { grid-row: 13; } .layer:nth-child(7) { grid-row: 14; } .plane:nth-child(8) { grid-row: 15; } .layer:nth-child(8) { grid-row: 16; }
     .layer:not(:last-child) { padding-bottom: 1.75rem; }
   }
 
@@ -545,22 +584,22 @@ const schema = [
     .scene { display: block; position: relative; perspective: calc(var(--W) * 2.95); perspective-origin: 50% 24%; }
     /* a sheet is laid out at the largest size it ever reaches and only ever scales down from there: Chrome holds a
        will-change layer at its layout resolution, so scaling up from a smaller box is what would soften the text */
-    .plane { position: absolute; left: 50%; top: 50%; width: var(--PW); height: var(--PH); aspect-ratio: auto; margin: calc(var(--PH) / -2) 0 0 calc(var(--PW) / -2); backface-visibility: hidden; transform-origin: 50% 50%; will-change: transform; pointer-events: none; z-index: calc(10 - var(--i)); transform: translate3d(0, calc((var(--i) - 3) * var(--fan)), 0) rotateX(68deg) scale(calc(1 / var(--S))); }
+    .plane { position: absolute; left: 50%; top: 50%; width: var(--PW); height: var(--PH); aspect-ratio: auto; margin: calc(var(--PH) / -2) 0 0 calc(var(--PW) / -2); backface-visibility: hidden; transform-origin: 50% 50%; will-change: transform; pointer-events: none; z-index: calc(10 - var(--i)); transform: translate3d(0, calc((var(--i) - 3.5) * var(--fan)), 0) rotateX(68deg) scale(calc(1 / var(--S))); }
     .pl-in { pointer-events: auto; }
     .shade { will-change: opacity; }
     .layer.is-on h3 a { color: var(--lime); }
     .layer.is-on .line { color: var(--white); }
   }
   @media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 560px) and (min-width: 1024px) {
-    .rig { --W: min(40vw, 66svh); --S: 1.34; --fan: calc((100svh - 180px - var(--W) * .25) / 6 * .92); height: 460svh; }
-    .stage { position: sticky; top: 0; height: 100svh; max-width: 1640px; padding: 88px var(--side) 92px; grid-template-columns: minmax(0, 1fr) var(--W) minmax(0, 1fr); grid-template-rows: repeat(7, minmax(0, 1fr)); gap: 0 clamp(36px, 4vw, 72px); align-items: stretch; }
+    .rig { --W: min(40vw, 66svh); --S: 1.34; --fan: calc((100svh - 180px - var(--W) * .25) / 7 * .92); height: 520svh; }
+    .stage { position: sticky; top: 0; height: 100svh; max-width: 1640px; padding: 88px var(--side) 92px; grid-template-columns: minmax(0, 1fr) var(--W) minmax(0, 1fr); grid-template-rows: repeat(8, minmax(0, 1fr)); gap: 0 clamp(36px, 4vw, 72px); align-items: stretch; }
     .scene { grid-column: 2; grid-row: 1 / -1; z-index: 10; }
     .layer { align-self: center; }
-    .layer:nth-child(1) { grid-area: 1 / 1; } .layer:nth-child(2) { grid-area: 2 / 3; } .layer:nth-child(3) { grid-area: 3 / 1; } .layer:nth-child(4) { grid-area: 4 / 3; } .layer:nth-child(5) { grid-area: 5 / 1; } .layer:nth-child(6) { grid-area: 6 / 3; } .layer:nth-child(7) { grid-area: 7 / 1; }
+    .layer:nth-child(1) { grid-area: 1 / 1; } .layer:nth-child(2) { grid-area: 2 / 3; } .layer:nth-child(3) { grid-area: 3 / 1; } .layer:nth-child(4) { grid-area: 4 / 3; } .layer:nth-child(5) { grid-area: 5 / 1; } .layer:nth-child(6) { grid-area: 6 / 3; } .layer:nth-child(7) { grid-area: 7 / 1; } .layer:nth-child(8) { grid-area: 8 / 3; }
     .layer:nth-child(odd) { text-align: right; }
     .layer:nth-child(odd) .line { margin-left: auto; }
-    .layer h3 { font-size: min(3.6vw, 7svh, 4.5rem); } /* seven rows share the screen height */
-    /* seven rows: only the standing service shows its line, so every title keeps its row */
+    .layer h3 { font-size: min(3.15vw, 6.4svh, 4rem); white-space: nowrap; } /* eight rows share the screen height; "AI automation" is the longest title and fits its column at 3.15vw */
+    /* eight rows: only the standing service shows its line, so every title keeps its row */
     .layer .line { display: none; }
     .layer.is-on .line { display: block; }
     :global(html:not(.js-motion)) .layer:is(:hover, :focus-within) .line { display: block; }
@@ -575,7 +614,7 @@ const schema = [
   }
   /* phones and tablets: the deck holds at the top of the screen while the services scroll under it */
   @media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 560px) and (max-width: 1023px) {
-    .rig { --W: min(80vw, 58svh, 560px); --S: 1.12; --sh: max(calc(var(--screen-h, 100svh) * .47), 300px); --fan: calc((var(--sh) - var(--W) * .25) / 6 * .92); }
+    .rig { --W: min(80vw, 58svh, 560px); --S: 1.12; --sh: max(calc(var(--screen-h, 100svh) * .47), 300px); --fan: calc((var(--sh) - var(--W) * .25) / 7 * .92); }
     .stage { display: block; max-width: none; padding: 0 var(--side) 24px; }
     .scene { position: sticky; top: 0; height: var(--sh); margin-inline: calc(var(--side) * -1); background: var(--black); z-index: 20; overflow: clip; }
     .layers { display: block; }
