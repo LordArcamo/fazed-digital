@@ -11,7 +11,7 @@ const errors = [];
 const NEVER_SCHEMA = [/AggregateRating/i, /"@type":"Review"/];
 // wording checks skip blog posts: their editorial content may discuss reviews or ratings generally
 // 5 Dec 2026 (reports/AI automation and Meta ads copy.md): no partner badge we don't hold, no promised results, no agentic hype
-const NEVER_COPY = [/award-winning/i, /Google Partner/i, /Meta (Business )?Partner/i, /★★★/, /\b5-star\b/i, /\bagentic\b/i, /guaranteed (leads|sales|ROAS|results)/i];
+const NEVER_COPY = [/award-winning/i, /Google Partner/i, /Meta (Business )?Partner/i, /★★★/, /\b5-star\b/i, /\bagentic\b/i, /guaranteed (leads|sales|ROAS|results)/i, /\b(04|four|4) people\b/i];
 for (const f of files) {
   const s = readFileSync(f, 'utf8');
   const apex = s.match(/https?:\/\/fazeddigital\.com[^"'\s<)]*/g);

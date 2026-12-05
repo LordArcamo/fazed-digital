@@ -11,7 +11,6 @@ import BlackFridayPill from '../components/BlackFridayPill.astro';
 import { HALLOWEEN_LIVE, BLACK_FRIDAY } from '../data/season';
 import LpFooter from '../components/LpFooter.astro';
 import { SITE_URL, NAP, SOCIALS, FOUNDED } from '../data/site';
-import { team } from '../data/team';
 import { SERVICE_NAV, serviceHref } from '../data/service-nav';
 import '../styles/base.css';
 
@@ -60,7 +59,6 @@ const org = {
         { '@type': 'Person', '@id': `${SITE_URL}/about#lord`, name: 'Lord Arcamo', jobTitle: 'Founder' },
         { '@type': 'Person', '@id': `${SITE_URL}/about#reancirl`, name: 'Reancirl Balaba', jobTitle: 'Co-Founder' },
       ],
-      numberOfEmployees: { '@type': 'QuantitativeValue', value: team.length },
       hasOfferCatalog: {
         '@type': 'OfferCatalog', name: 'Digital Agency Services',
         // a service with its own page points at that page's Service entity (`${url}#service`)

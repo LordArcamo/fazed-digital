@@ -11,7 +11,7 @@ import { BLACK_FRIDAY } from '../../data/season';
 import { homeFaq } from '../../data/home';
 import { NAP, SOCIALS } from '../../data/site';
 import { labShipped, LABEL } from '../../data/lab';
-import { team } from '../../data/team';
+import { team, teamBehind } from '../../data/team';
 import { BOT } from '../../chat/links';
 import { serviceHref, liveServices, servicePath, SERVICE_NAV } from '../../data/service-nav';
 
@@ -104,7 +104,7 @@ export function sharedKnowledge(): string {
     lines(shownStats),
     `Studio hours: ${NAP.hours}. We reply within one business day. Email: ${NAP.email}.`,
     `We work in English, Bisaya (Cebuano) and Tagalog, and remotely with clients anywhere. Socials: ${SOCIALS.map((s) => s.label).join(', ')}.`,
-    `Team: ${team.map((p) => `${p.name} (${p.role})`).join(', ')}.`,
+    `Team: led by ${team.map((p) => `${p.name} (${p.role})`).join(', ')}, with a team of ${teamBehind} behind them. Never give a headcount.`,
     '',
     '## Pages',
     pages(),

@@ -5,3 +5,7 @@ export const team = [
   { id: 'russel', name: 'Russel Heyrana', role: 'Marketing Director', line: 'Positioning, campaigns and the data that tells us what’s working.', bio: 'Drives growth through data-informed strategy, brand positioning and campaigns. Writes the SEO and marketing side of the blog.', photo: '/images/team/russel.jpeg', initials: 'RH' },
   { id: 'justin', name: 'Justin Sumaya', role: 'Head of Development', line: 'Fast, accessible builds. Clean code, Core Web Vitals and no shortcuts.', bio: 'Builds fast, accessible websites. Cares about performance, clean code and Core Web Vitals. Writes about development and hosting.', photo: null, initials: 'JS' },
 ] as const;
+
+// Owner, 5 Dec 2026: "change the tonality to having a team behind, not just four people". The four above are the
+// leads; the wider team is described, never counted (no headcount is confirmed). Wording from the About story.
+export const teamBehind = 'designers, strategists and developers';

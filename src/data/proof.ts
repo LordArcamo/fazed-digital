@@ -9,7 +9,7 @@ export const stats = [
   { value: '120', suffix: '+', label: 'Projects by our founder', sub: 'Websites, brands and systems delivered since 2022', show: true }, // owner-confirmed; founder's track record (user, 2026-11-01)
   { value: String(countries.length), suffix: '', label: 'Countries', sub: 'USA, Australia and the Philippines', show: true }, // from cases.ts
   { value: String(YEARS), suffix: ' yrs', label: 'In business', sub: 'Iligan City-based since 2022', show: true }, // computed
-  { value: String(team.length), suffix: '', label: 'People', sub: 'One small team, a direct line', show: true }, // from team.ts
+  { value: String(team.length), suffix: '', label: 'People', sub: 'One small team, a direct line', show: false }, // hidden 2026-12-05 (owner): the site no longer counts the team; team.ts lists the leads only
 ];
 
 // Home "Connections" results (copy/home.md HOME-07, from the old TestimonialsSection)

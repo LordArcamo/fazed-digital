@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { team } from '../data/team';
+import { team, teamBehind } from '../data/team';
 import { stats } from '../data/proof';
 import { NAP, SITE_URL, YEARS } from '../data/site';
 import { crumbs, ORG_REF } from '../lib/schema';
@@ -34,7 +34,7 @@ const schema = [
     <svg class="poster-art a-poster" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#F5F4F0" stroke-opacity=".35" stroke-dasharray="1 3"><ellipse cx="100" cy="100" rx="36" ry="17" /><ellipse cx="100" cy="100" rx="56" ry="26" /><ellipse cx="100" cy="100" rx="80" ry="38" /></g><circle cx="100" cy="100" r="3" fill="#C9FF57" /><circle cx="160" cy="125" r="3" fill="#F5F4F0" /><circle cx="60" cy="80" r="3" fill="#F5F4F0" /><circle cx="130" cy="78" r="3" fill="#F5F4F0" /><circle cx="44" cy="118" r="3" fill="#F5F4F0" /></svg>
     <div class="container a-hero-in">
       <p class="mono">About · Iligan City, Lanao del Norte · Est. 2022</p>
-      <h1 id="a-h" class="t-d1"><span class="h-l1">Small studio.</span> <span class="h-l2">Serious reach.</span></h1>
+      <h1 id="a-h" class="t-d1"><span class="h-l1">Real team.</span> <span class="h-l2">Serious reach.</span></h1>
       <p class="t-body-l a-deck">Fazed Digital started in Iligan City in 2022 with one belief: small and mid-sized businesses deserve agency-level design and strategy, without the agency-sized price tag or attitude.</p>
       <a class="btn btn--ghost" href="/work">See the work</a>
     </div>
@@ -61,9 +61,9 @@ const schema = [
 
   <section class="section a-team" id="team" data-f="rings" aria-labelledby="tm-h">
     <div class="container">
-      <p class="mono">The team · 04</p>
+      <p class="mono">The team · Our leads</p>
       <h2 id="tm-h" class="t-d2">The people behind the work.</h2>
-      <p class="a-team-intro">The people you meet on the first call are the people who do the work.</p>
+      <p class="a-team-intro">The people you meet on the first call lead your project, with our {teamBehind} behind them.</p>
       <ul class="a-ppl" data-rings-anchor>
         {team.map((p, i) => (
           <li class="person rv" id={p.id} tabindex="0" data-person={i}>
@@ -77,7 +77,7 @@ const schema = [
 
   <!-- lab-spec §8: "The engine" teaser → /lab#engine (no data-f: the team rings keep playing through it, as before) -->
   <section class="section container a-engine" aria-labelledby="ae-h">
-    <p class="mono">The engine · 04 people + 1 crew</p>
+    <p class="mono">The engine · Our team + 1 AI crew</p>
     <h2 id="ae-h" class="t-h3 a-engine-h">We wrote our own AI production crew. <span class="dim">People still make every call that matters.</span></h2>
     <a class="link a-engine-a" href="/lab#engine">See how the engine works <span aria-hidden="true">→</span></a>
   </section>
@@ -145,7 +145,7 @@ const schema = [
   .person-init { width: 96px; height: 96px; border-radius: 50%; border: 1.5px solid var(--lime); display: flex; align-items: center; justify-content: center; color: var(--lime); margin-bottom: .5rem; }
   .person-n { font-size: 1.2rem; }
   .person-b { font-size: .95rem; }
-  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gutter); border-top: 1px solid var(--gray-700); }
+  .stats { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: var(--gutter); border-top: 1px solid var(--gray-700); }
   .stat { padding-top: 1.5rem; display: grid; gap: .5rem; }
   .stat dd { display: grid; gap: .5rem; }
   .stat-v { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-d2); color: var(--white); line-height: 1; }
@@ -169,7 +169,7 @@ const schema = [
   @media (max-width: 1023px) {
     .a-story > *, .a-values > *, .a-values ol { grid-column: 1 / -1 !important; }
     .a-ppl { grid-template-columns: 1fr 1fr; }
-    .stats { grid-template-columns: 1fr 1fr; row-gap: 2rem; }
+    .stats { grid-auto-flow: row; grid-template-columns: 1fr 1fr; row-gap: 2rem; }
     .a-poster, .a-rings-anchor { width: 80vw; left: auto; right: 10vw; top: 28%; opacity: .7; transform: translateY(-50%); }
     .a-hero { align-items: flex-end; padding-bottom: calc(112px + env(safe-area-inset-bottom)); }
   }

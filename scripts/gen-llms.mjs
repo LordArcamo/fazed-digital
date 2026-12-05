@@ -9,7 +9,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const { caseIndex } = await import(join(ROOT, 'src/data/cases.ts'));
 const { chapters } = await import(join(ROOT, 'src/data/services.ts'));
 const { labShipped } = await import(join(ROOT, 'src/data/lab.ts'));
-const { team } = await import(join(ROOT, 'src/data/team.ts'));
+const { team, teamBehind } = await import(join(ROOT, 'src/data/team.ts'));
 const { serviceHref, SERVICE_NAV } = await import(join(ROOT, 'src/data/service-nav.ts'));
 const { servicePages, rulerBars } = await import(join(ROOT, 'src/data/service-pages.ts'));
 const posts = JSON.parse(readFileSync(join(ROOT, 'src/data/.generated/posts.json'), 'utf8'));
@@ -20,7 +20,7 @@ const lines = [
   '> Studio in Iligan City, Lanao del Norte, Philippines (est. 2022) that builds websites, runs Meta (Facebook + Instagram) ads and sets up AI automation for small businesses, with branding, SEO, social media and custom web apps alongside. Clients in the USA, Australia and the Philippines. 120+ projects delivered by our founder since 2022.',
   '',
   '- Not affiliated with Faze Digital (London), Faze47 Digital, Fuze Digital or FZP Digital. Fazed Digital is the studio at www.fazeddigital.com.',
-  `- Team (${team.length}): ` + team.map((p) => `${p.name} (${p.role})`).join(', ') + ` · ${S}/about`,
+  `- Team: led by ` + team.map((p) => `${p.name} (${p.role})`).join(', ') + `, with ${teamBehind} behind them · ${S}/about`,
   '- Languages: English, Bisaya (Cebuano) and Tagalog. Meets clients in person in Iligan City and Cagayan de Oro; works online worldwide.',
   '- Payment: GCash, Maya, bank transfer (BPI, Metrobank) and Wise.',
   `- Contact: info@fazeddigital.com · +63 906 825 3451 · Mon–Fri 8:30am–5:00pm PHT · ${S}/contact`,
