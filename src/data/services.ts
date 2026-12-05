@@ -42,7 +42,7 @@ export const chapters: Chapter[] = [
     cta: { label: 'Start a website project', href: '/contact?service=web' },
   },
   {
-    id: 'automations', n: '02', h2: 'AI automation', outcome: 'Every enquiry answered, every lead followed up.',
+    id: 'automations', n: '02', h2: 'AI automation', outcome: 'Enquiries answered at 2 a.m., leads followed up.',
     body: ['We set up AI and automation for the narrow jobs that cost small businesses leads: answering the first enquiry, taking the details, following up and moving data between apps. It runs on your own accounts with n8n, Zapier, Make, HubSpot or custom code, says it’s an AI, and hands over to a person when it should.'],
     get: ['AI replies to enquiries, with a handoff to your team', 'One workflow, live in 5 business days', 'Up to 3 connected workflows in a pack', 'Custom code, AI assistants, and monitoring when a tool changes'],
     fit: ['Enquiries wait overnight for a reply', 'Someone copies the same details between apps every week', 'Your tools don’t talk to each other'],
