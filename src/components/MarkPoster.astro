@@ -29,6 +29,7 @@ const t = `scale(${(1 / vw).toFixed(7)} ${(1 / vh).toFixed(7)}) translate(${-vx}
   .mp-l2 { clip-path: url(#mark-clip-2); -webkit-mask: linear-gradient(#000 45.9%, transparent 45.9%); mask: linear-gradient(#000 45.9%, transparent 45.9%); }
   /* ≥1600 the D1 headline is ~760–820px wide: shift the mark right so "Live worldwide." keeps ≥48px of air (1920 touched at x≈1170) */
   @media (min-width: 1600px) { .mark-poster { left: 75%; } }
+  /* the home .hero-h caps its size from this position and height (index.astro): change both together */
   @media (max-width: 1023px) {
     /* phones: the mark is a flex item that takes all the room between the header and the hero copy (the hero is a
        column there), so it is as big as each phone allows and can never run into the coords strip. Short screens

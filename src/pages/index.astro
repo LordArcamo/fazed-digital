@@ -16,7 +16,7 @@ import Faq from '../components/Faq.astro';
 import { faqPage } from '../lib/schema';
 import { caseIndex, countries, FEATURED } from '../data/cases';
 import { stats, results, capsCopy, ownChannels, prices } from '../data/proof';
-import { team } from '../data/team';
+import { team, teamBehind } from '../data/team';
 import { NAP, SITE_URL } from '../data/site';
 import { MARK_PATHS, MARK_TRANSFORM, MARK_VIEWBOX } from '../../scripts/lib/mark.mjs';
 
@@ -312,7 +312,7 @@ const schema = [
         </div>
         <div class="conn-text">
           <p class="mono rv">Connections · Iligan → USA · Australia · Philippines</p>
-          <h2 id="conn-h" class="t-d1 rv">One studio. <span class="dim">Many time zones.</span></h2>
+          <h2 id="conn-h" class="t-d1 rv">One team. <span class="dim">Many time zones.</span></h2>
           <ul class="results">
             {results.map((r) => <li class="result rv"><p class="mono">{r.tag}</p><h3 class="t-h3">{r.statement}</h3><p>{r.body}</p><a class="link" href={r.link.href}>{r.link.label}</a></li>)}
           </ul>
@@ -330,10 +330,10 @@ const schema = [
     <section class="section people" id="people" data-f="rings" aria-labelledby="ppl-h">
       <div class="container people-in">
         <div>
-          <p class="mono rv">The team · 04 people · 01 city</p>
-          <h2 id="ppl-h" class="t-d2 rv">Four people. No hand-offs.</h2>
-          <p class="rv people-intro">The people who pitch your project are the people who build it. You talk to us directly, not to an account manager.</p>
-          <a class="link" href="/about">Meet the studio</a>
+          <p class="mono rv">The team · Iligan City · Est. 2022</p>
+          <h2 id="ppl-h" class="t-d2 rv">A team behind every project.</h2>
+          <p class="rv people-intro">Our leads run your project and stay your direct line, not an account manager. Behind them, our {teamBehind} do the work.</p>
+          <a class="link" href="/about#team">Meet the team</a>
         </div>
         <ul class="ppl" data-rings-anchor>
           {team.map((p, i) => (
@@ -387,7 +387,15 @@ const schema = [
   .hero-in { position: relative; z-index: 1; padding-top: calc(var(--header-h) + 24px); padding-bottom: 72px; }
   .hero-strip { margin-bottom: 1.75rem; white-space: nowrap; }
   .hs-m { display: none; }
-  .hero-h { font-size: clamp(3rem, 6.5vw, 7rem); line-height: .88; letter-spacing: -.035em; font-weight: 600; max-width: 60%; }
+  /* The headline grows with the width, but the mark (MarkPoster.astro: centre at 72% / 75% from 1600px, height
+     min(62vh, 600px), width .693 of that) moves with the height, so on short laptop screens (1512×763) the old
+     6.5vw size ran "to new customer." (8.11em) into the mark. Cap the size so the line ends 48px before the mark. */
+  .hero-h {
+    --mark-cx: 72vw;
+    font-size: max(3rem, min(6.5vw, 7rem, (var(--mark-cx) - min(62vh, 600px) * .3467 - max(0px, (100vw - var(--container)) / 2) - var(--side) - 48px) / 8.15));
+    line-height: .88; letter-spacing: -.035em; font-weight: 600; max-width: 60%;
+  }
+  @media (min-width: 1600px) { .hero-h { --mark-cx: 75vw; } }
   .hero-l1, .hero-l2 { display: block; white-space: nowrap; }
   .hero-l2 { color: var(--gray-400); }
   .hero-deck { max-width: 36ch; margin-top: 2rem; }
@@ -702,11 +710,11 @@ const schema = [
   .result { display: grid; gap: .6rem; padding-top: 1.5rem; border-top: 1px solid var(--gray-700); }
   .result .t-h3 { font-size: clamp(1.6rem, 2.6vw, 2.4rem); }
   .result .link { justify-self: start; }
-  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gutter); margin-top: 120px; border-top: 1px solid var(--gray-700); }
+  .stats { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: var(--gutter); margin-top: 120px; border-top: 1px solid var(--gray-700); }
   .stat { padding-top: 1.5rem; display: grid; gap: .5rem; align-content: start; }
   .stat dd { display: grid; gap: .5rem; }
   .stat-v { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-d2); color: var(--white); line-height: 1; }
-  @media (max-width: 1023px) { .conn-globe { grid-column: 1 / -1; position: relative; top: 0; max-width: 420px; justify-self: center; width: 80vw; } .conn-text { grid-column: 1 / -1; grid-row: 2; } .stats { grid-template-columns: 1fr 1fr; row-gap: 2rem; } }
+  @media (max-width: 1023px) { .conn-globe { grid-column: 1 / -1; position: relative; top: 0; max-width: 420px; justify-self: center; width: 80vw; } .conn-text { grid-column: 1 / -1; grid-row: 2; } .stats { grid-auto-flow: row; grid-template-columns: 1fr 1fr; row-gap: 2rem; } }
 
   /* PEOPLE */
   .people-in { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gutter); row-gap: 3rem; align-items: center; }
