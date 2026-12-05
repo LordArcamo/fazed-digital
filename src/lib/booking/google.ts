@@ -72,6 +72,7 @@ export async function bookMeeting(m: Meeting): Promise<{ id: string; meet: strin
     attendees: [{ email: m.email, displayName: m.name.slice(0, 80) }],
     guestsCanModify: false,
     guestsCanInviteOthers: false,
+    guestsCanSeeOtherGuests: false,
     reminders: { useDefault: true },
     conferenceData: { createRequest: { requestId: m.requestId, conferenceSolutionKey: { type: 'hangoutsMeet' } } },
     extendedProperties: { private: { source: 'fazed-chat' } },

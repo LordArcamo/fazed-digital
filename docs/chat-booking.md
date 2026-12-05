@@ -36,6 +36,8 @@ Permissions asked: `calendar.freebusy` (busy/free only, never event details) and
 | `BOOKING_NOTICE_HOURS` | `12` | Nothing sooner than this |
 | `BOOKING_HORIZON_DAYS` | `14` | Nothing further out than this |
 | `BOOKING_BUFFER_MINUTES` | `15` | Kept free around anything already in the calendar |
+| `BOOKING_PER_DAY` | `3` | Most times offered on one day, one from each window in turn (0 = every free time) |
+| `BOOKING_MAX_DAYS` | `4` | Most days offered (0 = every day up to the horizon) |
 | `BOOKING_CALENDAR_ID` | `primary` | Another calendar's ID, if calls should land there |
 
 ## Safety

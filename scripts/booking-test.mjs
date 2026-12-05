@@ -1,6 +1,6 @@
 // node scripts/booking-test.mjs : checks the slot maths (no Google account, no network).
 import assert from 'node:assert/strict';
-import { freeSlots, parseWindows, parseDays, rulesFromEnv } from '../src/lib/booking/slots.ts';
+import { freeSlots, offeredSlots, parseWindows, parseDays, rulesFromEnv } from '../src/lib/booking/slots.ts';
 
 const H = 3_600_000;
 const r = rulesFromEnv({});
@@ -34,4 +34,17 @@ s = freeSlots(monMidnight - 14 * H, [], { ...r, max: 5 });
 assert.equal(s.length, 5);
 s = freeSlots(monMidnight - 14 * H, [], r);
 assert.ok(s.every((t) => t <= monMidnight - 14 * H + 14 * 24 * H));
+// Offered: at most 3 a day, one from each window, on at most 4 days, always free, same picks on a refresh
+const o = offeredSlots(monMidnight - 14 * H, busy, r);
+const perDay = new Map();
+for (const t of o) { const k = at(t).slice(0, 10); perDay.set(k, (perDay.get(k) ?? 0) + 1); }
+assert.ok(perDay.size <= 4 && [...perDay.values()].every((n) => n <= 3), 'short list');
+assert.equal(perDay.size, 4);
+const free = new Set(freeSlots(monMidnight - 14 * H, busy, r));
+assert.ok(o.every((t) => free.has(t)), 'only free times');
+const mon = o.filter((t) => at(t).startsWith('2026-12-07')).map((t) => +at(t).slice(11, 13));
+assert.ok(mon.some((h) => h < 8) && mon.some((h) => h >= 9 && h < 12) && mon.some((h) => h >= 13), 'one per window: ' + mon);
+assert.deepEqual(offeredSlots(monMidnight - 14 * H + 60_000, busy, r), o, 'same times a minute later');
+assert.equal(offeredSlots(monMidnight - 14 * H, [], { ...r, perDay: 0, maxDays: 0 }).length, freeSlots(monMidnight - 14 * H, [], r).length, '0 turns it off');
+console.log(`offered: ${o.map(at).join(', ')}`);
 console.log(`booking slots: ok (${freeSlots(monMidnight - 14 * H, [], r).length} free slots in the default 2 weeks)`);

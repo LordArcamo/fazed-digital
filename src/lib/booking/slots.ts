@@ -10,6 +10,8 @@ export interface SlotRules {
   horizonDays: number;  // nothing later than this
   bufferMinutes: number; // kept free either side of anything already in the calendar
   max: number;          // most slots returned
+  perDay: number;       // most times offered on one day (0 = every free time)
+  maxDays: number;      // most days offered (0 = every day in the horizon)
 }
 
 const OFFSET = 8 * 3_600_000;
@@ -46,12 +48,57 @@ export function rulesFromEnv(env: Record<string, string | undefined>): SlotRules
     horizonDays: n(env.BOOKING_HORIZON_DAYS, 14, 1, 60),
     bufferMinutes: n(env.BOOKING_BUFFER_MINUTES, 15, 0, 120),
     max: 200,
+    // A short list of times, like a booked-up calendar shows, instead of every free half hour for two weeks.
+    perDay: n(env.BOOKING_PER_DAY, 3, 0, 48),
+    maxDays: n(env.BOOKING_MAX_DAYS, 4, 0, 60),
   };
 }
 
 /** The window the calendar needs to be read for. */
 export function horizon(now: number, r: SlotRules): { from: number; to: number } {
   return { from: now, to: now + (r.horizonDays + 1) * 86_400_000 };
+}
+
+/** Same day, same pick: a refresh shows the same times instead of a new shuffle. */
+function pickIndex(seed: number, n: number) {
+  let x = seed % 2_147_483_647;
+  x = (x * 48_271) % 2_147_483_647;
+  return x % n;
+}
+
+/**
+ * The times to offer: at most `perDay` a day, spread over the day's windows (one from each window in turn,
+ * at a fixed spot inside it), on at most `maxDays` days. Every time offered is really free.
+ */
+export function offeredSlots(now: number, busy: Busy[], r: SlotRules): number[] {
+  const free = freeSlots(now, busy, r);
+  if (!r.perDay && !r.maxDays) return free;
+  const byDay = new Map<number, number[]>();
+  for (const t of free) {
+    const day = Math.floor((t + OFFSET) / 86_400_000);
+    byDay.set(day, [...(byDay.get(day) ?? []), t]);
+  }
+  const out: number[] = [];
+  let days = 0;
+  for (const [day, times] of byDay) {
+    if (r.maxDays && days >= r.maxDays) break;
+    days++;
+    if (!r.perDay || times.length <= r.perDay) { out.push(...times); continue; }
+    const midnight = day * 86_400_000 - OFFSET;
+    const groups = r.windows
+      .map(([a, b]) => times.filter((t) => t >= midnight + a * MIN && t < midnight + b * MIN))
+      .filter((g) => g.length);
+    const picked = new Set<number>();
+    for (let round = 0; picked.size < r.perDay && round < r.perDay; round++) {
+      for (const [w, g] of groups.entries()) {
+        if (picked.size >= r.perDay) break;
+        const left = g.filter((t) => !picked.has(t));
+        if (left.length) picked.add(left[pickIndex(day * 31 + w * 7 + round + 1, left.length)]);
+      }
+    }
+    out.push(...[...picked].sort((a, b) => a - b));
+  }
+  return out;
 }
 
 /** Free start times (epoch ms), earliest first, on the half hour (or the call length if shorter). */

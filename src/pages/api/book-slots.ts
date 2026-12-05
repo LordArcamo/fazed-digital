@@ -4,7 +4,7 @@ import type { APIRoute } from 'astro';
 import { BOOK } from '../../data/site';
 import { allow, gate, ipKey, json } from '../../lib/chat/security';
 import { busyBetween, calendarOn, CalendarError } from '../../lib/booking/google';
-import { freeSlots, horizon, rulesFromEnv } from '../../lib/booking/slots';
+import { horizon, offeredSlots, rulesFromEnv } from '../../lib/booking/slots';
 
 // The times the chat's booking picker offers. With Google Calendar not connected (or not answering), the picker gets the
 // Google appointment page instead, so a visitor can always book.
@@ -19,7 +19,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   const now = Date.now();
   try {
     const { from, to } = horizon(now, rules);
-    const slots = freeSlots(now, await busyBetween(from, to), rules);
+    const slots = offeredSlots(now, await busyBetween(from, to), rules);
     if (!slots.length) return json({ mode: 'link', url: BOOK });
     return json({ mode: 'pick', minutes: rules.minutes, slots: slots.map((t) => new Date(t).toISOString()) });
   } catch (err) {
