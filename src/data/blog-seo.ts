@@ -43,3 +43,13 @@ export const seoDescriptions: Record<string, string> = {
   'astro-vs-nextjs-agencies': 'Astro for marketing sites and blogs, Next.js for apps with logins and live data. How the two compare on speed, SEO, hosting, upkeep and hiring.',
   'magento-to-prestashop-migration': 'How a Magento to PrestaShop migration works: data audit, a parallel build, staged moves of products, customers and orders, and redirects that keep rankings.',
 };
+
+// Owner notes: a short aside at the top of a post that ranks for developer searches, so the business owners who land
+// there get a next step (Search Console 2026-12-09: astro-vs-nextjs-agencies, 954 impressions at ~pos 10, 1 click).
+// Outside the blog arrays on purpose. The price pair renders as "$499 (₱19,999)" for the geo swap.
+export const ownerNotes: Record<string, { lead: string; body: string }> = {
+  'astro-vs-nextjs-agencies': {
+    lead: 'Running a business, not picking a framework?',
+    body: 'You don’t need to choose. We pick the right build for your site and have it live in 7 days.',
+  },
+};
