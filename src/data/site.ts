@@ -14,10 +14,12 @@ export const NAP = {
   coords: '8.2280° N 124.2452° E',
   lat: 8.228, lon: 124.2452,
 };
-// copy/socials.md (verified 2026-10-16). No other profiles exist.
+// copy/socials.md (verified 2026-10-16), plus the Google Business Profile (2026-12-09).
 export const SOCIALS = [
   { label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61557960053584' },
   { label: 'Instagram', href: 'https://www.instagram.com/fazedddigital/' },
+  // Google Business Profile, live 2026-12-09 (owner's share link maps.app.goo.gl/afZkkPABW5X337BN6); the cid URL is the stable form
+  { label: 'Google', href: 'https://maps.google.com/?cid=12795459600819537603' },
 ];
 // The 15-minute call: Fazed's Google Calendar appointment schedule (/audit and /quiz book through it).
 export const BOOK = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ2L1Fs1oTiHh8854mrEVtm_ny4BEhlyi5Pg-jdTsutFOInmrjHh4L-gxqLYqq_eM8pcUqxot6PF';
