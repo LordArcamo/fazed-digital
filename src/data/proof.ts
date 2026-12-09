@@ -23,6 +23,12 @@ export const results = [
 export const LP_REVIEWS_REAL = false;
 export const lpTestimonials: { quote: string; name: string; role: string }[] = []; // drop real, approved quotes here, then flip the flag
 
+// Real Google reviews, copied word for word from the Business Profile (read on Google Maps 2026-12-09). Add new ones here, never edit the wording.
+export const GOOGLE_REVIEWS_URL = 'https://maps.google.com/?cid=12795459600819537603';
+export const googleReviews: { quote: string; name: string; business: string; rating: number; date: string }[] = [
+  { quote: 'Built me a really great website, top notch service, highly recommend', name: 'Sam Newell', business: 'Sam Newell Real Estate and Investing', rating: 5, date: '2026-12-09' },
+];
+
 // LP trust bar: owner confirmed 120+ projects (2026-10-19); the unverified 12+ / 100% on-time / 7x figures were removed
 export const lpTrust = [
   { value: '120+', label: 'Projects by our founder' }, // owner-confirmed 2026-10-19; reworded as the founder's track record (user, 2026-11-01)

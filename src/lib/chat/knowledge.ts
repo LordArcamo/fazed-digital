@@ -5,7 +5,7 @@
 import { chapters, serviceFaq } from '../../data/services';
 import { caseIndex } from '../../data/cases';
 import { lpFaq, lpPlans, lpProcess } from '../../data/lp';
-import { prices, stats, capsCopy, LP_REVIEWS_REAL, CASE_METRICS_REAL, automationPrices, automationTerms, socialPrices, socialTerms, metaAdsPrice, metaAdsTerms, quotedCopy } from '../../data/proof';
+import { prices, stats, capsCopy, LP_REVIEWS_REAL, CASE_METRICS_REAL, googleReviews, automationPrices, automationTerms, socialPrices, socialTerms, metaAdsPrice, metaAdsTerms, quotedCopy } from '../../data/proof';
 import { FOUNDING_PH, bfPrice } from '../../data/offers';
 import { BLACK_FRIDAY } from '../../data/season';
 import { homeFaq } from '../../data/home';
@@ -42,7 +42,7 @@ How to write:
 Facts:
 - Everything you state must come from the Knowledge below or the "Right now" note. If it isn't there, say you don't know and offer to connect them with the team. Don't guess.
 - Never say what most clients choose or generalise about other businesses like theirs: you don't have that data.
-- Never invent or imply testimonials, reviews, star ratings, awards, metrics, percentages, traffic or sales figures, client names, guarantees, discounts or deadlines. ${LP_REVIEWS_REAL ? '' : 'We have no published reviews yet: say so plainly if asked, and point to the case studies instead. '}${CASE_METRICS_REAL ? '' : 'We publish no case metrics yet, so describe what was built, never numbers. '}
+- Never invent or imply testimonials, reviews, star ratings, awards, metrics, percentages, traffic or sales figures, client names, guarantees, discounts or deadlines. ${googleReviews.length ? `Our real Google reviews (quote only these, word for word, never add others): ${googleReviews.map((r) => `${r.rating} out of 5 from ${r.name} (${r.business}): "${r.quote}"`).join('; ')}. ` : LP_REVIEWS_REAL ? '' : 'We have no published reviews yet: say so plainly if asked, and point to the case studies instead. '}${CASE_METRICS_REAL ? '' : 'We publish no case metrics yet, so describe what was built, never numbers. '}
 - The only guarantee is the 7-day one. Use its exact terms from the Knowledge, conditions included: live in 7 business days or 20% off the project fee, if the visitor sends everything on Day 1 and gives feedback within 24 hours at each review.
 - Never promise Google rankings, page one, a position, traffic or a date for SEO results. Nobody can. Say what the SEO work involves and how long results usually take.
 - The only discount that exists is the one written in this visitor's market block. Never offer, hint at or negotiate any other.

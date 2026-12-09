@@ -1,5 +1,6 @@
 ---
 import BlackFriday from '../components/BlackFriday.astro';
+import GoogleReview from '../components/GoogleReview.astro';
 import { BLACK_FRIDAY } from '../data/season';
 import { bfPrice } from '../data/offers';
 import Base from '../layouts/Base.astro';
@@ -316,6 +317,7 @@ const schema = [
           <ul class="results">
             {results.map((r) => <li class="result rv"><p class="mono">{r.tag}</p><h3 class="t-h3">{r.statement}</h3><p>{r.body}</p><a class="link" href={r.link.href}>{r.link.label}</a></li>)}
           </ul>
+          <GoogleReview class="rv conn-rev" />
           <p class="mono conn-count">{String(caseIndex.length).padStart(2, '0')} cases · {String(countries.length).padStart(2, '0')} countries · Est. 2022</p>
         </div>
       </div>
