@@ -6,7 +6,7 @@
 - Team: led by Lord Arcamo (Founder), Reancirl Balaba (Co-Founder), Russel Heyrana (Marketing Director), Justin Sumaya (Head of Development), with designers, strategists and developers behind them · https://www.fazeddigital.com/about
 - Languages: English, Bisaya (Cebuano) and Tagalog. Meets clients in person in Iligan City and Cagayan de Oro; works online worldwide.
 - Payment: GCash, Maya, bank transfer (BPI, Metrobank) and Wise.
-- Contact: info@fazeddigital.com · +63 906 825 3451 · Mon–Fri 8:30am–5:00pm PHT · https://www.fazeddigital.com/contact
+- Contact: info@fazeddigital.com · +63 952 402 7946 · Mon–Fri 8:30am–5:00pm PHT · https://www.fazeddigital.com/contact
 - 7-day website package: Starter $499 / Growth $899 / Pro $1,499 (PHP: ₱19,999 / ₱34,999 / ₱59,999). Starter = 5 pages, 2 revision rounds; Growth = 8 pages + blog/CMS, 3 rounds; Pro = 10+ pages, e-commerce ready, unlimited revisions. Delivery in 7 business days, or 20% off the project fee. The client owns the domain, hosting, logins and files.
 - Custom websites and systems: typically $5,000–$20,000 depending on scope.
 
@@ -53,6 +53,8 @@
   - TACET Model 01 (concept site, fictional brand): https://fazed-tacet.vercel.app · Next.js, Three.js, Exploded view, Live audio, Blender · 2026-10-29
 
 ## Guides
+- [Philippines Web Design Studio for USA and Australia](https://www.fazeddigital.com/blog/philippines-web-design-studio-for-usa-and-australia) (Design, 9 Dec 2026)
+- [Web Design vs Website Builder: What's the Real Difference?](https://www.fazeddigital.com/blog/web-design-vs-website-builder-what-s-the-real-difference) (Design, 7 Dec 2026)
 - [Website First Impression: Why It Forms in Under 3 Seconds](https://www.fazeddigital.com/blog/website-first-impression-why-it-forms-in-under-3-seconds) (Design, 5 Dec 2026)
 - [SEO for Small Business: The Basics That Move the Needle](https://www.fazeddigital.com/blog/seo-for-small-business-the-basics-that-move-the-needle) (SEO, 4 Dec 2026)
 - [Utah Framing Contractor Website Built in the Philippines](https://www.fazeddigital.com/blog/utah-framing-contractor-website-built-in-the-philippines) (Design, 4 Dec 2026)

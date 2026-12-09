@@ -17,7 +17,7 @@ The Navigator · 2026-10-19 · facts checked against `src/data/*.ts` (site.ts, p
 | Name | Fazed Digital | Fazed Digital | Fazed Digital | Fazed Digital (@fazedddigital) |
 | Location | Iligan City, Lanao del Norte, PH | addressLocality/Region/Country, geo 8.2280/124.2452 | same | "Iligan City, PH" |
 | Founded | "Est. 2022" (home, about) | `foundingDate: "2022"` | "est. 2022" | not stated |
-| Email / phone | info@fazeddigital.com · +63 906 825 3451 | same (`telephone: +639068253451`) | same | not shown |
+| Email / phone | info@fazeddigital.com · +63 952 402 7946 | same (`telephone: +639524027946`) | same | not shown |
 | Hours | Mon–Fri 8:30am–5:00pm PHT | openingHoursSpecification 08:30–17:00 | same | n/a |
 | Services | 5 (web, brand, SEO, product, systems) | hasOfferCatalog 5 | 5 | "Web design · Branding · SEO" |
 | 7-day prices | $499 / $899 / $1,499; ₱19,999 / ₱34,999 / ₱59,999 | LP Service Offers match | match | "From $499" |

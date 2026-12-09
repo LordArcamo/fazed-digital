@@ -643,7 +643,7 @@ Then the unlocked fixes, then:
 
 **Merge values:**
 - `{starter_price}`: US/AU = `prices.usd.starter` ($499); PH = `offerPrice('php','starter').price` (₱14,999 while the founding rate is on, else ₱19,999).
-- `{phone}`: PH = +63 906 825 3451; US/AU = +1 302-405-2423 (`NAP`).
+- `{phone}`: PH = +63 952 402 7946; US/AU = +1 302-405-2423 (`NAP`).
 - `{business_type}`: lower case, as in the gate.
 
 **Footer (small):**

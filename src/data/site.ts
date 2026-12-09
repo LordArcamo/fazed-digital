@@ -5,8 +5,8 @@ export const YEARS = BUILD_YEAR - FOUNDED; // computed at build (4 in 2026)
 export const NAP = {
   name: 'Fazed Digital',
   email: 'info@fazeddigital.com',
-  phone: '+63 906 825 3451',
-  tel: '+639068253451',
+  phone: '+63 952 402 7946',
+  tel: '+639524027946', // owner changed the PH number 2026-12-09 (was +63 906 825 3451)
   phoneUS: '+1 302-405-2423', // shown to everyone outside the Philippines (geo script in Base.astro)
   telUS: '+13024052423',
   city: 'Iligan City', region: 'Lanao del Norte', country: 'Philippines', countryCode: 'PH', postal: '9200', // owner-confirmed 2026-10-19; no street address (no client office yet)

@@ -34,7 +34,7 @@ if (/founding client rate on the 7-day/i.test(salePh)) errors.push('the PH sale 
 if (/₱|pesos/i.test(intl)) errors.push('the international block mentions pesos');
 for (const p of usdPackages) if (has(ph, p)) errors.push(`the PH block contains the USD package price ${p}`);
 if (!ph.includes(prices.customRange) || !intl.includes(prices.customRange)) errors.push('the custom range is missing from a market block');
-if (!ph.includes('+63 906 825 3451') || ph.includes('+1 302')) errors.push('the PH block has the wrong phone number');
+if (!ph.includes('+63 952 402 7946') || ph.includes('+1 302')) errors.push('the PH block has the wrong phone number');
 if (!intl.includes('+1 302-405-2423') || intl.includes('+63')) errors.push('the international block has the wrong phone number');
 for (const [name, text] of [['shared', shared], ['ph', ph], ['intl', intl], ['rules', RULES]]) {
   if (/halde|greenleaf/i.test(text)) errors.push(`${name}: private project mentioned`);

@@ -6,7 +6,7 @@ Use this exact wording on every directory and profile, so Google and AI tools se
 - **Name:** Fazed Digital. Never "Fazed", "Faze Digital" or "Fazed Creatives".
 - **Website:** https://www.fazeddigital.com
 - **Email:** info@fazeddigital.com
-- **Phone:** +63 906 825 3451 (Philippines), +1 302-405-2423 (US line)
+- **Phone:** +63 952 402 7946 (Philippines), +1 302-405-2423 (US line)
 - **Location:** Iligan City, Lanao del Norte 9200, Philippines
 - **Founded:** 2022
 - **Hours:** Mon–Fri 8:30am–5:00pm PHT

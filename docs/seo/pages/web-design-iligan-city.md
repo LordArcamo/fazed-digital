@@ -107,7 +107,7 @@ If you're in or near Iligan City, we can meet in person for the kickoff. If you'
 [TBC-L2: where in-person meetings happen (our place, yours, or a café) and whether there is an office clients can visit. **SHIP ONLY IF CONFIRMED:** one extra sentence, e.g. "We'll come to you, or you can visit us at …"]
 
 ### Same hours as you
-We work Monday to Friday, 8:30am to 5:00pm Philippine time. Call or text +63 906 825 3451, or email info@fazeddigital.com.
+We work Monday to Friday, 8:30am to 5:00pm Philippine time. Call or text +63 952 402 7946, or email info@fazeddigital.com.
 
 ### Your 7 days, step by step
 1. **Day 1: Kickoff and brief.** You fill in a short brief and send your logo, photos and references. We confirm goals and the timeline.
@@ -220,13 +220,13 @@ Dev note: in the visible FAQ only, link "Facebook" answer → `/blog/facebook-pa
 **Body:** Book a free website check, or go straight to the 7-day packages. Either way, you talk to the people who build your site.
 **Primary:** `Book my free 15-minute website check →` → `/audit`
 **Secondary:** `See the 7-day website packages (₱)` → `/lp/7-day-website/ph`
-**Tertiary (text link):** `Or call +63 906 825 3451 (Mon–Fri, 8:30am–5:00pm)` → `tel:+639068253451`
+**Tertiary (text link):** `Or call +63 952 402 7946 (Mon–Fri, 8:30am–5:00pm)` → `tel:+639524027946`
 
 ## NAP block (footer of the page; must match `site.ts` character for character)
 
 Fazed Digital
 Iligan City, Lanao del Norte, Philippines
-+63 906 825 3451 · info@fazeddigital.com
++63 952 402 7946 · info@fazeddigital.com
 Mon–Fri 8:30am–5:00pm PHT
 
 Dev note: no street address and no embedded map pin until TBC-L2/L5 are answered. When the Google Business Profile exists, add "Find us on Google Maps" linking to its share URL and add that URL to the org `sameAs`.
@@ -254,7 +254,7 @@ Only true facts. The site-wide `ProfessionalService` (`#organization`) already c
     ],
     "availableChannel": {
       "@type": "ServiceChannel",
-      "servicePhone": { "@type": "ContactPoint", "telephone": "+639068253451", "contactType": "sales", "areaServed": "PH" },
+      "servicePhone": { "@type": "ContactPoint", "telephone": "+639524027946", "contactType": "sales", "areaServed": "PH" },
       "serviceUrl": "https://www.fazeddigital.com/audit"
     },
     "offers": [

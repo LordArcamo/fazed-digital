@@ -7,7 +7,7 @@ Built 2026-12-02 for the 7-day LP rebuild (branch `lp-convert`), then the automa
 - Based in Iligan City, Lanao del Norte, Philippines; no street address — source: `site.ts` NAP (owner-confirmed 2026-10-19)
 - In business since 2022 — source: `proof.ts` stats ("Iligan City-based since 2022")
 - Hours: Mon–Fri 8:30am–5:00pm PHT — source: `site.ts` NAP.hours
-- Phone PH +63 906 825 3451; US +1 302-405-2423 (shown outside PH) — source: `site.ts`
+- Phone PH +63 952 402 7946; US +1 302-405-2423 (shown outside PH) — source: `site.ts`
 - Founder: Lord Arcamo; a small team (count from `team.ts`) — source: `team.ts`, `proof.ts` stats
 - Countries served: USA, Australia, Philippines — source: `cases.ts` via `proof.ts`
 

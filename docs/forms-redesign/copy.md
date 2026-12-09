@@ -295,9 +295,9 @@ The promise is verified in three places: `src/forms/lp.ts` line 76, `Lp.astro` l
 
 > We'll pull your photos and details from your Facebook page, so there's less to send.
 
-**Talk-sooner line.** Make the number a `tel:+639068253451` link and the email a `mailto:` link.
+**Talk-sooner line.** Make the number a `tel:+639524027946` link and the email a `mailto:` link.
 
-> Questions before then? Call or text +63 906 825 3451 (Mon–Fri, 8:30am–5:00pm PHT), or email info@fazeddigital.com.
+> Questions before then? Call or text +63 952 402 7946 (Mon–Fri, 8:30am–5:00pm PHT), or email info@fazeddigital.com.
 
 **Out-of-hours line** (optional; show it if sent outside Mon–Fri 8:30–17:00 PHT). Source: `contact.astro` line 40.
 
@@ -373,7 +373,7 @@ There is no booking link, so the line must not promise one.
 |---|---|
 | Headline (unchanged) | Brief received. |
 | Body | Thanks, {firstName}. We'll reply to {email} within one business day, Monday to Friday. |
-| Talk line (new; `tel:` and `mailto:` links) | Prefer to talk? Call or text +63 906 825 3451, Mon–Fri, 8:30am–5:00pm PHT. Or just reply to our email. |
+| Talk line (new; `tel:` and `mailto:` links) | Prefer to talk? Call or text +63 952 402 7946, Mon–Fri, 8:30am–5:00pm PHT. Or just reply to our email. |
 | Lead-in to the links | Want to keep exploring in the meantime? |
 | Links (unchanged) | See the work · Read our guides · Send another message |
 
@@ -400,7 +400,7 @@ This moves "Want to keep exploring…" out of the body so it sits directly above
 
 ## 8. Needs user confirmation
 
-1. **Texting the studio number.** The copy says "Call or text +63 906 825 3451" (LP success, LP PH phone helper, contact success). Nothing on the site says texts are welcome. Confirm texts are OK. Should Viber or WhatsApp be named too?
+1. **Texting the studio number.** The copy says "Call or text +63 952 402 7946" (LP success, LP PH phone helper, contact success). Nothing on the site says texts are welcome. Confirm texts are OK. Should Viber or WhatsApp be named too?
 2. **Phone follow-up.** The phone helper says the visitor can "confirm your start date by phone". Confirm the team will call or text leads who leave a number. If not, use: "Optional. Only if you'd rather talk than email."
 3. **"We'll suggest one when we reply"** (Q1 "Not sure yet", and the success variant). This is a new, small promise. Confirm the reply will recommend a package.
 4. **"Most popular" on Growth.** This is carried over from the live page and form. Nothing in `proof.ts` backs it. Confirm it's true, or drop the badge.

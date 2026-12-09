@@ -38,5 +38,5 @@ faqTitle: "Before you send it"
 closeTitle: "Get your start date"
 closeLead: "Six quick questions, mostly one tap each. A real person replies within one business day with your start date and a fixed quote."
 closeCta: "Get my start date"
-closePerson: "You work with me, Lord, and our team in Iligan City. Rather talk first? Call or text +63 906 825 3451."
+closePerson: "You work with me, Lord, and our team in Iligan City. Rather talk first? Call or text +63 952 402 7946."
 ---
