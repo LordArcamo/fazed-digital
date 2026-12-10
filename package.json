@@ -9,7 +9,8 @@
     "preview:lh": "node scripts/precompress.mjs && sirv .vercel/output/static --port 4352 --quiet --brotli --gzip",
     "generate:og": "node scripts/generate-og.mjs",
     "bake": "node scripts/bake-formations.mjs",
-    "chat:eval": "node scripts/chat-eval.mjs"
+    "chat:eval": "node scripts/chat-eval.mjs",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "1.5.0",

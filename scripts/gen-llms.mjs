@@ -7,6 +7,7 @@ import { registerHooks } from 'node:module';
 registerHooks({ resolve(spec, ctx, next) { try { return next(spec, ctx); } catch (e) { if (spec.startsWith('.')) return next(`${spec}.ts`, ctx); throw e; } } });
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const { caseIndex } = await import(join(ROOT, 'src/data/cases.ts'));
+const { googleReviews, GOOGLE_REVIEWS_URL } = await import(join(ROOT, 'src/data/proof.ts'));
 const { chapters } = await import(join(ROOT, 'src/data/services.ts'));
 const { labShipped } = await import(join(ROOT, 'src/data/lab.ts'));
 const { team, teamBehind } = await import(join(ROOT, 'src/data/team.ts'));
@@ -23,6 +24,7 @@ const lines = [
   `- Team: led by ` + team.map((p) => `${p.name} (${p.role})`).join(', ') + `, with ${teamBehind} behind them · ${S}/about`,
   '- Languages: English, Bisaya (Cebuano) and Tagalog. Meets clients in person in Iligan City and Cagayan de Oro; works online worldwide.',
   '- Payment: GCash, Maya, bank transfer (BPI, Metrobank) and Wise.',
+  ...(googleReviews.length ? [`- Google reviews: ${(googleReviews.reduce((t, r) => t + r.rating, 0) / googleReviews.length).toFixed(1)} out of 5 from ${googleReviews.length} reviews (${GOOGLE_REVIEWS_URL}). ` + googleReviews.map((r) => `"${r.quote}" (${r.name}, ${r.business})`).join(' · ')] : []),
   `- Contact: info@fazeddigital.com · +63 952 402 7946 · Mon–Fri 8:30am–5:00pm PHT · ${S}/contact`,
   '- 7-day website package: Starter $499 / Growth $899 / Pro $1,499 (PHP: ₱19,999 / ₱34,999 / ₱59,999). Starter = 5 pages, 2 revision rounds; Growth = 8 pages + blog/CMS, 3 rounds; Pro = 10+ pages, e-commerce ready, unlimited revisions. Delivery in 7 business days, or 20% off the project fee. The client owns the domain, hosting, logins and files.',
   '- Custom websites and systems: typically $5,000–$20,000 depending on scope.',
