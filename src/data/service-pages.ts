@@ -158,6 +158,17 @@ export const servicePages: Record<string, ServicePage> = {
         after: { lead: 'Brand and website together?', label: 'See Cleen & Green', href: '/work/02' },
       },
       {
+        kind: 'rows', id: 'for', eyebrow: 'By trade and market', h2: ['Built for', 'your line of work.'],
+        rows: [
+          { t: 'Contractors and builders', d: 'Quote forms, project galleries and a page per trade, as we built for A Framing Company in Utah.', link: { label: 'Websites for contractors', href: '/web-design-for-contractors' } },
+          { t: 'Law firms', d: 'Practice-area pages, consult booking and a client portal, as we built for QLD Law Group in Queensland.', link: { label: 'Law firm website design', href: '/web-design-for-law-firms' } },
+          { t: 'Cleaning companies', d: 'Clear service scopes, a short quote request and a brand that looks premium, as we built for Cleen & Green.', link: { label: 'Cleaning company websites', href: '/web-design-for-cleaning-companies' } },
+          { t: 'Car rental', d: 'Fleet pages for customers, and the booking and fleet system behind them, as we built for 8Drive Cars.', link: { label: 'Car rental websites and systems', href: '/web-design-for-car-rental' } },
+          { t: 'Clinics and wellness', d: 'A calm public site and an admin portal for the team, as we built for Canwell.', link: { label: 'Clinic website design', href: '/web-design-for-clinics' } },
+          { t: 'In the USA?', d: 'Fixed US dollar prices, a US phone line, and our hours shown on your clock.', link: { label: 'Web design for US small businesses', href: '/usa' } },
+        ],
+      },
+      {
         kind: 'process', eyebrow: 'Process and timeline', h2: SAME5,
         steps: [
           ['Short call', 'What the site must do, who it’s for, and what you already have. You get a price and a timeline upfront.'],

@@ -28,6 +28,8 @@ export const caseSeo: Record<string, CaseSeo> = {
       { href: serviceHref('web'), label: 'Web design and development' },
       { href: '/blog/wordpress-vs-custom-build', label: 'WordPress or a custom build?' },
       { href: '/blog/website-design-general-contractors', label: 'Website design for general contractors' },
+      { href: '/web-design-for-contractors', label: 'Websites for contractors and builders' },
+      { href: '/usa', label: 'Web design for US small businesses' },
     ],
   },
   '02': {
@@ -47,6 +49,7 @@ export const caseSeo: Record<string, CaseSeo> = {
       { href: '/lp/7-day-website/ph', label: '7-day website from ₱19,999' },
       { href: '/blog/rebranding-when-and-how', label: 'When and how to rebrand' },
       { href: '/blog/brand-identity-price-philippines', label: 'Brand identity prices in the Philippines' },
+      { href: '/web-design-for-cleaning-companies', label: 'Websites for cleaning companies' },
     ],
   },
   '03': {
@@ -66,6 +69,7 @@ export const caseSeo: Record<string, CaseSeo> = {
       { href: serviceHref('systems'), label: 'Custom systems and web apps' },
       { href: '/work/06', label: 'Car rental system case study' },
       { href: '/blog/how-long-to-build-a-website', label: 'How long a website or MVP takes to build' },
+      { href: '/usa', label: 'Working with us from the USA' },
     ],
   },
   '04': {
@@ -106,6 +110,7 @@ export const caseSeo: Record<string, CaseSeo> = {
       { href: serviceHref('web'), label: 'Web design and development' },
       { href: '/work/07', label: 'Membership portal case study' },
       { href: '/blog/offshore-web-design-australia', label: 'Working with an offshore studio from Australia' },
+      { href: '/web-design-for-clinics', label: 'Clinic and wellness website design' },
     ],
   },
   '06': {
@@ -125,6 +130,7 @@ export const caseSeo: Record<string, CaseSeo> = {
       { href: serviceHref('product'), label: 'Product design' },
       { href: '/work/03', label: 'Event platform MVP case study' },
       { href: '/web-design-iligan-city', label: 'Booking systems and websites from Iligan City' },
+      { href: '/web-design-for-car-rental', label: 'Car rental websites and booking systems' },
     ],
   },
   '07': {
@@ -163,6 +169,7 @@ export const caseSeo: Record<string, CaseSeo> = {
       { href: serviceHref('systems'), label: 'Custom systems and portals' },
       { href: serviceHref('web'), label: 'Web design and development' },
       { href: '/work/07', label: 'Membership portal case study' },
+      { href: '/web-design-for-law-firms', label: 'Law firm website design and client portals' },
       { href: '/blog/offshore-web-design-australia', label: 'Working with an offshore studio from Australia' },
     ],
   },

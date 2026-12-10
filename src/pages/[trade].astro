@@ -1,0 +1,228 @@
+---
+// /usa, /web-design-for-<trade>: one template for the market and trade pages (docs/seo/usa-and-trade-pages-plan.md).
+// Content: src/data/trade-pages.ts (copy/trade-pages/*.md). Every page is built on a real case from cases.ts and prices
+// from proof.ts / lp.ts; nothing on this page is typed as a fact. Static routes (/australia, /audit, …) win over this one.
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
+import Crumbs from '../components/Crumbs.astro';
+import GoogleReview from '../components/GoogleReview.astro';
+import { tradePages, usClock, type TradePage } from '../data/trade-pages';
+import { caseIndex } from '../data/cases';
+import { workImages } from '../data/images';
+import { lpPlans } from '../data/lp';
+import { prices, capsCopy } from '../data/proof';
+import { SITE_URL, NAP } from '../data/site';
+import { crumbs, faqPage, ORG_REF } from '../lib/schema';
+
+export function getStaticPaths() {
+  return Object.keys(tradePages).map((trade) => ({ params: { trade } }));
+}
+
+const { trade } = Astro.params as { trade: string };
+const page: TradePage = tradePages[trade];
+const path = `/${trade}`, url = SITE_URL + path;
+const kase = (s: string) => { const c = caseIndex.find((x) => x.slug === s); if (!c) throw new Error(`trade page ${trade}: no case ${s}`); return c; };
+const [main, ...more] = page.cases.map((c) => ({ ...c, k: kase(c.slug) }));
+const plans = lpPlans('usd');
+const P = prices.usd;
+
+const schema = [
+  {
+    '@context': 'https://schema.org', '@type': 'Service', '@id': `${url}#service`, name: page.name, serviceType: page.serviceType,
+    description: page.lead, url, provider: ORG_REF,
+    areaServed: page.areaServed.map((name) => ({ '@type': 'Country', name })),
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog', name: `${page.name}: prices`,
+      itemListElement: page.price.plans === 'seven'
+        ? plans.map((p) => ({ '@type': 'Offer', name: `${p.name} 7-day website`, price: p.price.replace(/[^\d]/g, ''), priceCurrency: 'USD', url: `${SITE_URL}/lp/7-day-website` }))
+        : [
+          { '@type': 'Offer', name: 'Starter 7-day website', price: P.starter.replace(/[^\d]/g, ''), priceCurrency: 'USD', url: `${SITE_URL}/lp/7-day-website` },
+          { '@type': 'Offer', name: page.price.split!.offer, priceSpecification: { '@type': 'PriceSpecification', minPrice: 5000, maxPrice: 20000, priceCurrency: 'USD' }, url },
+        ],
+    },
+    subjectOf: page.cases.map((c) => ({ '@type': 'CreativeWork', name: `${kase(c.slug).title} case study`, url: `${SITE_URL}/work/${c.slug}`, creator: ORG_REF })),
+  },
+  faqPage(page.faq),
+  crumbs([[page.crumb, path]]),
+];
+---
+<Base title={page.title} description={page.description} image={`/og/trade/${trade}.png`} schema={schema}>
+  {page.hreflang && <Fragment slot="head"><link rel="alternate" hreflang={page.hreflang} href={url} /></Fragment>}
+  <div class="tp">
+    <section class="tp-hero" aria-labelledby="tp-h">
+      <div class="container tp-hero-in">
+        <Crumbs items={[[page.crumb, path]]} />
+        <p class="mono tp-eye">{page.eyebrow}</p>
+        <h1 id="tp-h" class="t-d1">{page.h1[0]} <span class="dim">{page.h1[1]}</span></h1>
+        <p class="t-body-l tp-deck">{page.lead}</p>
+        <div class="tp-cta">
+          <a class="btn btn--lime" href="/audit" data-magnetic>{page.end.label} <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="#work">{page.ghost}</a>
+        </div>
+        {page.usPhone && <p class="tp-phone"><span class="mono">US phone line · call or text</span> <a href={`tel:${NAP.telUS}`}>{NAP.phoneUS}</a></p>}
+      </div>
+    </section>
+
+    {page.clock && (
+      <section class="container tp-sec" aria-labelledby="clk-h">
+        <div class="tp-hd"><p class="mono">{page.clock.eyebrow}</p><h2 id="clk-h" class="t-d2">{page.clock.h2[0]} <span class="dim">{page.clock.h2[1]}</span></h2>{page.clock.lead && <p class="t-body-l tp-lead">{page.clock.lead}</p>}</div>
+        <ul class="tp-clock">{usClock.rows.map((r) => (
+          <li class="rv">
+            <div class="tp-zone"><b>{r.zone}</b><span>{r.note}</span></div>
+            <div class="tp-track" role="img" aria-label={`On ${r.zone} time, we work ${r.fromLabel} to ${r.toLabel}. A 9am to 5pm day there shares ${r.sharedLabel} with ours.`}>
+              <i class="tp-day" style={`left:${usClock.pct(9)};right:calc(100% - ${usClock.pct(17)})`}></i>
+              <i class="tp-ours" style={`left:${usClock.pct(r.from)};right:calc(100% - ${usClock.pct(r.to)})`}></i>
+            </div>
+            <p class="tp-when"><b>{r.fromLabel}–{r.toLabel}</b> your time</p>
+          </li>
+        ))}</ul>
+        <div class="tp-tickrow mono" aria-hidden="true"><span></span><div class="tp-ticks">{usClock.ticks.map((t) => <span style={`left:${usClock.pct(t.at)}`}>{t.label}</span>)}</div><span></span></div>
+        <p class="mono tp-key"><span class="tp-k1"></span>Your 9am to 5pm <span class="tp-k2"></span>Fazed, on your clock (US standard time; one hour later in daylight time)</p>
+      </section>
+    )}
+
+    <section class="container tp-sec" aria-labelledby="need-h">
+      <div class="tp-hd"><p class="mono">{page.needs.eyebrow}</p><h2 id="need-h" class="t-d2">{page.needs.h2[0]} <span class="dim">{page.needs.h2[1]}</span></h2>{page.needs.lead && <p class="t-body-l tp-lead">{page.needs.lead}</p>}</div>
+      <ol class="tp-needs">{page.needs.items.map((n, i) => <li class="rv"><span class="mono tp-n">{String(i + 1).padStart(2, '0')}</span><h3>{n.t}</h3><p>{n.d}</p></li>)}</ol>
+    </section>
+
+    <section class="tp-case" id="work" aria-labelledby="case-h">
+      <div class="container tp-sec">
+        <div class="tp-hd"><p class="mono">{main.eyebrow}</p><h2 id="case-h" class="t-d2">{main.h2[0]} <span class="dim">{main.h2[1]}</span></h2></div>
+        <div class="tp-case-grid">
+          <a class="tp-shot" href={`/work/${main.slug}`}>
+            <Picture src={workImages[main.slug]} formats={['avif', 'webp']} widths={[640, 960, 1440]} sizes="(max-width: 899px) 92vw, 58vw" alt={main.k.alt} loading="lazy" decoding="async" />
+            <span class="mono">{main.k.strip}</span>
+          </a>
+          <div class="tp-case-txt">
+            {main.body.map((p) => <p>{p}</p>)}
+            <h3 class="mono">What we built</h3>
+            <ul class="tp-built">{main.built.map((b) => <li>{b}</li>)}</ul>
+            <p class="tp-changed"><span class="mono">What changed</span>{main.changed}</p>
+            <p class="tp-links"><a class="link" href={`/work/${main.slug}`}>Read the {main.k.title} case study <span aria-hidden="true">→</span></a>{main.k.liveLabel && <a class="link" href={main.k.liveUrl} target="_blank" rel="noopener">{main.k.liveLabel}<span class="sr-only"> (opens in a new tab)</span></a>}</p>
+          </div>
+        </div>
+        {more.map((c) => (
+          <div class="tp-more rv">
+            <a class="tp-more-shot" href={`/work/${c.slug}`}><Picture src={workImages[c.slug]} formats={['avif', 'webp']} widths={[480, 800]} sizes="(max-width: 899px) 92vw, 30vw" alt={c.k.alt} loading="lazy" decoding="async" /></a>
+            <div><p class="mono tp-more-eye">{c.eyebrow}</p><h3 class="t-h3">{c.h2[0]} <span class="dim">{c.h2[1]}</span></h3>{c.body.map((p) => <p>{p}</p>)}<a class="link" href={`/work/${c.slug}`}>Read the {c.k.title} case study <span aria-hidden="true">→</span></a></div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="container tp-sec" aria-labelledby="rev-h">
+      <div class="tp-hd"><p class="mono">{page.reviews.eyebrow}</p><h2 id="rev-h" class="t-d2">{page.reviews.h2[0]} <span class="dim">{page.reviews.h2[1]}</span></h2><p class="t-body-l tp-lead">{page.reviews.lead}</p></div>
+      <GoogleReview />
+    </section>
+
+    <section class="container tp-sec" id="prices" aria-labelledby="pr-h">
+      <div class="tp-hd"><p class="mono">{page.price.eyebrow}</p><h2 id="pr-h" class="t-d2">{page.price.h2[0]} <span class="dim">{page.price.h2[1]}</span></h2></div>
+      {page.price.plans === 'seven' ? (
+        <ul class="tp-plans">{plans.map((p) => <li class="rv"><div><h3 class="t-h3">{p.name}</h3><p class="mono">{p.for}</p></div><p class="tp-inc">{p.rows.join(' · ')}</p><p class="tp-price">{p.price}</p></li>)}</ul>
+      ) : (
+        <ul class="tp-plans">
+          <li class="rv"><div><h3 class="t-h3">{page.price.split!.site[0]}</h3><p class="mono">{page.price.split!.site[1]}</p></div><p class="tp-inc">{plans.map((p) => `${p.name} ${p.price}`).join(' · ')}. {plans[0].rows.slice(0, 4).join(' · ')}.</p><p class="tp-price">from {P.starter}</p></li>
+          <li class="rv"><div><h3 class="t-h3">{page.price.split!.custom[0]}</h3><p class="mono">{page.price.split!.custom[1]}</p></div><p class="tp-inc">{page.price.split!.customLine}</p><p class="tp-price tp-price--range">{prices.customRange}</p></li>
+        </ul>
+      )}
+      <div class="tp-fine">{page.price.body.map((p) => <p>{p}</p>)}<p class="mono">{page.price.plans === 'seven' ? capsCopy.sevenDay : capsCopy.custom}</p></div>
+      {page.also && <a class="link" href={page.also.href}>{page.also.label} <span aria-hidden="true">→</span></a>}
+    </section>
+
+    <section class="container tp-sec" aria-labelledby="fq-h">
+      <div class="tp-hd"><p class="mono">FAQ</p><h2 id="fq-h" class="t-d2">{page.faqH}</h2></div>
+      <Faq items={page.faq} id={`${trade}-faq`} />
+      <p class="tp-rel">More: {page.related.map((r, i) => <>{i > 0 && ' · '}<a class="link" href={r.href}>{r.label}</a></>)}</p>
+    </section>
+
+    <section class="tp-end on-lime" aria-label="Get started">
+      <div class="container tp-end-in">
+        <div><p class="t-h3">{page.end.h}</p><p>{page.end.body}</p>{page.usPhone && <p class="tp-end-tel">Or call or text our US line: <a href={`tel:${NAP.telUS}`}>{NAP.phoneUS}</a></p>}</div>
+        <a class="btn btn--black" href="/audit">{page.end.label} <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </div>
+</Base>
+<style>
+  .tp-hero { padding: calc(var(--header-h) + 96px) 0 64px; }
+  .tp-hero-in { display: grid; gap: 1.5rem; }
+  .tp-hero h1 { max-width: 20ch; }
+  .tp-eye { color: var(--lime); }
+  .tp-deck { max-width: 62ch; }
+  .tp-cta { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .tp-phone { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .75rem; }
+  .tp-phone .mono { color: var(--gray-300); font-size: 12px; letter-spacing: .1em; }
+  .tp-phone a { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-h3); color: var(--lime); }
+  .tp-phone a:hover { text-decoration: underline; }
+  .tp-end-tel { margin-top: .5rem; font-weight: 600; } .tp-end-tel a { color: var(--black); text-decoration: underline; }
+  .tp-sec { display: grid; gap: 2rem; padding-block: clamp(48px, 6vw, 96px); }
+  .tp-hd { display: grid; gap: .75rem; }
+  .tp-lead { max-width: 62ch; color: var(--gray-300); }
+  .tp-sec > .link { justify-self: start; }
+
+  /* the US clock: a day from 8am to 8am, your 9 to 5 outlined, our hours in lime */
+  .tp-clock { display: grid; border-top: 1px solid var(--gray-700); }
+  .tp-clock li { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr) minmax(0, 3fr); gap: 1rem var(--gutter); align-items: center; padding-block: 20px; border-bottom: 1px solid var(--gray-700); }
+  .tp-zone { display: grid; gap: .2rem; } .tp-zone b { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-h3); } .tp-zone span { color: var(--gray-300); font-size: .9375rem; }
+  .tp-track { position: relative; height: 44px; border-radius: 6px; background: var(--gray-900); }
+  .tp-track i { position: absolute; display: block; }
+  .tp-day { top: 0; bottom: 0; border: 1px solid var(--gray-400); border-radius: 6px; }
+  .tp-ours { top: 10px; bottom: 10px; background: var(--lime); border-radius: 4px; }
+  .tp-when { color: var(--gray-300); text-align: right; } .tp-when b { display: block; color: var(--lime); font-family: var(--font-display); font-weight: 600; font-size: 1.25rem; }
+  .tp-tickrow { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr) minmax(0, 3fr); gap: 0 var(--gutter); margin-top: -1.25rem; color: var(--gray-300); font-size: 11px; letter-spacing: .08em; }
+  .tp-ticks { position: relative; height: 1.25rem; }
+  .tp-ticks span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+  .tp-key { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; color: var(--gray-300); }
+  .tp-k1, .tp-k2 { display: inline-block; width: 22px; height: 12px; border-radius: 3px; } .tp-k1 { border: 1px solid var(--gray-400); } .tp-k2 { background: var(--lime); margin-left: 1rem; }
+
+  .tp-needs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--gray-700); column-gap: var(--gutter); }
+  .tp-needs li { display: grid; grid-template-columns: 3rem 1fr; gap: .4rem 1rem; padding-block: 24px; border-bottom: 1px solid var(--gray-700); align-content: start; }
+  .tp-n { color: var(--lime); grid-row: span 2; padding-top: .35rem; }
+  .tp-needs h3 { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-h3); margin: 0; }
+  .tp-needs p { color: var(--gray-300); margin: 0; max-width: 52ch; }
+
+  .tp-case { background: var(--gray-900); border-block: 1px solid var(--gray-700); }
+  .tp-case-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 2rem var(--gutter); align-items: start; }
+  .tp-shot { display: grid; gap: .75rem; }
+  .tp-shot :global(img) { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border: 1px solid var(--gray-700); border-radius: 12px; transition: border-color .2s; }
+  .tp-shot:hover :global(img) { border-color: var(--lime); }
+  .tp-shot .mono { color: var(--gray-300); font-size: 12px; letter-spacing: .1em; }
+  .tp-case-txt { display: grid; gap: 1rem; }
+  .tp-case-txt > p { color: var(--gray-300); }
+  .tp-case-txt h3 { color: var(--lime); font-size: 12px; letter-spacing: .1em; margin: .5rem 0 0; }
+  .tp-built { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid var(--gray-700); }
+  .tp-built li { padding: .7rem 0 .7rem 1.25rem; border-bottom: 1px solid var(--gray-700); position: relative; }
+  .tp-built li::before { content: ''; position: absolute; left: 0; top: 1.2rem; width: 6px; height: 6px; border-radius: 50%; background: var(--lime); }
+  .tp-changed { display: grid; gap: .35rem; font-family: var(--font-display); font-size: clamp(1.125rem, 1.6vw, var(--fs-h3)); line-height: 1.3; color: var(--white); }
+  .tp-changed .mono { font-family: var(--font-mono, inherit); font-size: 12px; letter-spacing: .1em; color: var(--lime); }
+  .tp-links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+  .tp-more { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 1.5rem var(--gutter); align-items: center; padding-top: 2rem; border-top: 1px solid var(--gray-700); }
+  .tp-more > div { display: grid; gap: .75rem; justify-items: start; } .tp-more p { color: var(--gray-300); max-width: 60ch; }
+  .tp-more-eye { color: var(--lime) !important; font-size: 12px; letter-spacing: .1em; }
+  .tp-more-shot :global(img) { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border: 1px solid var(--gray-700); border-radius: 10px; }
+
+  .tp-plans { display: grid; border-top: 1px solid var(--gray-700); }
+  .tp-plans li { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) minmax(0, 3fr); gap: .75rem var(--gutter); align-items: center; padding-block: 22px; border-bottom: 1px solid var(--gray-700); }
+  .tp-plans .mono { color: var(--gray-400); }
+  .tp-inc { color: var(--gray-300); }
+  .tp-price { font-family: var(--font-display); font-size: clamp(1.75rem, 3vw, 2.4rem); font-weight: 600; color: var(--lime); text-align: right; }
+  .tp-price--range { font-size: clamp(1.4rem, 2.2vw, 1.9rem); white-space: nowrap; }
+  .tp-fine { display: grid; gap: .75rem; max-width: 72ch; color: var(--gray-300); } .tp-fine .mono { color: var(--gray-400); }
+  .tp-rel { color: var(--gray-300); }
+  .tp-end { padding: 64px 0; margin-top: 32px; background: var(--lime); }
+  .tp-end-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; }
+  .tp-end-in p { color: var(--black); max-width: 56ch; }
+  @media (max-width: 899px) {
+    .tp-case-grid, .tp-more { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 767px) {
+    .tp-hero { padding-top: calc(var(--header-h) + 48px); }
+    .tp-cta .btn, .tp-end .btn { width: 100%; justify-content: center; }
+    .tp-clock li, .tp-plans li { grid-template-columns: 1fr; }
+    .tp-tickrow { display: none; }
+    .tp-when, .tp-price { text-align: left; } .tp-when b { display: inline; }
+    .tp-needs { grid-template-columns: 1fr; }
+  }
+</style>

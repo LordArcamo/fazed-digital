@@ -90,6 +90,12 @@ function pages(): string {
     '/framer, /webflow, /ecommerce: Framer sites, Webflow sites, online stores',
     '/web-design-iligan-city: the local Iligan City page',
     '/australia: Australian work, working hours and US dollar prices',
+    '/usa: working with us from the USA: our hours on US time, US dollar prices, the US phone line',
+    '/web-design-for-contractors: websites for contractors and builders (A Framing Company case)',
+    '/web-design-for-law-firms: law firm websites and client portals (QLD Law Group case)',
+    '/web-design-for-cleaning-companies: cleaning company websites (Cleen & Green case)',
+    '/web-design-for-car-rental: car rental websites and booking systems (8Drive case)',
+    '/web-design-for-clinics: clinic and wellness websites with an admin portal (Canwell case)',
     '/privacy: privacy policy',
   ]);
 }

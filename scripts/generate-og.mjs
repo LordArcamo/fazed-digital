@@ -22,6 +22,7 @@ const OUT = join(ROOT, 'public/og');
 mkdirSync(join(OUT, 'work'), { recursive: true });
 mkdirSync(join(OUT, 'blog'), { recursive: true });
 mkdirSync(join(OUT, 'services'), { recursive: true });
+mkdirSync(join(OUT, 'trade'), { recursive: true });
 await initWasm(readFileSync(join(ROOT, 'node_modules/@resvg/resvg-wasm/index_bg.wasm')));
 const fonts = [
   { name: 'Clash', data: readFileSync(join(ROOT, 'scripts/fonts/ClashDisplay-Semibold.woff')), weight: 600, style: 'normal' },
@@ -117,6 +118,18 @@ for (const [k, o] of Object.entries(pages)) { const out = join(OUT, `${k}.png`);
     const money = (v) => (typeof v === 'object' ? v.usd : v);
     const i = String(SERVICE_NAV.indexOf(s) + 1).padStart(2, '0');
     await render(out, { eyebrow: `Service ${i} / ${String(SERVICE_TOTAL).padStart(2, '0')} · ${s.name}`, title: p.h1[0], meta: `${p.meter.lead} ${money(p.meter.big)} ${p.meter.unit} · ${p.meter.tailPre ? `${p.meter.tailPre} ` : ''}${money(p.meter.tail)}` });
+    n++;
+  }
+}
+
+// market and trade pages: /usa, /web-design-for-<trade> (src/data/trade-pages.ts)
+{
+  const { tradePages } = await import(join(ROOT, 'src/data/trade-pages.ts'));
+  const deps = ['src/data/trade-pages.ts', 'src/data/proof.ts'].map((f) => join(ROOT, f));
+  for (const [slug, p] of Object.entries(tradePages)) {
+    const out = join(OUT, 'trade', `${slug}.png`);
+    if (fresh(out, me, ...deps)) continue;
+    await render(out, p.og);
     n++;
   }
 }
