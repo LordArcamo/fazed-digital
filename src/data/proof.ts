@@ -27,6 +27,7 @@ export const lpTestimonials: { quote: string; name: string; role: string }[] = [
 export const GOOGLE_REVIEWS_URL = 'https://maps.google.com/?cid=12795459600819537603';
 export const googleReviews: { quote: string; name: string; business: string; rating: number; date: string }[] = [
   { quote: 'Built me a really great website, top notch service, highly recommend', name: 'Sam Newell', business: 'Sam Newell Real Estate and Investing', rating: 5, date: '2026-12-09' },
+  { quote: 'Been so helpful with my small creative agency! He made us website and all our requests has been fulfilled! Top notch and honest service!', name: 'Julz Arboleda', business: 'CEO, Dotted Studios', rating: 5, date: '2026-12-09' },
 ];
 
 // LP trust bar: owner confirmed 120+ projects (2026-10-19); the unverified 12+ / 100% on-time / 7x figures were removed
