@@ -6,6 +6,7 @@
   "redirects": [
     { "source": "/sitemap.xml", "destination": "/sitemap-index.xml", "permanent": true },
     { "source": "/halloween", "destination": "/audit", "permanent": false },
+    { "source": "/book", "destination": "https://calendar.google.com/calendar/appointments/schedules/AcZssZ2L1Fs1oTiHh8854mrEVtm_ny4BEhlyi5Pg-jdTsutFOInmrjHh4L-gxqLYqq_eM8pcUqxot6PF", "permanent": false },
     { "source": "/ph", "destination": "/lp/7-day-website/ph", "permanent": true },
     { "source": "/cdn-cgi/l/email-protection", "destination": "/contact", "permanent": true }
   ],
