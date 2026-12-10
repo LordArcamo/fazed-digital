@@ -1,6 +1,7 @@
 ---
 import BlackFriday from '../components/BlackFriday.astro';
-import GoogleReview from '../components/GoogleReview.astro';
+import ReviewsSection from '../components/ReviewsSection.astro';
+import GoogleRating from '../components/GoogleRating.astro';
 import { BLACK_FRIDAY } from '../data/season';
 import { bfPrice } from '../data/offers';
 import Base from '../layouts/Base.astro';
@@ -76,6 +77,7 @@ const schema = [
           <a class="btn btn--lime" href="/contact" data-magnetic data-cursor="GO →">Start a project <span class="arrow" aria-hidden="true">→</span></a>
           <a class="btn btn--ghost" href="/work">See the work</a>
         </div>
+        <GoogleRating class="hero-rate" />
         <p class="mono hero-cue" aria-hidden="true">Scroll · 01 / 09</p>
       </div>
     </section>
@@ -317,7 +319,6 @@ const schema = [
           <ul class="results">
             {results.map((r) => <li class="result rv"><p class="mono">{r.tag}</p><h3 class="t-h3">{r.statement}</h3><p>{r.body}</p><a class="link" href={r.link.href}>{r.link.label}</a></li>)}
           </ul>
-          <GoogleReview class="rv conn-rev" />
           <p class="mono conn-count">{String(caseIndex.length).padStart(2, '0')} cases · {String(countries.length).padStart(2, '0')} countries · Est. 2022</p>
         </div>
       </div>
@@ -327,6 +328,9 @@ const schema = [
         </dl>
       </div>
     </section>
+
+    <!-- [HOME-07b] REVIEWS: real Google reviews, word for word -->
+    <ReviewsSection id="reviews" />
 
     <!-- [HOME-08] PEOPLE -->
     <section class="section people" id="people" data-f="rings" aria-labelledby="ppl-h">
@@ -402,6 +406,7 @@ const schema = [
   .hero-l2 { color: var(--gray-400); }
   .hero-deck { max-width: 36ch; margin-top: 2rem; }
   .hero-cta { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 2.25rem; }
+  .hero-rate { margin-top: 1rem; }
   .hero-cue { position: absolute; bottom: 24px; left: var(--side); }
   @media (max-width: 1023px) {
     /* column: the mark (MarkPoster) grows into the space above the copy */

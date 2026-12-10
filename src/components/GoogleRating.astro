@@ -1,0 +1,26 @@
+---
+// Small "rated on Google" line for the first screen. Rating and count come from src/data/proof.ts googleReviews,
+// so it can never say more than the real reviews do. Stars are drawn (lint-dist bans typed star runs).
+import { googleReviews, GOOGLE_REVIEWS_URL } from '../data/proof';
+interface Props { class?: string }
+const { class: cls = '' } = Astro.props;
+const n = googleReviews.length;
+const avg = n ? googleReviews.reduce((s, r) => s + r.rating, 0) / n : 0;
+const avgTxt = avg.toFixed(1);
+const full = Math.round(avg);
+---
+{n > 0 && (
+  <a class={`g-rate ${cls}`} href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener">
+    <span class="g-rate-stars" aria-hidden="true">{Array.from({ length: 5 }).map((_, i) => <svg viewBox="0 0 20 20" class={i < full ? 'on' : ''}><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z" /></svg>)}</span>
+    <span class="g-rate-txt"><b>{avgTxt}</b> on Google · {n} {n === 1 ? 'review' : 'reviews'}</span>
+    <span class="sr-only"> (opens Google in a new tab)</span>
+  </a>
+)}
+<style>
+  .g-rate { display: inline-flex; align-items: center; flex-wrap: wrap; gap: .4rem .6rem; min-height: 44px; color: var(--gray-200); font-size: .95rem; text-decoration: none; }
+  .g-rate-stars { display: inline-flex; gap: .15rem; }
+  .g-rate-stars svg { width: 1rem; height: 1rem; fill: var(--gray-700); }
+  .g-rate-stars svg.on { fill: var(--lime); }
+  .g-rate b { color: var(--white); font-weight: 700; }
+  .g-rate:hover .g-rate-txt, .g-rate:focus-visible .g-rate-txt { color: var(--white); text-decoration: underline; text-underline-offset: .2em; }
+</style>

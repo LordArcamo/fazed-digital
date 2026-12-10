@@ -1,0 +1,29 @@
+---
+// The Google reviews block as its own section: rating summary, every review word for word, and a button to read them on Google.
+import { googleReviews, GOOGLE_REVIEWS_URL } from '../data/proof';
+import GoogleReview from './GoogleReview.astro';
+interface Props { id?: string; class?: string }
+const { id = 'reviews', class: cls = '' } = Astro.props;
+const n = googleReviews.length;
+const avg = n ? (googleReviews.reduce((s, r) => s + r.rating, 0) / n).toFixed(1) : '';
+---
+{n > 0 && (
+  <section class={`section container revs ${cls}`} id={id} aria-labelledby={`${id}-h`}>
+    <div class="revs-head">
+      <div class="revs-title">
+        <p class="mono revs-eye">Google reviews</p>
+        <h2 id={`${id}-h`} class="t-d2">Rated {avg} on Google.</h2>
+        <p class="revs-sub">From {n} {n === 1 ? 'client' : 'clients'}, word for word. Read {n === 1 ? 'it' : 'them'} on our Google profile.</p>
+      </div>
+      <a class="btn btn--ghost revs-btn" href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener">See our reviews on Google <span class="arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+    </div>
+    <GoogleReview />
+  </section>
+)}
+<style>
+  .revs { display: grid; gap: 2rem; }
+  .revs-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.25rem 2rem; }
+  .revs-title { display: grid; gap: .75rem; }
+  .revs-eye { color: var(--lime); }
+  .revs-sub { color: var(--gray-200); max-width: 46ch; }
+</style>

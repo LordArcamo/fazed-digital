@@ -5,7 +5,8 @@
 // Facts only from proof.ts / offers.ts / lp.ts / cases.ts. Copy: copy/conversion-2026-12/ (local-service-copy, lint 0 FAIL).
 import { Picture } from 'astro:assets';
 import Faq from './Faq.astro';
-import GoogleReview from './GoogleReview.astro';
+import ReviewsSection from './ReviewsSection.astro';
+import GoogleRating from './GoogleRating.astro';
 import LpForm from './LpForm.astro';
 import BlackFriday from './BlackFriday.astro';
 import { BLACK_FRIDAY } from '../data/season';
@@ -77,6 +78,7 @@ const clients = ['A Framing Company', 'Cleen & Green', 'CrateOnScene', 'The Tele
           <a class="btn btn--lime lp-go" href="#get-started" data-magnetic>Get my start date <span class="arrow" aria-hidden="true">→</span></a>
           <a class="link lp-see" href="#pricing">See prices</a>
         </div>
+        <GoogleRating />
         <p class="lp-terms">{FOUNDING ? <Fragment>From <b>{FOUNDING_PH.price}</b> for our first {FOUNDING_PH.spots} clients (usually {FOUNDING_PH.standard}) · No payment until you approve the quote · Your domain, in your name · Pay by GCash, Maya or bank</Fragment> : php ? <Fragment>From <b>{st.price}</b>, one fixed price · No payment until you approve the quote · Your domain, in your name · Pay by GCash, Maya or bank</Fragment> : <Fragment>From <b>{st.price}</b>, one fixed price · No payment until you approve the quote · Your domain, in your name</Fragment>}</p>
       </div>
       <figure class="lp-shot">
@@ -131,11 +133,12 @@ const clients = ['A Framing Company', 'Cleen & Green', 'CrateOnScene', 'The Tele
     <a class="btn btn--lime" href="#get-started">Get my start date <span class="arrow" aria-hidden="true">→</span></a>
   </section>
 
+  <ReviewsSection id="reviews" />
+
   <!-- 6 · Proof: real sites, one line each -->
   <section class="section container lp-proof" aria-labelledby="rv-h">
     <h2 id="rv-h" class="t-d2">Real clients, <span class="dim">live sites.</span></h2>
     <p class="lp-sub">{php ? 'Real sites, live now. Type any address into your phone and look for yourself.' : 'We’re a small studio in Iligan City, led by our founder, Lord Arcamo. We work Monday to Friday, 8:30am to 5pm Philippine time: that’s late morning to evening in Sydney, and overnight in New York. A real person replies within one business day.'}</p>
-    <GoogleReview />
     <ul class="lp-3 lp-res">{work.map((w) => <li><Picture src={workImages[w.slug]} formats={['avif', 'webp']} widths={[480, 800]} sizes="(max-width: 1023px) 92vw, 30vw" alt={`${w.h} website, designed and built by Fazed Digital`} loading="lazy" decoding="async" /><p class="mono">{w.tag}</p><h3 class="t-h3">{w.h}</h3><p>{w.b}</p></li>)}</ul>
     <a class="btn btn--lime" href="#get-started">Get my start date <span class="arrow" aria-hidden="true">→</span></a>
   </section>
