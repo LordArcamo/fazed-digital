@@ -38,6 +38,8 @@ p { text-wrap: pretty; }
 .t-mega { font-size: var(--fs-mega); line-height: .85; letter-spacing: -.035em; font-weight: 600; }
 .t-d1 { font-size: var(--fs-d1); line-height: .9; letter-spacing: -.03em; font-weight: 600; }
 .t-d2 { font-size: var(--fs-d2); line-height: .95; letter-spacing: -.02em; font-weight: 600; }
+/* a heading in a side column (FAQ, audit): sized to its column so it holds two or three lines, never one word a line. Its wrapper sets container-type: inline-size. */
+.side-h { font-size: clamp(2rem, 10.5cqi, var(--fs-d2)); }
 .t-h3 { font-size: var(--fs-h3); line-height: 1.15; letter-spacing: -.01em; font-weight: 600; }
 .t-body-l { font-size: var(--fs-body-l); line-height: 1.55; color: var(--gray-300); }
 .t-mono, .mono { font-family: var(--font-mono); font-size: var(--fs-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--gray-400); line-height: 1.6; }

@@ -101,7 +101,7 @@ const schema = [
 
   <section class="section s-faq" id="faq" data-f="lattice" aria-labelledby="faq-h">
     <div class="container s-faq-in">
-      <div><p class="mono">FAQ · {String(serviceFaq.length).padStart(2, '0')}</p><h2 id="faq-h" class="t-d2">Questions about working with us</h2></div>
+      <div><p class="mono">FAQ · {String(serviceFaq.length).padStart(2, '0')}</p><h2 id="faq-h" class="t-d2 side-h">Questions about working with us</h2></div>
       <Faq items={serviceFaq} id="sfaq" />
     </div>
   </section>
@@ -195,7 +195,7 @@ const schema = [
   .s-svcs a { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; color: var(--gray-300); }
   .s-svcs a:hover, .s-svcs a:focus-visible { color: var(--lime); }
   .s-faq-in { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gutter); row-gap: 2rem; }
-  .s-faq-in > div:first-child { grid-column: 1 / span 4; display: grid; gap: 1rem; align-content: start; }
+  .s-faq-in > div:first-child { container-type: inline-size; grid-column: 1 / span 4; display: grid; gap: 1rem; align-content: start; }
   .s-faq-in > :global(.faq) { grid-column: 6 / span 7; }
   .s-end { text-align: center; }
   .s-end-in { display: grid; gap: 1.5rem; justify-items: center; position: relative; padding-top: 96px; }

@@ -219,7 +219,7 @@ const schema = [
 
     <section class="sv-sec sv-faq" id="faq" data-f="lattice" aria-labelledby="faq-h">
       <div class="container sv-faq-in">
-        <div class="sv-faq-hd"><p class="mono">FAQ · {pad2(page.faq.length)}</p><h2 id="faq-h" class="t-d2">Questions about {faqH[slug]}</h2></div>
+        <div class="sv-faq-hd"><p class="mono">FAQ · {pad2(page.faq.length)}</p><h2 id="faq-h" class="t-d2 side-h">Questions about {faqH[slug]}</h2></div>
         <Faq items={page.faq} id="svfaq" />
         <div class="sv-read">
           <h2 class="mono">Read before your call</h2>
@@ -406,7 +406,7 @@ const schema = [
   .sv-price-sub { max-width: 68ch; color: var(--gray-300); }
   /* FAQ + read before your call */
   .sv-faq-in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gut); row-gap: 2rem; }
-  .sv-faq-hd { grid-column: 1 / span 4; display: grid; gap: 1rem; align-content: start; }
+  .sv-faq-hd { container-type: inline-size; grid-column: 1 / span 4; display: grid; gap: 1rem; align-content: start; }
   .sv-faq-in > :global(.faq) { grid-column: 6 / span 7; }
   .sv-read { grid-column: 1 / -1; margin-top: 4rem; }
   .sv-read h2 { font-weight: 400; margin-bottom: 1rem; }

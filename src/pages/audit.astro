@@ -61,7 +61,7 @@ const schema = [
     <section class="container au-sec au-checks" aria-labelledby="ck-h">
       <div class="au-sec-hd">
         <p class="mono">What we look at</p>
-        <h2 id="ck-h" class="t-d2">Three questions. <span class="dim">Straight answers.</span></h2>
+        <h2 id="ck-h" class="t-d2 side-h">Three questions. <span class="dim">Straight answers.</span></h2>
       </div>
       <ol class="au-rows">{checks.map(([k, t, b], i) => (
         <li class="au-row rv">
@@ -104,7 +104,7 @@ const schema = [
     <section class="container au-sec au-proof" aria-labelledby="pr-h">
       <div class="au-sec-hd">
         <p class="mono">Client results</p>
-        <h2 id="pr-h" class="t-d2">Real clients. <span class="dim">Real results.</span></h2>
+        <h2 id="pr-h" class="t-d2 side-h">Real clients. <span class="dim">Real results.</span></h2>
       </div>
       <ul class="au-res">{results.map((r) => <li class="rv"><div class="au-res-h"><p class="mono">{r.tag}</p><h3 class="t-h3">{r.statement}</h3></div><p>{r.body}</p></li>)}</ul>
     </section>
@@ -200,7 +200,7 @@ const schema = [
 
   /* tighter rhythm than the site's 192px .section: this page is one scroll to a booking */
   .au-sec { position: relative; display: grid; gap: 2rem; padding-block: clamp(48px, 5.5vw, 88px); }
-  .au-sec-hd { display: grid; gap: .75rem; }
+  .au-sec-hd { display: grid; gap: .75rem; container-type: inline-size; }
   .au-n { color: var(--lime); }
 
   /* What we look at: each check gets a small drawing of the thing we actually test */

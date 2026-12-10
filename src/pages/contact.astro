@@ -71,7 +71,10 @@ const schema = [
   .ct-brief { grid-area: brief; position: relative; z-index: 1; }
   .ct-side { grid-area: side; display: grid; gap: .9rem; }
   .ct-ring { z-index: -1; }
-  .ct-in h1 { max-width: none; }
+  /* the headline is sized to its column, not the window: two lines at every width, so it never stacks word by word beside the form */
+  .ct-head { container-type: inline-size; }
+  .ct-in h1 { max-width: none; font-size: clamp(2.5rem, 17cqi, 5.75rem); }
+  .ct-in h1 .h-l1, .ct-in h1 .h-l2 { white-space: nowrap; }
   /* two-line rhythm like home: line 2 in gray-400 */
   .ct-in h1 .h-l1, .ct-in h1 .h-l2 { display: block; } .ct-in h1 .h-l2 { color: var(--gray-400); }
   .ct-deck { grid-area: deck; max-width: 52ch; font-size: var(--fs-body); }

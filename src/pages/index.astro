@@ -357,7 +357,7 @@ const schema = [
       <div class="container hfaq-in">
         <div>
           <p class="mono rv">FAQ · {String(homeFaq.length).padStart(2, '0')}</p>
-          <h2 id="hfaq-h" class="t-d2 rv">Questions owners ask first</h2>
+          <h2 id="hfaq-h" class="t-d2 side-h rv">Questions owners ask first</h2>
           <a class="link" href="/services#faq">More answers</a>
         </div>
         <Faq items={homeFaq} id="hfaq" />
@@ -728,7 +728,7 @@ const schema = [
   .people-in > div { grid-column: 1 / span 5; display: grid; gap: 1.25rem; justify-items: start; }
   .people-intro { max-width: 42ch; }
   .hfaq-in { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gutter); row-gap: 2rem; }
-  .hfaq-in > div:first-child { grid-column: 1 / span 4; display: grid; gap: 1rem; align-content: start; justify-items: start; }
+  .hfaq-in > div:first-child { container-type: inline-size; grid-column: 1 / span 4; display: grid; gap: 1rem; align-content: start; justify-items: start; }
   .hfaq-in > :global(.faq) { grid-column: 6 / span 7; }
   @media (max-width: 1023px) { .hfaq-in > :global(*) { grid-column: 1 / -1 !important; } }
   .ppl { grid-column: 7 / span 6; display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); }
