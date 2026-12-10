@@ -109,7 +109,7 @@ export const servicePages: Record<string, ServicePage> = {
   /* ── 01 Web design & development · copy/service-pages/web-design.md ──────────────────────────────── */
   'web-design': {
     id: 'web',
-    title: 'Custom Web Design & Development Services | Fazed Digital',
+    title: 'Web Design Philippines: Custom Small Business Websites | Fazed',
     description: `Custom websites, never templates, in WordPress, Astro, Next.js or Webflow. 7-day sites from ${U.starter}; custom builds ${range}. You own everything.`,
     crumb: 'Web design', name: 'Web design & development',
     h1: ['Web design & development.', 'A website that brings in enquiries.'],
@@ -259,7 +259,7 @@ export const servicePages: Record<string, ServicePage> = {
   /* ── 03 SEO and AI search · copy/service-pages/seo.md ──────────────────────────────────────────────── */
   seo: {
     id: 'seo',
-    title: 'SEO & AI Search Services for Small Businesses | Fazed',
+    title: 'SEO Services Philippines: Google & AI Search | Fazed Digital',
     description: 'Technical SEO, keywords, on-page work, local SEO and visibility in ChatGPT and Google AI answers. Setup takes about a month. Plain-English monthly reports.',
     crumb: 'SEO', name: 'SEO and AI search',
     h1: ['SEO and AI search.', 'Get found on Google and in AI answers.'],
@@ -493,7 +493,7 @@ export const servicePages: Record<string, ServicePage> = {
   /* ── 02 AI automation (renamed from Automations 5 Dec 2026; copy: reports/AI automation and Meta ads copy.md) · was copy/service-pages/automations.md ────────────────────────────────────────────── */
   automations: {
     id: 'automations',
-    title: 'AI Automation for Small Businesses: Chat & Leads | Fazed',
+    title: 'AI Automation Philippines: Chatbots & Lead Follow-Up | Fazed',
     description: `AI chat that answers enquiries, captures leads and follows up, built on your own accounts with n8n, Zapier, Make or HubSpot. One automation from ${A.single.usd}.`,
     crumb: 'AI automation', name: 'AI automation',
     h1: ['AI automation.', 'Enquiries answered at 2 a.m.'],
@@ -599,7 +599,7 @@ export const servicePages: Record<string, ServicePage> = {
   // and its ads, Nov 2026) and our own reels (organic plays, never called ad results).
   'meta-ads': {
     id: 'ads',
-    title: 'Meta Ads Management: Facebook & Instagram Ads | Fazed',
+    title: 'Facebook Ads Management Philippines: Meta Ads | Fazed Digital',
     description: `Facebook and Instagram ads for small businesses: Pixel and Conversions API, ads made from your own photos, a landing page and weekly changes. ${perMonth(MA.usd)} a month.`,
     crumb: 'Meta ads', name: 'Meta ads management',
     h1: ['Meta ads management.', 'Built for enquiries, not likes.'],
@@ -687,7 +687,7 @@ export const servicePages: Record<string, ServicePage> = {
   /* ── 07 Social media management · copy/service-pages/social-media-management.md ────────────────────── */
   'social-media-management': {
     id: 'social',
-    title: 'Social Media Management for Small Businesses | Fazed',
+    title: 'Social Media Management Philippines | Fazed Digital',
     description: `Designed posts, short videos, captions and scheduling across your platforms, from your own photos and footage. Plans from ${perMonth(S.starter.usd)} a month, 3-month minimum.`,
     crumb: 'Social media', name: 'Social media management',
     h1: ['Social media management.', 'Your pages, handled every week.'],
