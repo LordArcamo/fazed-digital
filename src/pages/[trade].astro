@@ -9,7 +9,8 @@ import Crumbs from '../components/Crumbs.astro';
 import GoogleReview from '../components/GoogleReview.astro';
 import { tradePages, usClock, type TradePage } from '../data/trade-pages';
 import { caseIndex } from '../data/cases';
-import { workImages } from '../data/images';
+import { workImages, nocodeImages } from '../data/images';
+import { builds, NOCODE_LABEL } from '../data/nocode';
 import { lpPlans } from '../data/lp';
 import { prices, capsCopy } from '../data/proof';
 import { SITE_URL, NAP } from '../data/site';
@@ -23,7 +24,11 @@ const { trade } = Astro.params as { trade: string };
 const page: TradePage = tradePages[trade];
 const path = `/${trade}`, url = SITE_URL + path;
 const kase = (s: string) => { const c = caseIndex.find((x) => x.slug === s); if (!c) throw new Error(`trade page ${trade}: no case ${s}`); return c; };
-const [main, ...more] = page.cases.map((c) => ({ ...c, k: kase(c.slug) }));
+const concept = (id: string) => { const n = builds.find((x) => x.id === id); if (!n) throw new Error(`trade page ${trade}: no concept ${id}`); return n; };
+if (page.cases[0].concept) throw new Error(`trade page ${trade}: the main proof must be a client case`);
+const [main0, ...rest] = page.cases;
+const main = { ...main0, k: kase(main0.slug) };
+const more = rest.map((c) => (c.concept ? { ...c, n: concept(c.concept), k: undefined } : { ...c, n: undefined, k: kase(c.slug) }));
 const plans = lpPlans('usd');
 const P = prices.usd;
 
@@ -41,7 +46,7 @@ const schema = [
           { '@type': 'Offer', name: page.price.split!.offer, priceSpecification: { '@type': 'PriceSpecification', minPrice: 5000, maxPrice: 20000, priceCurrency: 'USD' }, url },
         ],
     },
-    subjectOf: page.cases.map((c) => ({ '@type': 'CreativeWork', name: `${kase(c.slug).title} case study`, url: `${SITE_URL}/work/${c.slug}`, creator: ORG_REF })),
+    subjectOf: page.cases.filter((c) => !c.concept).map((c) => ({ '@type': 'CreativeWork', name: `${kase(c.slug).title} case study`, url: `${SITE_URL}/work/${c.slug}`, creator: ORG_REF })),
   },
   faqPage(page.faq),
   crumbs([[page.crumb, path]]),
@@ -103,10 +108,15 @@ const schema = [
             <p class="tp-links"><a class="link" href={`/work/${main.slug}`}>Read the {main.k.title} case study <span aria-hidden="true">→</span></a>{main.k.liveLabel && <a class="link" href={main.k.liveUrl} target="_blank" rel="noopener">{main.k.liveLabel}<span class="sr-only"> (opens in a new tab)</span></a>}</p>
           </div>
         </div>
-        {more.map((c) => (
+        {more.map((c) => c.n ? (
           <div class="tp-more rv">
-            <a class="tp-more-shot" href={`/work/${c.slug}`}><Picture src={workImages[c.slug]} formats={['avif', 'webp']} widths={[480, 800]} sizes="(max-width: 899px) 92vw, 30vw" alt={c.k.alt} loading="lazy" decoding="async" /></a>
-            <div><p class="mono tp-more-eye">{c.eyebrow}</p><h3 class="t-h3">{c.h2[0]} <span class="dim">{c.h2[1]}</span></h3>{c.body.map((p) => <p>{p}</p>)}<a class="link" href={`/work/${c.slug}`}>Read the {c.k.title} case study <span aria-hidden="true">→</span></a></div>
+            <a class="tp-more-shot" href={c.n.url} target="_blank" rel="noopener"><Picture src={nocodeImages[c.n.id]} formats={['avif', 'webp']} widths={[480, 800]} sizes="(max-width: 899px) 92vw, 30vw" alt={c.n.alt} loading="lazy" decoding="async" /><span class="sr-only"> (opens in a new tab)</span></a>
+            <div><p class="mono tp-more-eye">{c.eyebrow}</p><h3 class="t-h3">{c.h2[0]} <span class="dim">{c.h2[1]}</span></h3>{c.body.map((p) => <p>{p}</p>)}<p class="mono tp-concept">{NOCODE_LABEL}. Built by our team in Framer, not client work.</p><p class="tp-links"><a class="link" href={c.n.url} target="_blank" rel="noopener">Open the {c.n.brand} concept<span class="sr-only"> (opens in a new tab)</span></a><a class="link" href="/framer">More Framer concept sites <span aria-hidden="true">→</span></a></p></div>
+          </div>
+        ) : (
+          <div class="tp-more rv">
+            <a class="tp-more-shot" href={`/work/${c.slug}`}><Picture src={workImages[c.slug]} formats={['avif', 'webp']} widths={[480, 800]} sizes="(max-width: 899px) 92vw, 30vw" alt={c.k!.alt} loading="lazy" decoding="async" /></a>
+            <div><p class="mono tp-more-eye">{c.eyebrow}</p><h3 class="t-h3">{c.h2[0]} <span class="dim">{c.h2[1]}</span></h3>{c.body.map((p) => <p>{p}</p>)}<a class="link" href={`/work/${c.slug}`}>Read the {c.k!.title} case study <span aria-hidden="true">→</span></a></div>
           </div>
         ))}
       </div>
@@ -200,6 +210,7 @@ const schema = [
   .tp-links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
   .tp-more { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 1.5rem var(--gutter); align-items: center; padding-top: 2rem; border-top: 1px solid var(--gray-700); }
   .tp-more > div { display: grid; gap: .75rem; justify-items: start; } .tp-more p { color: var(--gray-300); max-width: 60ch; }
+  .tp-concept { color: var(--gray-300) !important; font-size: 12px; letter-spacing: .08em; border-left: 2px solid var(--lime); padding-left: .75rem; }
   .tp-more-eye { color: var(--lime) !important; font-size: 12px; letter-spacing: .1em; }
   .tp-more-shot :global(img) { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border: 1px solid var(--gray-700); border-radius: 10px; }
 

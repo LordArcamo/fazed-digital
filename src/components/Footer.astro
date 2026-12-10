@@ -4,7 +4,7 @@ import { SERVICE_NAV, serviceHref } from '../data/service-nav';
 // Services: each label links to its page once it is live, else to its /services chapter (service-nav.ts)
 const cols = [
   { h: 'Services', links: SERVICE_NAV.map((s) => [s.short, serviceHref(s.id)]) },
-  { h: 'Websites', links: [['7-day website', '/lp/7-day-website'], ['7-day website (₱)', '/lp/7-day-website/ph'], ['Framer websites', '/framer'], ['Webflow websites', '/webflow'], ['E-commerce websites', '/ecommerce'], ['For contractors', '/web-design-for-contractors'], ['For law firms', '/web-design-for-law-firms'], ['For cleaning companies', '/web-design-for-cleaning-companies'], ['For car rental', '/web-design-for-car-rental'], ['For clinics', '/web-design-for-clinics'], ['Free website check', '/audit']] },
+  { h: 'Websites', links: [['7-day website', '/lp/7-day-website'], ['7-day website (₱)', '/lp/7-day-website/ph'], ['Framer websites', '/framer'], ['Webflow websites', '/webflow'], ['E-commerce websites', '/ecommerce'], ['For contractors', '/web-design-for-contractors'], ['For roofers', '/web-design-for-roofers'], ['For plumbers', '/web-design-for-plumbers'], ['For electricians', '/web-design-for-electricians'], ['For law firms', '/web-design-for-law-firms'], ['For cleaning companies', '/web-design-for-cleaning-companies'], ['For car rental', '/web-design-for-car-rental'], ['For clinics', '/web-design-for-clinics'], ['Free website check', '/audit']] },
   { h: 'Studio', links: [['About', '/about'], ['Work', '/work'], ['Lab', '/lab'], ['Blog', '/blog'], ['Contact', '/contact'], ['Web design in Iligan', '/web-design-iligan-city'], ['Web design for Australia', '/australia'], ['Web design for the USA', '/usa']] },
 ];
 const here = Astro.url.pathname.replace(/\/$/, '');

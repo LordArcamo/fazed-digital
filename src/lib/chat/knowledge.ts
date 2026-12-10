@@ -96,6 +96,9 @@ function pages(): string {
     '/web-design-for-cleaning-companies: cleaning company websites (Cleen & Green case)',
     '/web-design-for-car-rental: car rental websites and booking systems (8Drive case)',
     '/web-design-for-clinics: clinic and wellness websites with an admin portal (Canwell case)',
+    '/web-design-for-roofers: roofing company websites (A Framing Company case, whose third trade is roofing)',
+    '/web-design-for-plumbers: plumber websites (A Framing Company case + Tap & Switch Framer concept)',
+    '/web-design-for-electricians: electrician websites (A Framing Company case + Tap & Switch Framer concept)',
     '/privacy: privacy policy',
   ]);
 }

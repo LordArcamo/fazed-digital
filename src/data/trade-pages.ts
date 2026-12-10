@@ -9,7 +9,9 @@ import { prices } from './proof.ts';
 import { NAP } from './site.ts';
 
 type Pair = [string, string];
-export interface TradeCase { slug: string; eyebrow: string; h2: Pair; body: string[]; built: string[]; changed: string }
+/** a client case (slug = cases.ts) or, with `concept`, a Fazed concept site for a fictional brand (nocode.ts id): always
+ *  labelled as a concept, never client work or results, and never the main proof on its own */
+export interface TradeCase { slug: string; concept?: string; /* slug: '' for a concept */ eyebrow: string; h2: Pair; body: string[]; built: string[]; changed: string }
 export interface TradePage {
   title: string; description: string; crumb: string;
   /** Service schema */
@@ -175,7 +177,7 @@ const pages: Record<string, TradePage> = {
     areaServed: ['United States', 'Australia', 'Philippines'],
     eyebrow: 'For law firm partners and practice managers',
     h1: ['Law firm website design.', 'A site and a portal clients use.'],
-    lead: 'We design law firm websites and build the client portals behind them. For QLD Law Group, a Queensland firm, we delivered a website, a secure client portal and an iOS and Android app in 14 weeks. We haven’t built for a US law firm yet, and we’d rather say that up front.',
+    lead: 'We design law firm websites and build the client portals behind them. For QLD Law Group, a Queensland firm, we delivered a website, a secure client portal and an iOS and Android app in 14 weeks. Practice websites start at {starter}.',
     ghost: 'See the QLD Law Group build',
     needs: {
       eyebrow: 'Five jobs, in order', h2: ['What a law firm site', 'must do.'],
@@ -204,7 +206,7 @@ const pages: Record<string, TradePage> = {
     faq: [
       { q: 'How much does a law firm website cost compared with a portal?', a: 'A practice website starts at {starter} for 5 pages, or {growth} for 8 pages with a blog. A portal or app is custom, in the {customRange} range, and the price depends on the products you need and what the portal must do.' },
       { q: 'Do you build client portals?', a: 'Yes. QLD Law Group’s portal lets clients follow matter progress, upload documents and message their lawyer. It’s a secure client portal, built to the firm’s workflow.' },
-      { q: 'Have you worked with US law firms?', a: 'No. Our law firm client, QLD Law Group, is in Queensland, Australia. We work with US small businesses on other projects, and we’ll tell you plainly where our legal experience ends.' },
+      { q: 'What does a practice website include?', a: 'On the {starter} package: 5 custom-designed pages, a mobile layout, on-page SEO setup, a contact form and 2 revision rounds. {growth} adds 8 pages and a blog for legal updates, and {pro} covers 10 or more pages.' },
       { q: 'How long does a law firm build take?', a: 'A practice website on a package launches in 7 business days from Day 1. A website, portal and app together took 14 weeks for QLD Law Group.' },
       { q: 'Can clients use it on their phone?', a: 'Yes. QLD Law Group’s portal works in a browser and as an iOS and Android app, so a client can check status without calling the office.' },
     ],
@@ -367,6 +369,161 @@ const pages: Record<string, TradePage> = {
     ],
     end: { h: 'Start with what you have.', body: 'Tell us what your team still does by hand, or send the site you have. In 15 minutes on Google Meet, we’ll say what to build first.', label: 'Book my free 15-minute website check' },
     og: { eyebrow: 'Clinic and wellness websites · Case: Canwell', title: 'Clinic website design with an admin portal.', meta: 'Public site · Admin portal · From {starter}' },
+  },
+  'web-design-for-roofers': {
+    title: 'Roofing Website Design That Gets the Call | Fazed Digital',
+    description: 'Roofing website design with a tap-to-call button, a photo gallery and a page per job type. Built for a Utah framing and roofing contractor. From {starter}.',
+    crumb: 'Websites for roofers', name: 'Roofing website design', serviceType: 'Roofing company website design',
+    areaServed: ['United States', 'Australia', 'Philippines'],
+    eyebrow: 'For roofers and roofing companies · English-speaking markets',
+    h1: ['Roofing website design.', 'Get found. Get the call.'],
+    lead: 'Roofing website design comes down to one moment: a homeowner looks at a ceiling stain or a loose ridge cap, searches on a phone and picks who to ring. A roofer website should win that moment with a big call button, real photos and a clear service area. Packages for a roofing company website start at {starter}.',
+    ghost: 'See the Utah trade site',
+    needs: {
+      eyebrow: 'Before the phone rings', h2: ['What a roofer site', 'needs.'],
+      items: [
+        { t: 'A call button that stays put', d: 'On a phone, the number should sit on screen while the visitor scrolls. Nobody wants to hunt for it with a leak over their head.' },
+        { t: 'Real roofs, photographed', d: 'Photos of your own jobs, taken from the ground and from the ridge. Stock shingles tell a homeowner nothing about who will turn up.' },
+        { t: 'One page per job type', d: 'Re-roofs, repairs, metal and flat roofs are different searches with different worries. Each deserves its own page, in your words.' },
+        { t: 'The towns you cover', d: 'List them. A homeowner two towns over should be able to tell in a glance whether you come out to them.' },
+        { t: 'Reviews beside the quote button', d: 'A short line from a past customer, right where the visitor decides, beats a wall of praise on a page nobody opens.' },
+        { t: 'Quick on a weak signal', d: 'Some people check from the yard or the attic, where signal can be thin. Small images and a light page mean it opens before they give up.' },
+      ],
+    },
+    cases: [{
+      slug: '01', eyebrow: 'Roofing in the real world · Utah', h2: ['A roofing page,', 'inside a trade site.'],
+      body: ['A Framing Company is a Utah framing contractor. Wood framing and concrete are two of its trades, and roofing is the third. On the site we built, roofing has its own service page, so a visitor who needs a roof lands on a page about roofs.', 'That page sits beside a gallery of finished builds across Utah, so the work does the talking.'],
+      built: ['A dedicated roofing service page, next to framing and concrete', 'A gallery of completed Utah projects for visitors to scroll through', 'Past-client testimonials near the points where people decide', 'WordPress pages the crew edits without calling a developer'],
+      changed: 'A site the company now uses when it pitches for work. Not long after launch, enquiries from contractors and developers rose, and some of them came through search.',
+    }],
+    reviews: { eyebrow: 'Google reviews', h2: ['In their', 'own words.'], lead: 'Two Google reviews, one from a US real estate and investing business and one from a Philippine design studio. They describe working with us, so read them as a note on the process and the people.' },
+    price: {
+      eyebrow: 'Price and timeline', h2: ['Price', 'and timing.'], plans: 'seven',
+      body: ['Most roofing company websites fit a 7-day package. {starter} covers 5 pages and 2 revision rounds, {growth} adds a blog and 8 pages, and {pro} is for 10 or more.', 'The clock starts when your content is in on Day 1, and we need feedback within 24 hours at each review. If we miss it on our side, you get 20% off. A bigger project, like the Utah build, ran 6 weeks and is quoted once we know what you need.'],
+    },
+    also: { label: 'Compare the 7-day packages', href: '/lp/7-day-website' },
+    faqH: 'Questions roofers ask.',
+    faq: [
+      { q: 'How much does a roofer website cost?', a: '{starter} for 5 pages with a quote form and 2 revision rounds, or {growth} for 8 pages with a blog. Extra pages cost {page} each and care plans start from {care}. Larger custom work is {customRange}.' },
+      { q: 'Do I need a separate page for every kind of roof?', a: 'Not for every kind, but for each job you want more of. Someone searching for a roof repair and someone replacing a whole roof worry about different things, so give each a page.' },
+      { q: 'Can I update the photos myself?', a: 'Yes, if the site is on WordPress. The Utah contractor’s team adds projects and edits pages on its own. Fresh photos after each job keep the gallery honest.' },
+      { q: 'Can you promise me a Google ranking?', a: 'No one can promise that, and we won’t. A clear page per job and your towns spelled out give search something to work with. Local ranking also leans on your Google Business Profile and reviews.' },
+      { q: 'Where are you based?', a: 'Iligan City, Philippines. We work online with clients in the USA, Australia and the Philippines, and set up calls at an hour that works on both ends.' },
+    ],
+    related: [
+      { href: '/work/01', label: 'How we built A Framing Company’s roofing page' },
+      { href: '/web-design-for-contractors', label: 'Websites for contractors' },
+      { href: '/blog/local-seo-small-business-guide', label: 'Local SEO for small business' },
+      { href: '/services/web-design', label: 'Web design, start to finish' },
+    ],
+    end: { h: 'Let’s look at your roof pages.', body: 'Send your site link, or tell us there isn’t one. In 15 minutes on Google Meet we’ll show you what a homeowner sees first and what we’d fix.', label: 'Book my free 15-minute website check' },
+    og: { eyebrow: 'Roofing websites · Case: A Framing Company, Utah', title: 'Roofing website design. Get the call.', meta: 'Call button · Photo gallery · From {starter}' },
+  },
+
+  'web-design-for-plumbers': {
+    title: 'Plumber Website Design That Gets You Calls | Fazed Digital',
+    description: 'Plumber website design built around tap-to-call, your service area and photos of finished jobs. A real trade client and a concept site. From {starter}.',
+    crumb: 'Websites for plumbers', name: 'Plumber website design', serviceType: 'Plumbing company website design',
+    areaServed: ['United States', 'Australia', 'Philippines'],
+    eyebrow: 'For plumbers and plumbing companies · English-speaking markets',
+    h1: ['Plumber website design.', 'Make the call button obvious.'],
+    lead: 'Plumber website design starts with the worst moment of someone’s day: water on the kitchen floor, a drain that won’t clear, a phone in one hand. A plumbing website has to let them ring you in one tap and see that you cover their area. Plumbing company websites from us start at {starter}.',
+    ghost: 'See the trade site we built',
+    needs: {
+      eyebrow: 'For the wet-floor search', h2: ['What a plumber site', 'needs.'],
+      items: [
+        { t: 'Tap to call, everywhere', d: 'A number in the header, one in the middle of the page and one at the bottom, each a single tap on a phone. Anyone searching in a panic won’t copy digits.' },
+        { t: 'Your areas, named', d: 'Suburbs, towns or postcodes, in plain text. Someone with a burst pipe wants to know fast whether you come to their street.' },
+        { t: 'The job, shown', d: 'Before-and-after photos of real repairs show what you do better than a paragraph about quality.' },
+        { t: 'Pages by problem', d: 'Leaking taps, blocked drains and hot water systems are separate worries. A page for each lets people land on their own problem.' },
+        { t: 'A form for the quiet hours', d: 'Not everyone can ring. A short form that asks what’s wrong and where lets them reach you anyway, and tells them when to expect a reply.' },
+        { t: 'Light enough for a basement', d: 'Signal under a house or in a laundry room can be patchy. Keep images small and the page quick.' },
+      ],
+    },
+    cases: [
+      {
+        slug: '01', eyebrow: 'A real trade client · Utah', h2: ['A trade client,', 'a site that proves it.'],
+        body: ['A Framing Company is a Utah contractor with three trades: wood framing, concrete and roofing. With no portfolio on the old site, sharper-looking competitors kept winning the bids. We rebuilt it on WordPress in 6 weeks.', 'The lesson carries over to any trade: people look at your work first, and the site is where they look.'],
+        built: ['A service page for each of the company’s three trades', 'A project gallery that shows finished work, not promises', 'Testimonials set where a visitor is making up their mind', 'A layout that reads well on a phone, built for people on the move'],
+        changed: 'The site became something the company points to in a pitch. After launch, enquiries from contractors and developers went up, with some arriving from search.',
+      },
+      { slug: '', concept: 'tapswitch', eyebrow: 'Concept · Plumber and electrician', h2: ['Tap & Switch,', 'built for the urgent call.'], body: ['Tap & Switch is a fictional plumber and electrician brand we built in Framer as a concept. It has a big tap-to-call button, a before-and-after slider of recent jobs you can drag, and suburb chips that show the service area at a glance.'], built: [], changed: '' },
+    ],
+    reviews: { eyebrow: 'Google reviews', h2: ['From people', 'we’ve built for.'], lead: 'Here are two Google reviews: a US real estate and investing business owner and the head of a Philippine branding studio. They’re about how we work with clients, so treat them as that.' },
+    price: {
+      eyebrow: 'Price and timeline', h2: ['What it', 'costs.'], plans: 'seven',
+      body: ['A plumbing company website works well as a 7-day package. {starter} gives you 5 pages and 2 revision rounds. {growth} is 8 pages plus a blog, and {pro} is 10 pages or more.', 'The week begins once we have your details and photos on Day 1, and we ask for feedback inside 24 hours at each review. Miss it on our side and you get 20% off. A larger build, like the Utah contractor’s, took 6 weeks.'],
+    },
+    also: { label: 'See the three 7-day packages', href: '/lp/7-day-website' },
+    faqH: 'Questions plumbers ask.',
+    faq: [
+      { q: 'How much does a plumbing website cost?', a: '{starter} for a 5-page site with a contact form and 2 revision rounds, {growth} for 8 pages and a blog. Each extra page is {page}, care plans start from {care}, and custom systems run {customRange}.' },
+      { q: 'Can the site take after-hours messages?', a: 'It can take a message at any hour through a form, and you reply when you’re free. Whether you answer at night is up to you, and your site should only say what you really do.' },
+      { q: 'Do I need a page for every suburb?', a: 'Usually not. List the areas you serve on one clear page first. Add a page for a suburb only when you can say something real about work there.' },
+      { q: 'How do I show my work?', a: 'With photos of finished jobs, ideally before and after. We built a slider for the Tap & Switch concept so visitors can drag between the two.' },
+      { q: 'Do you work with plumbers outside the Philippines?', a: 'Our clients are in the USA, Australia and the Philippines, and we work online from Iligan City. When a call helps, we pick a time that fits your day and ours.' },
+    ],
+    related: [
+      { href: '/work/01', label: 'A Framing Company: the full case' },
+      { href: '/framer', label: 'More Framer concept sites' },
+      { href: '/blog/tradie-websites-australia', label: 'Tradie websites in Australia' },
+      { href: '/blog/contact-page-design', label: 'Contact page design that gets used' },
+    ],
+    end: { h: 'Start with a quick check.', body: 'Share your current site, or say you don’t have one. On a 15-minute Google Meet call we’ll tap through it as a stressed customer would and tell you what we find.', label: 'Book my free 15-minute website check' },
+    og: { eyebrow: 'Plumber websites · A Framing Company · Tap & Switch concept', title: 'Plumber website design. Tap to call.', meta: 'Call button · Service area · From {starter}' },
+  },
+
+  'web-design-for-electricians': {
+    title: 'Electrician Website Design That Builds Trust | Fazed Digital',
+    description: 'Electrician website design that puts your license, your work and your service area up front. Built for a Utah trade client, plus a concept. From {starter}.',
+    crumb: 'Websites for electricians', name: 'Electrician website design', serviceType: 'Electrical contractor website design',
+    areaServed: ['United States', 'Australia', 'Philippines'],
+    eyebrow: 'For electricians and electrical contractors · English-speaking markets',
+    h1: ['Electrician website design.', 'Show you’re the safe choice.'],
+    lead: 'Electrician website design is mostly about trust. People let you into their walls and their fuse boards, so your site has to show who you are and what you’re licensed to do before they pick up the phone. An electrician website or electrical contractor website from us starts at {starter}.',
+    ghost: 'See the work first',
+    needs: {
+      eyebrow: 'Trust first', h2: ['What an electrician site', 'needs.'],
+      items: [
+        { t: 'License details in view', d: 'Put your license number and what it covers near the top, where a careful buyer looks. If they have to go hunting, some won’t bother.' },
+        { t: 'Home or business, said plainly', d: 'Residential and commercial buyers want different things. Say which you take on, or give each its own page.' },
+        { t: 'Safety in plain words', d: 'One honest paragraph on how you work safely. A homeowner doesn’t need jargon, just a sign that you take it seriously.' },
+        { t: 'The people who’ll turn up', d: 'A real photo and a first name beat a logo. Customers feel better about a stranger they’ve already seen.' },
+        { t: 'A quote form that asks well', d: 'Ask what needs doing, where and how soon. A clear form gets a better first reply than a bare contact box.' },
+        { t: 'Made for a phone', d: 'Some of those searches start next to a tripped breaker, phone in hand. Fast loading and a visible number matter.' },
+      ],
+    },
+    cases: [
+      {
+        slug: '01', eyebrow: 'Client work · Utah', h2: ['One site,', 'more than one buyer.'],
+        body: ['A Framing Company works on residential and commercial builds, so its site has to speak to contractors, developers and homeowners at once. We split it by audience and by trade, and built it on WordPress in 6 weeks.', 'That’s the same problem an electrician has when homeowners and builders both land on one site.'],
+        built: ['Separate pages for each of the company’s trades', 'A gallery of finished Utah projects to back up each claim', 'Client testimonials placed beside the decisions they support', 'A WordPress site the team keeps current themselves'],
+        changed: 'A site the team now leans on when pitching. Soon after launch, enquiries from contractors and developers increased, some of them via search.',
+      },
+      { slug: '', concept: 'tapswitch', eyebrow: 'Concept · Plumber and electrician', h2: ['Tap & Switch,', 'with the licences up front.'], body: ['Tap & Switch is a concept for a fictional plumber and electrician brand, built by us in Framer. It includes a licences panel, a quote form, a big tap-to-call button and a slider you drag to compare a job before and after.'], built: [], changed: '' },
+    ],
+    reviews: { eyebrow: 'Google reviews', h2: ['Two clients,', 'on Google.'], lead: 'Two Google reviews follow, from a US real estate and investing business and a Philippine branding studio. Both speak to what working with us is like.' },
+    price: {
+      eyebrow: 'Price and timeline', h2: ['Cost', 'and time.'], plans: 'seven',
+      body: ['Many electrician sites fit a 7-day package. {starter} is 5 pages with 2 revision rounds, {growth} is 8 pages and a blog, and {pro} is 10 or more pages.', 'We start the count on Day 1 once your content is in, and we need your feedback within 24 hours at each review. If the delay is on our side, 20% comes off. A fuller build such as the Utah site took 6 weeks and is quoted after we hear what you need.'],
+    },
+    also: { label: 'Read about the 7-day website', href: '/lp/7-day-website' },
+    faqH: 'Questions electricians ask.',
+    faq: [
+      { q: 'How much does an electrician website cost?', a: '{starter} for 5 pages with a quote form and 2 revision rounds, {growth} for 8 pages and a blog. Extra pages are {page} each, care starts from {care}, and custom builds are {customRange}.' },
+      { q: 'Where should my license number go?', a: 'Near the top and again beside the quote form. We can also give it its own panel, as we did in the Tap & Switch concept.' },
+      { q: 'Should I split residential and commercial work?', a: 'If the two buyers want different things, yes. A homeowner and a site manager ask different questions, and each should find their answer without scrolling past the other’s.' },
+      { q: 'Can reviews go on the site?', a: 'Yes. Put short, real ones next to the quote form, and ask happy customers on Google as you go. Our guide on getting more Google reviews shows how.' },
+      { q: 'Do you build for electricians outside the Philippines?', a: 'We work online from Iligan City with clients in the USA, Australia and the Philippines. Calls go in a slot we agree on together.' },
+    ],
+    related: [
+      { href: '/work/01', label: 'Read the Utah contractor case' },
+      { href: '/framer', label: 'More Framer concept sites' },
+      { href: '/blog/get-more-google-reviews', label: 'Getting more Google reviews' },
+      { href: '/lp/7-day-website', label: 'The 7-day website package' },
+    ],
+    end: { h: 'Let’s check your first impression.', body: 'Send us your site or say you don’t have one. We’ll spend 15 minutes on Google Meet looking at it as a nervous homeowner would, then tell you what we’d change.', label: 'Book my free 15-minute website check' },
+    og: { eyebrow: 'Electrician websites · A Framing Company · Tap & Switch concept', title: 'Electrician website design. Show the license.', meta: 'License panel · Quote form · From {starter}' },
   },
 };
 

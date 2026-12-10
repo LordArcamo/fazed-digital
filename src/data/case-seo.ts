@@ -29,6 +29,7 @@ export const caseSeo: Record<string, CaseSeo> = {
       { href: '/blog/wordpress-vs-custom-build', label: 'WordPress or a custom build?' },
       { href: '/blog/website-design-general-contractors', label: 'Website design for general contractors' },
       { href: '/web-design-for-contractors', label: 'Websites for contractors and builders' },
+      { href: '/web-design-for-roofers', label: 'Roofing website design' },
       { href: '/usa', label: 'Web design for US small businesses' },
     ],
   },

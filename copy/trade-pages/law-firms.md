@@ -3,6 +3,7 @@ primaryKeyword: law firm website design
 title: Law Firm Website Design, Portals and Apps | Fazed Digital
 description: Law firm website design with practice-area pages, consult booking and a secure client portal, as built for QLD Law Group. We are based in the Philippines.
 copyStatus: draft
+ownerNote: 2026-12-10 owner: never say we have no US law-firm client
 url: /web-design-for-law-firms
 ---
 
@@ -11,7 +12,7 @@ Eyebrow: For law firm partners and practice managers
 # Law firm website design
 Tagline: A site and a portal clients use.
 
-Lead: We design law firm websites and build the client portals behind them. For QLD Law Group, a Queensland firm, we delivered a website, a secure client portal and an iOS and Android app in 14 weeks. We haven't built for a US law firm yet, and we'd rather say that up front.
+Lead: We design law firm websites and build the client portals behind them. For QLD Law Group, a Queensland firm, we delivered a website, a secure client portal and an iOS and Android app in 14 weeks. Practice websites start at {starter}.
 
 ## What a law firm site must do
 
@@ -47,8 +48,6 @@ What we built:
 
 What changed: three products, one client experience. The firm launched with a digital presence that sets them apart from firms still running on phone and email. Matters are more transparent, documents move faster, and the firm can take on more clients without adding admin overhead.
 
-QLD Law Group is Australian. We have no US law-firm client, and we won't claim one.
-
 ## What people say
 
 Intro: Our two Google reviews so far are from a real estate investor in the US and a branding studio in the Philippines. Neither is a law firm, so read them as notes on how we work.
@@ -68,8 +67,8 @@ A practice website starts at {starter} for 5 pages, {growth} for 8 pages with a 
 **Q. Do you build client portals?**
 Yes. QLD Law Group's portal lets clients follow matter progress, upload documents and message their lawyer. It's a secure client portal, built to the firm's workflow.
 
-**Q. Have you worked with US law firms?**
-No. Our law firm client, QLD Law Group, is in Queensland, Australia. We work with US small businesses on other projects, and we'll tell you plainly where our legal experience ends.
+**Q. What does a practice website include?**
+On the {starter} package: 5 custom-designed pages, a mobile layout, on-page SEO setup, a contact form and 2 revision rounds. {growth} adds 8 pages and a blog for legal updates, and {pro} covers 10 or more pages.
 
 **Q. How long does a law firm build take?**
 A practice website on a package launches in 7 business days from Day 1. A website, portal and app together took 14 weeks for QLD Law Group.

@@ -53,3 +53,16 @@ US office · US-based team · US staff · US hours · US morning cover · 24/7 �
 
 ## Added to not allowed
 Any other client in cleaning, car rental or clinic work · online booking / customer-facing booking site for 8Drive · a live link for 8Drive · patient records, online booking, privacy law or HIPAA claims for Canwell · calling Canwell a clinic · numbers not in cases.ts · "free estimate".
+
+---
+# Batch 3: /web-design-for-roofers, /web-design-for-plumbers, /web-design-for-electricians (10 Dec 2026)
+
+## Proof (owner decisions, 10 Dec 2026)
+- Roofers: main case = 01 A Framing Company (Utah). A framing contractor with three trades (wood framing, concrete, roofing); roofing has its own service page on the site we built, beside a gallery of finished builds across Utah. Never called a roofing company. No second proof. cases.ts CASE_EXTRA['01'].
+- Plumbers and electricians: main case = 01 (6 weeks, WordPress, three trades, residential and commercial, three audiences: contractors, developers, homeowners). Second proof = concept site Tap & Switch (nocode.ts id 'tapswitch', Framer, 22 Oct 2026): fictional combined plumber and electrician brand; big tap-to-call button, draggable before-and-after slider of recent jobs, suburb chips for the service area, licences panel, quote form. Always "a concept for a fictional brand"; never client work, never results. Template adds the label line.
+- Plumbers lead with urgent calls; electricians lead with trust (license, safety, residential vs commercial).
+- Reviews: Sam Newell (US real estate and investing) and Julz Arboleda (Dotted Studios, Philippine branding studio); described as notes on working with us.
+- Blog slugs linked (all exist in blog/index.astro): local-seo-small-business-guide, tradie-websites-australia, contact-page-design, get-more-google-reviews.
+
+## Added to not allowed
+Any roofing, plumbing or electrical client other than A Framing Company (and AFC as a "roofing company") · 24/7 or after-hours cover for us · emergency-service promises for us · licensing, insurance or safety-certification claims for us · rankings · Tap & Switch as client work or with results · numbers not in cases.ts · a US office or US-hours cover.

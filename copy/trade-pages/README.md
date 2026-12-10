@@ -52,3 +52,26 @@ No [TBC] placeholders in the copy. Owner to confirm (see report): the Eastern-ti
 ## Lint (final)
 `copy-lint.mjs` on the 3 new + 3 batch-1 files: 0 FAIL. WARNs: rhetorical FAQ headings, shared CTA label (intended).
 Self-scores (S/H/F/C/T): cleaning 4/4/4/4/5; car-rental 4/4/4/4/5; clinics 4/4/4/4/5.
+
+---
+# Batch 3 (10 Dec 2026)
+
+## Keyword map
+| Page | URL | Primary | Secondary |
+|---|---|---|---|
+| roofers.md | /web-design-for-roofers | roofing website design | roofer website, roofing company website |
+| plumbers.md | /web-design-for-plumbers | plumber website design | plumbing website, plumbing company websites |
+| electricians.md | /web-design-for-electricians | electrician website design | electrical contractor website, electrician website |
+
+## Internal-link map
+- roofers: /lp/7-day-website, /audit, /work/01, /web-design-for-contractors, /blog/local-seo-small-business-guide, /services/web-design
+- plumbers: /lp/7-day-website, /audit, /work/01, /framer, /blog/tradie-websites-australia, /blog/contact-page-design
+- electricians: /lp/7-day-website, /audit, /work/01, /framer, /blog/get-more-google-reviews
+
+## Builder notes
+- plumbers and electricians: cases = [01 client case first, then { slug: '', concept: 'tapswitch' }]; the concept body is the 1-2 sentence "concept" block; `price.plans: 'seven'`.
+- roofers: single case 01. Files use the md "Ghost:" line for the hero ghost button. Meta descriptions use literal $499 (146-150 chars); swap for {starter} in the data file.
+
+## Lint (final)
+`copy-lint.mjs` on all 9 trade page files, --forbid from facts.md plus batch-3 items, --max-h1-line 14 --max-heading 32: 0 FAIL on pages. WARNs: rhetorical FAQ headings, shared CTA label (intended). No 5+ word sentence shared with src/data/trade-pages.ts.
+Self-scores (S/H/F/C/T): roofers 4/4/4/4/5; plumbers 4/4/4/4/5; electricians 4/4/4/4/5.
