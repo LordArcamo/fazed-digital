@@ -193,13 +193,13 @@ const clients = ['A Framing Company', 'Cleen & Green', 'CrateOnScene', 'The Tele
   :global(html:has(.lp)) :global(#field-root) { display: none; }
   :global(html:has(.lp)) { background: var(--black); }
   .lp { --section: clamp(80px, 10vh, 128px); }
-  .lp-sub { color: var(--gray-200); max-width: 60ch; font-size: 1.0625rem; line-height: 1.6; }
+  .lp-sub { color: var(--gray-200); max-width: var(--measure-s); font-size: 1.0625rem; line-height: 1.6; }
   .lp-pain, .lp-proof, .lp-proc, .lp-price, .lp-faq { display: grid; gap: 1.5rem; justify-items: start; }
   .lp-pain h2, .lp-proof h2, .lp-proc h2, .lp-get h2 { max-width: 18ch; }
 
   /* 1 · hero */
   .lp-hero { padding: calc(var(--header-h) + 56px) 0 72px; }
-  .lp-hero-in { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gutter); row-gap: 2.5rem; align-items: center; }
+  .lp-hero-in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 2.5rem; align-items: center; }
   .lp-hero-copy { grid-column: 1 / span 7; display: grid; gap: 1.5rem; justify-items: start; }
   .lp-eye { color: var(--gray-300); }
   .lp-h1 { font-size: clamp(2.4rem, 3.6vw, 4rem); line-height: 1.02; letter-spacing: -.025em; }
@@ -238,7 +238,7 @@ const clients = ['A Framing Company', 'Cleen & Green', 'CrateOnScene', 'The Tele
   .lp-pf-f span { color: var(--lime); font-weight: 700; }
 
   /* 4 · what you get */
-  .lp-get { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gutter); row-gap: 2rem; align-items: start; }
+  .lp-get { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 2rem; align-items: start; }
   .lp-get-head { grid-column: 1 / span 5; display: grid; gap: 1.25rem; justify-items: start; position: sticky; top: calc(var(--header-h) + 32px); }
   .lp-gets { grid-column: 7 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem var(--gutter); }
   .lp-gets li { display: grid; grid-template-columns: 28px 1fr; column-gap: .75rem; row-gap: .3rem; }
@@ -285,7 +285,7 @@ const clients = ['A Framing Company', 'Cleen & Green', 'CrateOnScene', 'The Tele
   .lp-faq > :global(.faq) { width: 100%; max-width: 1000px; }
 
   /* 9 · start the brief */
-  .lp-close { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gutter); row-gap: 2rem; border-top: 1px solid var(--gray-700); }
+  .lp-close { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 2rem; border-top: 1px solid var(--gray-700); }
   .lp-close-side { grid-column: 1 / span 5; display: grid; gap: 1.25rem; align-content: start; }
   .lp-close-side > p { color: var(--gray-200); }
   .lp-close > :global(.qf) { grid-column: 7 / -1; }

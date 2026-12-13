@@ -164,7 +164,7 @@ const facts: [string, string][] = [['Client', c.client], ['Location', where], ['
   .c-sub { color: var(--gray-400); max-width: 20ch; }
   .c-h1-wrap { display: grid; gap: .6rem; }
   .c-h1-k { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.15rem, 2vw, 1.6rem); line-height: 1.25; color: var(--gray-200); max-width: 36ch; letter-spacing: -.005em; }
-  .c-sum { max-width: 62ch; color: var(--gray-300); }
+  .c-sum { max-width: var(--measure-s); color: var(--gray-300); }
   .c-faq, .c-rel { display: grid; gap: 1.5rem; }
   .c-faq > h2, .c-rel > h2 { font-weight: 400; }
   .c-rel-cases { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); }
@@ -188,17 +188,17 @@ const facts: [string, string][] = [['Client', c.client], ['Location', where], ['
   .c-scan { position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--lime); box-shadow: 0 0 14px var(--lime); opacity: 0; }
   :global(html.gl-live) .c-shot-frame.is-scanning .c-scan { animation: cscan 1.1s var(--ease-io) both; }
   @keyframes cscan { 0% { opacity: 1; top: 0; } 90% { opacity: 1; } 100% { opacity: 0; top: 100%; } }
-  .c-result { display: grid; gap: 1.5rem; }
+  .c-result { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
   .c-result-k { font-weight: 400; }
   /* the result sentence is a statement set large, not a headline: statement size, so it reads in a few lines */
   .c-result-h { max-width: 34ch; color: var(--white); font-family: var(--font-display); font-size: clamp(1.5rem, 2.4vw, 2.25rem); line-height: 1.2; letter-spacing: -.01em; }
-  .c-result-b { max-width: 60ch; }
+  .c-result-b { max-width: var(--measure-s); }
   .c-metric { border: 1px dashed var(--gray-500); padding: .75rem 1rem; justify-self: start; }
   .c-facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--gutter); border-top: 1px solid var(--gray-700); padding-top: 1.5rem; margin-top: 2rem; }
   .c-facts dd { color: var(--gray-200); margin-top: .35rem; }
   .c-story { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--gutter) * 3); padding-top: 0; }
   .c-story h2 { margin-bottom: 1.25rem; font-weight: 400; }
-  .c-article { font-size: var(--fs-article); line-height: 1.7; max-width: 64ch; color: var(--gray-200); hanging-punctuation: first; }
+  .c-article { font-size: var(--fs-article); line-height: 1.7; max-width: var(--measure); color: var(--gray-200); hanging-punctuation: first; }
   .c-plates { display: grid; gap: var(--gutter); align-items: start; }
   .c-plates--m { grid-template-columns: 1fr 300px; }
   .phone { border: 1px solid var(--gray-700); border-radius: 36px; padding: 10px; background: var(--gray-900); }
@@ -226,6 +226,6 @@ const facts: [string, string][] = [['Client', c.client], ['Location', where], ['
   .c-next-name { color: var(--white); transition: color .2s; }
   .c-next-a:hover .c-next-name, .c-next-a:focus-visible .c-next-name { color: var(--lime); }
   .c-next-meta { color: var(--gray-400); }
-  @media (max-width: 1023px) { .c-plates--m { grid-template-columns: 1fr; } .phone { max-width: 300px; } .c-facts { grid-template-columns: repeat(2, 1fr); row-gap: 1.25rem; } .c-story { grid-template-columns: 1fr; } .c-nodes { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 1023px) { .c-plates--m { grid-template-columns: 1fr; } .phone { max-width: 300px; } .c-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.25rem; } .c-story { grid-template-columns: 1fr; } .c-nodes { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 599px) { .c-nodes { grid-template-columns: 1fr; } .browser-view { height: 60vh; } }
 </style>

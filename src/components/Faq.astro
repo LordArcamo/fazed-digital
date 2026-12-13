@@ -53,6 +53,6 @@ const { items, id = 'faq' } = Astro.props as { items: { q: string; a: string }[]
   details[open]:not(.is-shut) .faq-x::after { transform: rotate(0); }
   summary:hover .faq-q { color: var(--lime); }
   .faq-a { overflow: hidden; }
-  .faq-i p { padding: 0 2rem 1.5rem 4rem; max-width: 68ch; }
+  .faq-i p { padding: 0 2rem 1.5rem 4rem; max-width: var(--measure); }
   @media (max-width: 767px) { .faq-i p { padding-left: 0; } summary { grid-template-columns: 2.25rem 1fr 20px; } }
 </style>

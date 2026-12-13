@@ -67,7 +67,7 @@ const list = (a: string[]) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).joi
   .l-built { padding-top: .55rem; color: var(--gray-300); }
   .l-open { padding-top: .45rem; color: var(--lime); font-family: var(--font-mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; justify-self: end; }
   .l-open-m, .l-meta, .l-thumb { display: none; }
-  .l-credit { margin: .9rem 0 0 calc(52px + var(--gutter)); max-width: 72ch; font-size: 11px; letter-spacing: .06em; text-transform: none; line-height: 1.6; color: var(--gray-400); }
+  .l-credit { margin: .9rem 0 0 calc(52px + var(--gutter)); max-width: var(--measure); font-size: 11px; letter-spacing: .06em; text-transform: none; line-height: 1.6; color: var(--gray-400); }
   .l-credit .link { text-transform: none; padding-block: 4px; background-clip: content-box; }
   @media (pointer: coarse) { .l-credit .link { padding-block: 13px; } }
   .lli:has(.l-credit) { padding-bottom: 1.5rem; border-bottom: 1px solid var(--gray-700); }

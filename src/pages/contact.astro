@@ -89,7 +89,7 @@ const schema = [
   .ct-node { position: absolute; top: -6px; left: 0; width: 11px; height: 11px; border-radius: 50%; background: var(--lime); }
   @media (max-width: 1023px) { .ct-cells dd > .link { display: inline-block; padding-block: 8px; } }
   .ct-cap { color: var(--lime); }
-  .ct-faq { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gutter); row-gap: 2rem; }
+  .ct-faq { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 2rem; }
   .ct-faq > div:first-child { grid-column: 1 / span 4; display: grid; gap: 1rem; align-content: start; }
   .ct-faq > :global(.faq) { grid-column: 6 / span 7; }
   @media (max-width: 1023px) {

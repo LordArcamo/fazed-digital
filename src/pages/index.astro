@@ -426,13 +426,13 @@ const schema = [
 
   /* UNFOLD */
   .unfold { overflow: clip; }
-  .ruler { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gutter); margin-bottom: 56px; position: relative; }
+  .ruler { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); margin-bottom: 56px; position: relative; }
   .ruler span { font-size: .625rem; border-left: 1px solid var(--gray-700); padding-left: .4rem; color: var(--gray-400); }
   .ruler .ruler-pitch { position: absolute; right: var(--side); top: 1.5rem; border: 0; }
   /* the labels are drawn by CSS so text extractors and AI crawlers don't read "Col 01 … Pitch 24px" as page copy */
   .ruler span::before { content: 'Col ' attr(data-c); }
   .ruler .ruler-pitch::before { content: 'Pitch 24px'; }
-  .unfold-in { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gutter); row-gap: 2rem; }
+  .unfold-in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 2rem; }
   /* sized so the headline holds three full lines across the column at every desktop width */
   .unfold-in h2 { grid-column: 1 / -1; font-size: min(var(--fs-d1), 7.4rem); text-wrap: wrap; }
   .unfold-body { grid-column: 1 / span 7; display: grid; gap: 1.25rem; align-content: start; }
@@ -692,7 +692,7 @@ const schema = [
   .day .mono { color: var(--black); font-size: .7rem; }
   .flood-chips { display: flex; gap: .5rem; flex-wrap: wrap; }
   .flood-chips .chip { border-color: rgba(9, 9, 9, .4); }
-  .flood-honest { max-width: 60ch; }
+  .flood-honest { max-width: var(--measure-s); }
   .flood-cta { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
   .flood-link { min-height: 44px; display: inline-flex; align-items: center; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
   .flood .btn--black { color: var(--lime); }
@@ -709,7 +709,7 @@ const schema = [
   @media (max-width: 767px) { .steps { grid-template-columns: 1fr; } }
 
   /* CONNECTIONS */
-  .conn-in { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gutter); row-gap: 3rem; align-items: start; }
+  .conn-in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 3rem; align-items: start; }
   .conn-globe { grid-column: 7 / span 6; grid-row: 1; aspect-ratio: 1; position: sticky; top: 12vh; }
   .conn-poster { width: 100%; height: 100%; }
   .conn-text { grid-column: 1 / span 6; grid-row: 1; display: grid; gap: 1.5rem; }
@@ -724,10 +724,10 @@ const schema = [
   @media (max-width: 1023px) { .conn-globe { grid-column: 1 / -1; position: relative; top: 0; max-width: 420px; justify-self: center; width: 80vw; } .conn-text { grid-column: 1 / -1; grid-row: 2; } .stats { grid-auto-flow: row; grid-template-columns: 1fr 1fr; row-gap: 2rem; } }
 
   /* PEOPLE */
-  .people-in { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gutter); row-gap: 3rem; align-items: center; }
+  .people-in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 3rem; align-items: center; }
   .people-in > div { grid-column: 1 / span 5; display: grid; gap: 1.25rem; justify-items: start; }
   .people-intro { max-width: 42ch; }
-  .hfaq-in { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gutter); row-gap: 2rem; }
+  .hfaq-in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 2rem; }
   .hfaq-in > div:first-child { container-type: inline-size; grid-column: 1 / span 4; display: grid; gap: 1rem; align-content: start; justify-items: start; }
   .hfaq-in > :global(.faq) { grid-column: 6 / span 7; }
   @media (max-width: 1023px) { .hfaq-in > :global(*) { grid-column: 1 / -1 !important; } }
@@ -743,7 +743,7 @@ const schema = [
   @media (max-width: 599px) { .ppl { grid-template-columns: 1fr; } }
 
   /* CONTACT */
-  .contact-in { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gutter); row-gap: 3rem; }
+  .contact-in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 3rem; }
   .contact-text { grid-column: 1 / span 5; display: grid; gap: 1.5rem; align-content: start; position: relative; }
   .contact-in > :global(.cf) { grid-column: 7 / span 6; }
   .contact-cap { color: var(--lime); }

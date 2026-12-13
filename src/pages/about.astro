@@ -127,7 +127,7 @@ const schema = [
   /* two-line rhythm like home: line 2 in gray-400 */
   .a-hero h1 .h-l1, .a-hero h1 .h-l2 { display: block; } .a-hero h1 .h-l2 { color: var(--gray-400); }
   .a-deck { max-width: 44ch; }
-  .a-story, .a-values { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gutter); row-gap: 2rem; }
+  .a-story, .a-values { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 2rem; }
   .a-story > div:first-child, .a-values > div { grid-column: 1 / span 5; display: grid; gap: 1rem; align-content: start; }
   .a-story-b { grid-column: 7 / span 6; display: grid; gap: 1.25rem; }
   .rail { display: grid; gap: 1.5rem; margin-top: 2rem; border-left: 1px solid var(--gray-700); padding-left: 1.5rem; }
@@ -137,7 +137,9 @@ const schema = [
   .a-where { display: grid; gap: 1.5rem; }
   .a-cols { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--gutter) * 2); max-width: 1100px; }
   .a-team-intro { margin: 1rem 0 3rem; max-width: 50ch; }
-  .a-ppl { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gutter); }
+  .a-ppl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); }
+  /* four cards only once there is room for a readable line in each */
+  @media (max-width: 1279px) { .a-ppl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .person { display: grid; gap: .5rem; align-content: start; padding: 1.5rem; border: 1px solid var(--gray-700); background: rgba(9, 9, 9, .75); transition: border-color .2s; }
   .person:hover, .person:focus-visible, .person.is-on { border-color: var(--lime); }
   .person-img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; object-position: top; filter: grayscale(1); margin-bottom: .5rem; }
@@ -158,7 +160,7 @@ const schema = [
   .a-prom strong { color: var(--white); }
   .tick { width: 12px; height: 12px; margin-top: .45rem; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 5px var(--lime-12); }
   .a-stats, .a-values, .a-prom, .a-cta, .a-team, .a-where { --section: clamp(96px, 12vh, 160px); }
-  .a-engine { --section: clamp(72px, 9vh, 120px); padding-bottom: 0; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gutter); row-gap: 1rem; align-items: end; }
+  .a-engine { --section: clamp(72px, 9vh, 120px); padding-bottom: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 1rem; align-items: end; }
   .a-engine > .mono { grid-column: 1 / -1; }
   .a-engine-h { grid-column: 1 / span 8; font-size: clamp(1.5rem, 2.6vw, 2.25rem); line-height: 1.12; max-width: 30ch; }
   .a-engine-a { grid-column: 10 / span 3; justify-self: end; display: inline-flex; align-items: center; gap: .4em; min-height: 44px; font-weight: 600; white-space: nowrap; }

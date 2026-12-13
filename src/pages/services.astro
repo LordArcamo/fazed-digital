@@ -160,14 +160,14 @@ const schema = [
     .s-jump ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1rem; padding: 0 var(--side); }
   }
   .chap { padding-block: clamp(96px, 12vh, 160px) 0; }
-  .chap-in { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gutter); }
+  .chap-in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
   .chap-side { grid-column: 1 / span 4; position: sticky; top: calc(var(--header-h) + 48px); align-self: start; display: grid; gap: 2rem; min-height: 40vh; }
   .chap-n { color: var(--lime); }
   :global(html.gl-live) .chap-glyph { visibility: hidden; }
   .chap-main { grid-column: 6 / span 7; display: grid; gap: 2rem; padding-bottom: var(--section); border-bottom: 1px solid var(--gray-700); }
   .chap-h2 { color: var(--gray-300); }
   .chap-out { color: var(--white); }
-  .chap-body { display: grid; gap: 1rem; max-width: 62ch; }
+  .chap-body { display: grid; gap: 1rem; max-width: var(--measure-s); }
   .chap-cols { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); }
   .chap-cols h3, .chap-proof h3 { margin-bottom: 1rem; font-weight: 400; }
   .ticks { display: grid; gap: .6rem; }
@@ -194,7 +194,7 @@ const schema = [
   .s-svcs ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.75rem; }
   .s-svcs a { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; color: var(--gray-300); }
   .s-svcs a:hover, .s-svcs a:focus-visible { color: var(--lime); }
-  .s-faq-in { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gutter); row-gap: 2rem; }
+  .s-faq-in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 2rem; }
   .s-faq-in > div:first-child { container-type: inline-size; grid-column: 1 / span 4; display: grid; gap: 1rem; align-content: start; }
   .s-faq-in > :global(.faq) { grid-column: 6 / span 7; }
   .s-end { text-align: center; }

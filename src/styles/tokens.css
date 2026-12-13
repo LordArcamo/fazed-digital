@@ -11,6 +11,9 @@
 @font-face { font-family: 'Mono Fallback'; src: local('Courier New'); size-adjust: 100%; }
 
 :root {
+  /* reading widths: ch alone runs wide in Plus Jakarta, so each is capped in rem (≈75 and ≈65 characters at body size) */
+  --measure: min(68ch, 42rem);
+  --measure-s: min(60ch, 37rem);
   --black: #090909;
   --white: #F5F4F0;
   --lime: #C9FF57;

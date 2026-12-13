@@ -72,7 +72,7 @@ const pkgs = ([['Starter', 'starter', '5 pages'], ['Growth', 'growth', '8 pages,
   .bfs-list dd { display: flex; align-items: baseline; gap: clamp(.75rem, 2vw, 1.5rem); text-align: right; }
   .bfs-list s { color: var(--gray-400); font-size: 1rem; }
   .bfs-list strong { font-family: var(--font-display); font-weight: 600; font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1; color: var(--lime); }
-  .bfs-fine { color: var(--gray-400); font-size: .9rem; max-width: 80ch; }
+  .bfs-fine { color: var(--gray-400); font-size: .9rem; max-width: var(--measure); }
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
       .bfs { view-timeline: --bfs block; }

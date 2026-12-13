@@ -186,7 +186,7 @@ const shipped = pad2(labShipped.length);
   .l-h1 .h-l1, .l-h1 .h-l2 { display: block; white-space: nowrap; } .l-h1 .h-l2 { color: var(--gray-400); }
   .l-deck { max-width: 44ch; }
   .l-btns { display: flex; gap: .75rem; flex-wrap: wrap; }
-  .l-also { color: var(--gray-300); max-width: 60ch; }
+  .l-also { color: var(--gray-300); max-width: var(--measure-s); }
   .l-hero :global(.slate) { justify-self: end; width: min(606px, 46vw); }
   @media (min-width: 1024px) and (max-width: 1279px) { .l-hero :global(.slate) { width: min(520px, 46vw); } .l-h1 { font-size: clamp(2.75rem, 5.6vw, 4.5rem); } }
   @media (max-width: 1023px) {
@@ -222,7 +222,7 @@ const shipped = pad2(labShipped.length);
   .lr-list { display: grid; }
   .lr-list li { display: grid; grid-template-columns: 3rem 1fr; gap: 1rem; padding: 1.25rem 0; border-top: 1px solid var(--gray-700); }
   .lr-list li:last-child { border-bottom: 1px solid var(--gray-700); }
-  .lr-list p { max-width: 60ch; color: var(--gray-300); font-size: 1.05rem; }
+  .lr-list p { max-width: var(--measure-s); color: var(--gray-300); font-size: 1.05rem; }
   .l-rules { --section: clamp(96px, 12vh, 160px); }
   @media (max-width: 767px) { .lr-in { grid-template-columns: 1fr; } }
   /* L5 */

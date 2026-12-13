@@ -186,11 +186,11 @@ const id = `lpq-${variant}`;
   .qf [hidden]:not(.brief-ic) { display: none !important; }
 
   /* ── Inline start card ─────────────────────────────────── */
-  .qf-card { background: var(--gray-900); border: 1px solid var(--gray-700); padding: clamp(1.25rem, 3vw, 2.5rem); display: grid; gap: 1rem; }
+  .qf-card { background: var(--gray-900); border: 1px solid var(--gray-700); padding: clamp(1.25rem, 3vw, 2.5rem); display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; min-width: 0; }
   .qf-eyebrow { color: var(--lime); }
   .qf-card-sub, .qf-card-fine { color: var(--gray-400); }
   .qf-card-fine { font-size: .875rem; }
-  .qf-card-pk { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .qf-card-pk { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .qf-card-pk .qt-b { min-height: 104px; justify-content: flex-start; }
   .qf-proof { color: var(--gray-300); font-size: 12px; letter-spacing: .08em; }
   .qf-resume[hidden], .qf-card-ok[hidden] { display: none; }
